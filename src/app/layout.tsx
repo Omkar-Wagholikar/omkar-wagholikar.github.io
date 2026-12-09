@@ -1,4 +1,5 @@
 import Navbar from "@/components/navbar";
+import { SideNav } from "@/components/side-nav";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
@@ -6,9 +7,6 @@ import { DotPattern } from "@/components/ui/dot-pattern";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import "./globals.css";
-
-const SYSTEM_FONT_STACK =
-    'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif';
 
 export const metadata: Metadata = {
     metadataBase: new URL(DATA.url),
@@ -53,20 +51,16 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" suppressHydrationWarning>
-            <body
-                className={cn(
-                    "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6"
-                )}
-                style={{ ["--font-sans" as string]: SYSTEM_FONT_STACK }}
-            >
+            <body className={cn("min-h-screen bg-background font-sans antialiased")}>
                 <ThemeProvider attribute="class" defaultTheme="light">
                     <TooltipProvider delayDuration={0}>
-                        {children}
+                        <SideNav />
+                        <div className="lg:pl-72">{children}</div>
                         <Navbar />
                     </TooltipProvider>
                     <DotPattern
                         className={cn(
-                            "[mask-image:radial-gradient(500px_circle_at_center,white,transparent)]"
+                            "fixed -z-10 [mask-image:radial-gradient(500px_circle_at_center,white,transparent)]"
                         )}
                     />
                 </ThemeProvider>

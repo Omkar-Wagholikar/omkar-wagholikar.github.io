@@ -14,8 +14,8 @@ export const DATA = {
     description:
         "22 year old Backend Software Engineer at Intangles. I enjoy backend, data engineering, and building things that touch real systems — from event-driven cloud pipelines to RAG packages.",
     summary:
-        "I'm a **Software Engineer** and **Full-Stack Developer** working on backend systems at **Intangles**, where I scale high-throughput event consumers with **Redis**-cached short-circuiting, led the org-wide **OpenTelemetry** observability rollout, and drive platform stability work on **TimescaleDB**. Previously at **NiCE Ltd**, I optimized **C#** application logic and built scalable document ingestion pipelines on AWS. My interests span systems programming, Generative AI, and building reliable developer-focused tools.\n\nMy day-to-day toolbox includes **Python, Java, JavaScript/TypeScript, and C#**, with meaningful experience across **Django/DRF, React, Node.js, Flask, Celery, and RabbitMQ**, along with data tooling like **Airflow, DBT, BigQuery, and Elasticsearch**. I’m comfortable across both application and data engineering — from building **full-stack platforms** and scalable ingestion systems to authoring **BRAGS**, a published Python package for customizable on-device RAG pipelines with a Go-based file watcher. I also enjoy exploring lower-level programming in **C and Rust** to better understand performance and concurrency.\n\nOutside engineering, I’m a **passionate reader, astronomy enthusiast, and occasional graphic designer**. I actively contribute to open source, participate in hackathons, and speak at developer communities, including a session on **Unix file descriptors and PTY internals** at **FOSS United Pune**.",
-    avatarUrl: "/me.png",
+        "I'm a **Software Engineer** at **Intangles**, working on backend systems. I took an event consumer to **4x** throughput with **Redis**-cached short-circuiting, led the org-wide **OpenTelemetry** rollout, and tune **TimescaleDB**. Before that, I built **C#** services and AWS ingestion pipelines at **NiCE**.\n\nI mostly write **Python, Java, TypeScript and C#** across **Django, React, Kafka** and **Airflow/BigQuery**, and explore lower-level work in **Rust** and **C**. I also built **BRAGS**, a published Python package for on-device RAG.\n\nOutside work: reading, astronomy and some graphic design. I contribute to open source, enter hackathons, and spoke at **FOSS United Pune** on Unix file descriptors and PTY internals.",
+    avatarUrl: "/me.jpg",
     skills: [
         "Java",
         "Python",
@@ -172,6 +172,14 @@ export const DATA = {
         },
     ],
     education: [
+        {
+            school: "BITS Pilani, Work Integrated Learning Programmes (WILP)",
+            href: "https://www.bits-pilani-wilp.ac.in",
+            degree: "Master's in Artificial Intelligence and Machine Learning",
+            logoUrl: "/bits.png",
+            start: "October 2026",
+            end: "October 2028",
+        },
         {
             school: "Pune Institute of Computer Technology",
             href: "https://pict.edu",
@@ -399,40 +407,6 @@ export const DATA = {
                 "Top 5 finalist at Innovation '25 (Cummins COE).",
             image: "/cummins.png",
             links: [],
-        },
-        {
-            title: "Open Source: CircuitVerse",
-            type: "Open Source",
-            dates: "2024 - 2025",
-            position: "3 merged PRs",
-            location: "Remote",
-            description:
-                "Open source contributor to CircuitVerse 3 merged pull requests (bug fixes and refactoring) and 1 issue reported.",
-            image: "/circuitverse.png",
-            links: [
-                {
-                    title: "Merged PRs",
-                    icon: <Icons.github className="size-3" />,
-                    href: "https://github.com/CircuitVerse/CircuitVerse/pulls?q=is%3Apr+author%3AOmkar-Wagholikar+is%3Aclosed",
-                },
-            ],
-        },
-        {
-            title: "Open Source: AeroFTP",
-            type: "Open Source",
-            dates: "2026",
-            position: "3 features co-authored",
-            location: "Remote",
-            description:
-                "Co-authored 3 features in AeroFTP: theming, security, and UI layout.",
-            image: "",
-            links: [
-                {
-                    title: "Commits",
-                    icon: <Icons.github className="size-3" />,
-                    href: "https://github.com/search?q=repo%3Aaxpdev-lab%2Faeroftp+Omkar-Wagholikar&type=commits",
-                },
-            ],
         },
     ],
     certifications: [

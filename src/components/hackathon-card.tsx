@@ -7,7 +7,6 @@ interface Props {
     title: string;
     description: string;
     position?: string;
-    type?: "Hackathon" | "Project Competition" | "Speaker" | "Open Source" | "";
     dates: string;
     location: string;
     image?: string;
@@ -20,7 +19,6 @@ interface Props {
 
 export function HackathonCard({
     title,
-    type,
     description,
     position,
     dates,
@@ -54,15 +52,7 @@ export function HackathonCard({
                         {position}
                     </SparklesText>
                 )}
-                <h2 className="font-semibold leading-none">{title}</h2>
-                {type && (
-                    <Badge
-                        className="text-xs text-center truncate max-w-fit bg-yellow-400 text-black"
-                        variant="secondary"
-                    >
-                        {type}
-                    </Badge>
-                )}
+                <h3 className="font-semibold leading-none">{title}</h3>
                 {location && (
                     <p className="text-sm text-muted-foreground">{location}</p>
                 )}

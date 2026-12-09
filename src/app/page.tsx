@@ -1,123 +1,97 @@
 import { HackathonCard } from "@/components/hackathon-card";
 import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { ProjectCard } from "@/components/project-card";
+import { Certifications } from "@/components/certifications";
+import { ContributionGraph } from "@/components/contribution-graph";
+import { OpenSource } from "@/components/open-source";
+import { ProjectRow } from "@/components/project-row";
+import { ResearchList } from "@/components/research-list";
 import { ResumeCard } from "@/components/resume-card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { SectionHeading } from "@/components/section-heading";
+import { WritingSeries } from "@/components/writing-series";
 import { Badge } from "@/components/ui/badge";
 import IconCloud from "@/components/ui/icon-cloud";
-import { DATA } from "@/data/resume";
-import Link from "next/link";
-import ShineBorder from "@/components/ui/shine-border";
-import Image from "next/image";
-import Markdown from "react-markdown";
-import { Highlighter } from "@/components/ui/highlighter";
 import { LineShadowText } from "@/components/ui/line-shadow-text";
+import ShineBorder from "@/components/ui/shine-border";
+import { openSource, PROJECT_REPOS } from "@/data/extras";
+import { DATA } from "@/data/resume";
+import { getRepoMeta } from "@/lib/github";
+import Image from "next/image";
+import Link from "next/link";
+import Markdown from "react-markdown";
 
-const BLUR_FADE_DELAY = 0.04;
+const D = 0.04;
 
-export default function Page() {
+export default async function Page() {
+  // Build-time GitHub metadata (stars/language). Fails soft to null.
+  const projectMeta = Object.fromEntries(
+    await Promise.all(
+      Object.entries(PROJECT_REPOS).map(async ([title, repo]) => [title, await getRepoMeta(repo)] as const),
+    ),
+  );
+  const ossStars = Object.fromEntries(
+    await Promise.all(openSource.map(async (r) => [r.repo, (await getRepoMeta(r.repo))?.stars] as const)),
+  );
+
   return (
-    <main className="flex flex-col min-h-[100dvh] space-y-10">
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 flex justify-between">
-            <div className="flex-col flex flex-1 space-y-1.5">
-              <BlurFade delay={BLUR_FADE_DELAY}>
-                <h1 className="text-3xl leading-none font-semibold tracking-tighter text-balance md:text-3xl lg:text-6xl">
-                  Hi, I&apos;m{" "}
-                  <LineShadowText className="italic">Omkar</LineShadowText>{" "}
-                  👋
-                </h1>
-              </BlurFade>
-              <BlurFadeText
-                className="max-w-[600px] md:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
-            </div>
-            <BlurFade delay={BLUR_FADE_DELAY}>
-              <Avatar className="size-28 border">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
-            </BlurFade>
-          </div>
-        </div>
-      </section>
-      <section id="about" className="relative">
-        <div className="container mx-auto px-0">
-          <div className="flex flex-col md:flex-row items-start">
-            <div className="w-full md:w-1/2 absolute right-[620px] top-[200px] z-50 hidden md:block">
-              <Image
-                src="coffee-doodle.svg"
-                alt="Decorative illustration"
-                width={400}
-                height={400}
-                className="object-cover rounded-lg"
-              />
-            </div>
-            <div className="w-full z-10">
-              <BlurFade delay={BLUR_FADE_DELAY * 3}>
-                <h2 className="text-4xl font-bold mb-4">
-                  <Highlighter
-                    action="underline"
-                    color="#FF9800"
-                    animationDuration={1000}
-                    iterations={5}
-                    padding={3}
-                    isView={true}
-                  >
-                    About
-                  </Highlighter>
-                </h2>
-              </BlurFade>
-              <BlurFade delay={BLUR_FADE_DELAY * 4}>
-                <ShineBorder
-                  color={["#640D5F", "#D91656", "#EE66A6", "#FFEB55"]}
-                  className="rounded-xl shadow-xl p-5 z-10"
-                >
-                  <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground bg-white dark:bg-black dark:prose-invert">
-                    {DATA.summary}
-                  </Markdown>
-                </ShineBorder>
-              </BlurFade>
-            </div>
-            <div className="w-full md:w-1/2 absolute -right-72 -top-10 -z-10 hidden md:block">
-              <Image
-                src="groovy-doodle.svg"
-                alt="Decorative illustration"
-                width={400}
-                height={400}
-                className="object-cover rounded-lg"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="work">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-3xl font-bold">
-              <Highlighter
-                action="underline"
-                color="#640D5F"
-                animationDuration={1000}
-                iterations={5}
-                padding={3}
-                isView={true}
-              >
-                Work Experience
-              </Highlighter>
-            </h2>
+    <main className="mx-auto max-w-4xl space-y-28 px-6 py-16 lg:py-24">
+      {/* HERO / ABOUT */}
+      <section id="about" aria-labelledby="hero-title" className="space-y-10">
+        <div className="space-y-4">
+          <BlurFade delay={D}>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[hsl(var(--brand))]">
+              Application engineering · Pune
+            </p>
           </BlurFade>
+          <BlurFade delay={D}>
+            <h1 id="hero-title" className="font-display text-5xl font-bold leading-[1.05] tracking-tighter text-balance lg:text-7xl">
+              Hi, I&apos;m <LineShadowText className="italic">Omkar</LineShadowText> 👋
+            </h1>
+          </BlurFade>
+        </div>
+
+        <BlurFade delay={D * 2}>
+          <ShineBorder
+            color={["#640D5F", "#D91656", "#EE66A6", "#FFEB55"]}
+            className="w-full place-items-stretch rounded-xl bg-card p-6 text-card-foreground shadow-xl sm:p-8 dark:bg-card dark:text-card-foreground"
+          >
+            {/* text wraps around the photo, like a magazine inset */}
+            <div className="flow-root">
+              <figure className="mx-auto mb-6 w-56 sm:float-right sm:mb-3 sm:ml-8 sm:mr-0 sm:w-64">
+                <Image
+                  src={DATA.avatarUrl}
+                  alt="Omkar Wagholikar speaking at a podium during a talk"
+                  width={640}
+                  height={640}
+                  priority
+                  className="aspect-square w-full rotate-[1.5deg] rounded-2xl border-2 border-card object-cover shadow-xl ring-1 ring-border transition-transform duration-500 hover:rotate-0"
+                />
+              </figure>
+              <Markdown className="prose max-w-full text-pretty bg-transparent text-muted-foreground dark:prose-invert prose-p:my-0 prose-p:mb-3 prose-p:text-sm prose-p:leading-6 prose-strong:text-foreground">
+                {DATA.summary}
+              </Markdown>
+            </div>
+          </ShineBorder>
+        </BlurFade>
+
+        <BlurFade delay={D * 3}>
+          <div className="flex flex-wrap gap-3 text-sm">
+            <Link href="#projects" className="rounded-full bg-foreground px-4 py-2 font-medium text-background transition-transform hover:-translate-y-0.5">
+              See my work
+            </Link>
+            <Link href="/resume.pdf" className="rounded-full border px-4 py-2 font-medium transition-colors hover:bg-muted">
+              Resume ↗︎
+            </Link>
+          </div>
+        </BlurFade>
+      </section>
+
+      {/* EXPERIENCE */}
+      <section id="experience" aria-labelledby="experience-title">
+        <SectionHeading index="02" eyebrow="Experience" title={<span id="experience-title">Where I&apos;ve worked</span>} />
+        <div className="space-y-3">
           {DATA.work.map((work, id) => (
-            <BlurFade
-              key={work.company}
-              delay={BLUR_FADE_DELAY * 6 + id * 0.05}
-            >
+            <BlurFade key={work.company + work.start} inView delay={id * 0.05}>
               <ResumeCard
-                key={work.company}
                 logoUrl={work.logoUrl}
                 altText={work.company}
                 title={work.company}
@@ -131,194 +105,172 @@ export default function Page() {
           ))}
         </div>
       </section>
-      <section id="education">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 className="text-3xl font-bold">
-              <Highlighter
-                action="bracket"
-                color="#008080"
-                animationDuration={1000}
-                iterations={5}
-                padding={3}
-                isView={true}
-              >
-                Education
-              </Highlighter>
-            </h2>
-          </BlurFade>
-          {DATA.education.map((education, id) => (
-            <BlurFade
-              key={education.school}
-              delay={BLUR_FADE_DELAY * 8 + id * 0.05}
-            >
+
+      {/* EDUCATION */}
+      <section id="education" aria-labelledby="education-title">
+        <SectionHeading index="03" eyebrow="Education" title={<span id="education-title">Where I studied</span>} />
+        <div className="space-y-4">
+          {DATA.education.map((e) => (
+            <BlurFade key={e.school} inView>
               <ResumeCard
-                key={education.school}
-                href={education.href}
-                logoUrl={education.logoUrl}
-                altText={education.school}
-                title={education.school}
-                subtitle={education.degree}
-                period={`${education.start} - ${education.end}`}
+                href={e.href}
+                logoUrl={e.logoUrl}
+                altText={e.school}
+                title={e.school}
+                subtitle={e.degree}
+                period={`${e.start} - ${e.end}`}
               />
             </BlurFade>
           ))}
         </div>
+        <Certifications items={DATA.certifications} />
       </section>
-      <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-3 items-center justify-center">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 className="text-4xl font-bold">
-              <Highlighter
-                action="circle"
-                color="#7f0aa3"
-                animationDuration={1000}
-                iterations={5}
-                padding={5}
-                isView={true}
-              >
-                Skills
-              </Highlighter>
-            </h2>
-          </BlurFade>
-          <div className="flex flex-wrap gap-1">
+
+      {/* SKILLS */}
+      <section id="skills" aria-labelledby="skills-title">
+        <SectionHeading index="04" eyebrow="Skills" title={<span id="skills-title">What I work with</span>} />
+        <div className="grid items-center gap-8 md:grid-cols-2">
+          <ul className="flex flex-wrap gap-1.5">
             {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <Badge key={skill}>{skill}</Badge>
-              </BlurFade>
+              <li key={skill}>
+                <BlurFade inView delay={id * 0.02}>
+                  <Badge>{skill}</Badge>
+                </BlurFade>
+              </li>
             ))}
-          </div>
-          <div className="flex size-full max-w-lg items-center justify-center overflow-hidden rounded-lg border bg-background px-20 pb-20 pt-8">
+          </ul>
+          <div className="flex items-center justify-center overflow-hidden rounded-xl border bg-background px-10 pb-12 pt-6" data-card>
             <IconCloud iconSlugs={DATA.iconCloud} />
           </div>
         </div>
       </section>
-      <section id="projects">
-        <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 11}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                  My Projects
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  Check out my{" "}
-                  <Highlighter
-                    action="highlight"
-                    color="#87CEFA"
-                    padding={5}
-                    isView={true}
-                  >
-                    latest
-                  </Highlighter>{" "}
-                  work
-                </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I&apos;ve worked on a variety of projects, from simple
-                  websites to complex web applications. Here are a few of my
-                  favorites.
-                </p>
-              </div>
-            </div>
-          </BlurFade>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 max-w-[1100px] mx-auto">
-            {DATA.projects.map((project, id) => (
-              <BlurFade
-                key={project.title}
-                delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-              >
-                <ProjectCard
-                  href={project.href}
+
+      {/* PROJECTS */}
+      <section id="projects" aria-labelledby="projects-title">
+        <SectionHeading
+          index="05"
+          eyebrow="Projects"
+          title={<span id="projects-title">Things I&apos;ve built</span>}
+          lead="Hover a project for a quick preview, click it to open the source."
+        />
+        <BlurFade inView>
+        <ol className="space-y-3">
+          {DATA.projects.map((project, id) => {
+            const meta = projectMeta[project.title];
+            return (
+                <ProjectRow
                   key={project.title}
+                  index={id + 1}
+                  href={project.href}
                   title={project.title}
                   description={project.description}
                   dates={project.dates}
                   tags={project.technologies}
                   image={project.image}
-                  video={project.video}
                   links={project.links}
-                  shine={id < 3}
+                  stars={meta?.stars}
+                  language={meta?.language}
                 />
-              </BlurFade>
+            );
+          })}
+        </ol>
+        </BlurFade>
+      </section>
+
+      {/* OPEN SOURCE */}
+      <section id="open-source" aria-labelledby="oss-title" className="space-y-6">
+        <SectionHeading
+          index="06"
+          eyebrow="Open Source"
+          title={<span id="oss-title">Contributions</span>}
+          lead="Pull requests to public projects, plus my GitHub activity over the last year."
+        />
+        <BlurFade inView>
+          <ContributionGraph />
+        </BlurFade>
+        <OpenSource stars={ossStars} />
+      </section>
+
+      {/* TALKS & AWARDS */}
+      <section id="talks" aria-labelledby="talks-title">
+        <SectionHeading index="07" eyebrow="Talks & Awards" title={<span id="talks-title">Talks, hackathons &amp; competitions</span>} />
+        <BlurFade inView>
+          <ul className="mb-4 ml-4 divide-y divide-dashed border-l">
+            {DATA.hackathons.map((project) => (
+              <HackathonCard
+                key={project.title + project.dates}
+                title={project.title}
+                position={project.position ?? ""}
+                description={project.description}
+                location={project.location}
+                dates={project.dates}
+                image={project.image}
+                links={project.links}
+              />
             ))}
-          </div>
-        </div>
+          </ul>
+        </BlurFade>
       </section>
-      <section id="hackathons">
-        <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 13}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                  Hackathons
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  I like{" "}
-                  <Highlighter
-                    action="highlight"
-                    color="#3bd62d"
-                    padding={5}
-                    isView={true}
-                  >
-                    building
-                  </Highlighter>{" "}
-                  things
-                </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I have a knack for competing in hackathons and project
-                  competitions. Its always eye-opening to see the endless
-                  possibilities brought to life by a group of motivated and
-                  passionate individuals.
-                </p>
-              </div>
-            </div>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 14}>
-            <ul className="mb-4 ml-4 divide-y divide-dashed border-l">
-              {DATA.hackathons.map((project, id) => (
-                <BlurFade
-                  key={project.title + project.dates}
-                  delay={BLUR_FADE_DELAY * 15 + id * 0.05}
-                >
-                  <HackathonCard
-                    title={project.title}
-                    position={project.position ?? ""}
-                    type={project.type}
-                    description={project.description}
-                    location={project.location}
-                    dates={project.dates}
-                    image={project.image}
-                    links={project.links}
-                  />
-                </BlurFade>
-              ))}
-            </ul>
-          </BlurFade>
-        </div>
+
+      {/* WRITING */}
+      <section id="writing" aria-labelledby="writing-title">
+        <SectionHeading
+          index="08"
+          eyebrow="Writing"
+          title={<span id="writing-title">Blog series</span>}
+          lead="Long-form explainers on Medium. Open a series to see its posts."
+        />
+        <BlurFade inView>
+          <WritingSeries />
+        </BlurFade>
+        <p className="mt-4 text-sm text-muted-foreground">
+          More on{" "}
+          <a className="underline underline-offset-4" href="https://medium.com/@Omkar-Wagholikar" target="_blank" rel="noreferrer">
+            Medium ↗︎
+          </a>
+        </p>
       </section>
-      <section id="contact">
-        <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 16}>
-            <div className="space-y-3">
-              <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                Contact
-              </div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                Get in Touch
-              </h2>
-              <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Want to chat? Just shoot me a mail{" "}
-                <Link
-                  href={DATA.contact.social.Email.url}
-                  className="text-blue-500 hover:underline"
-                >
-                  with a direct question
-                </Link>{" "}
-                and I&apos;ll respond as soon as I can.
-              </p>
-            </div>
-          </BlurFade>
-        </div>
+
+      {/* RESEARCH */}
+      <section id="research" aria-labelledby="research-title">
+        <SectionHeading
+          index="09"
+          eyebrow="Research"
+          title={<span id="research-title">Papers</span>}
+          lead="Media provenance, wearables in healthcare, flexible electronics and technology in education."
+        />
+        <ResearchList />
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" aria-labelledby="contact-title" className="pb-16 text-center">
+        <SectionHeading index="10" eyebrow="Contact" title={<span id="contact-title">Get in touch</span>} />
+        <p className="mx-auto max-w-lg text-muted-foreground">
+          Want to chat about backend systems, observability or open source? Send a{" "}
+          <Link href={DATA.contact.social.Email.url} className="text-[hsl(var(--brand))] underline underline-offset-4">
+            mail
+          </Link>{" "}
+          and I&apos;ll reply as soon as I can.
+        </p>
+        <ul className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm">
+          {[
+            { label: "GitHub", href: DATA.contact.social.GitHub.url },
+            { label: "LinkedIn", href: DATA.contact.social.LinkedIn.url },
+            { label: "Email", href: DATA.contact.social.Email.url },
+          ].map((l) => (
+            <li key={l.label}>
+              <a
+                href={l.href}
+                target={l.href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border bg-card px-4 py-2 font-medium transition-all hover:-translate-y-0.5 hover:shadow-md"
+              >
+                {l.label}
+                <span aria-hidden>↗︎</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     </main>
   );
