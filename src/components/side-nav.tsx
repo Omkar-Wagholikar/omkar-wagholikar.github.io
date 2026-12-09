@@ -6,6 +6,7 @@ import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import { motion, useReducedMotion } from "framer-motion";
 import { MapPin } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -79,19 +80,53 @@ export function SideNav() {
         aria-label="Site sections"
         className="fixed inset-y-0 left-0 z-20 hidden w-72 flex-col justify-between overflow-hidden px-10 pb-24 pt-12 lg:flex [@media(max-height:820px)]:pb-24 [@media(max-height:820px)]:pt-10"
       >
+        {/* soft accent wash and a dashed edge that fades out top and bottom */}
+        <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[hsl(var(--brand)/0.06)] via-transparent to-transparent" />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-px border-r border-dashed border-border [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]"
+        />
         {/* barely-there dot grid, so the rail stays calm */}
         <DotPattern className="-z-10 opacity-20 blur-[0.6px] [mask-image:radial-gradient(ellipse_90%_70%_at_0%_40%,white,transparent_80%)]" />
 
         <div>
           <Link href="#about" onClick={(e) => go(e, "about")} className="block">
+            <div className="relative mb-5 size-12 [@media(max-height:860px)]:hidden">
+              <span
+                aria-hidden
+                className="absolute -inset-1.5 animate-spin rounded-full border-2 border-dotted border-[hsl(var(--brand)/0.55)] [animation-duration:28s] motion-reduce:animate-none"
+              />
+              <div className="relative size-full overflow-hidden rounded-full border-2 border-card shadow-md ring-1 ring-border">
+                <Image
+                  src={DATA.avatarUrl}
+                  alt=""
+                  width={160}
+                  height={160}
+                  className="size-full object-cover"
+                  style={{ objectPosition: "39% 47%", transform: "translate(11%, 3%) scale(2.3)", transformOrigin: "39% 47%" }}
+                />
+              </div>
+            </div>
             <p className="font-serif text-[34px] font-semibold leading-[1.1] tracking-tight [@media(max-height:780px)]:text-[28px]">{DATA.name}</p>
             <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
               Backend &amp; Application Engineer
             </p>
           </Link>
 
-          <nav className="mt-12 [@media(max-height:820px)]:mt-7">
+          <nav className="mt-10 [@media(max-height:820px)]:mt-7">
             <ol className="relative border-l-2 border-dotted border-[hsl(var(--brand)/0.45)]">
+              {/* solid fill: how far down the page you are */}
+              <motion.span
+                aria-hidden
+                className="pointer-events-none absolute -left-[2px] top-0 w-[2px] rounded-full bg-[hsl(var(--brand))] shadow-[0_0_8px_hsl(var(--brand)/0.6)]"
+                initial={false}
+                animate={{ height: markY ?? 0 }}
+                transition={
+                  reduce || !placed.current
+                    ? { duration: 0 }
+                    : { type: "spring", stiffness: 220, damping: 26, mass: 0.7 }
+                }
+              />
               {/* glowing marker that glides to the active item */}
               <motion.span
                 aria-hidden
@@ -156,13 +191,31 @@ export function SideNav() {
         </div>
 
         <div className="space-y-5">
-          <div className="space-y-1.5 border-l-2 border-dotted border-[hsl(var(--brand)/0.45)] pl-4 [@media(max-height:780px)]:hidden">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/80">Now</p>
-            <p className="font-serif text-[15px] leading-snug">Backend Engineer, Intangles</p>
-            <p className="font-serif text-[15px] leading-snug text-muted-foreground">
-              Master&apos;s in AI &amp; ML
-              <span className="block font-mono text-[10px] uppercase tracking-[0.14em]">BITS WILP</span>
+          <div className="rounded-xl border bg-card/80 p-3.5 shadow-sm backdrop-blur-sm [@media(max-height:780px)]:hidden">
+            <p className="mb-2.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/80">
+              <span aria-hidden className="relative flex size-1.5">
+                <span className="absolute inset-0 animate-ping rounded-full bg-[hsl(var(--brand)/0.6)] [animation-duration:2.2s] motion-reduce:animate-none" />
+                <span className="relative size-1.5 rounded-full bg-[hsl(var(--brand))]" />
+              </span>
+              Now
             </p>
+            <ul className="space-y-2">
+              {[
+                ["Backend Engineer", "Intangles"],
+                ["Master's in AI & ML", "BITS WILP"],
+              ].map(([main, sub]) => (
+                <li key={main} className="flex gap-2.5 font-serif text-[14px] leading-snug">
+                  <span
+                    aria-hidden
+                    className="mt-[0.55em] size-[5px] shrink-0 rotate-45 rounded-[1px] bg-[hsl(var(--brand))] shadow-[0_0_0_2.5px_hsl(var(--brand)/0.15)]"
+                  />
+                  <span>
+                    {main}
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{sub}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
           <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
             <MapPin aria-hidden className="size-4 text-[hsl(var(--brand))]" />

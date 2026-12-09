@@ -1,18 +1,17 @@
-import { HackathonCard } from "@/components/hackathon-card";
-import BlurFade from "@/components/magicui/blur-fade";
 import { Certifications } from "@/components/certifications";
 import { ContributionGraph } from "@/components/contribution-graph";
+import { HackathonCard } from "@/components/hackathon-card";
+import BlurFade from "@/components/magicui/blur-fade";
 import { OpenSource } from "@/components/open-source";
 import { ProjectRow } from "@/components/project-row";
 import { ResearchList } from "@/components/research-list";
 import { ResumeCard } from "@/components/resume-card";
-import { SectionHeading } from "@/components/section-heading";
-import { WritingSeries } from "@/components/writing-series";
-import { Badge } from "@/components/ui/badge";
-import IconCloud from "@/components/ui/icon-cloud";
+import { SectionHeading, SubHeading } from "@/components/section-heading";
+import { ShowMore } from "@/components/show-more";
 import { LineShadowText } from "@/components/ui/line-shadow-text";
 import ShineBorder from "@/components/ui/shine-border";
-import { openSource, PROJECT_REPOS } from "@/data/extras";
+import { WritingSeries } from "@/components/writing-series";
+import { FEATURED_PROJECTS, openSource, PROJECT_REPOS, research } from "@/data/extras";
 import { DATA } from "@/data/resume";
 import { getRepoMeta } from "@/lib/github";
 import Image from "next/image";
@@ -30,6 +29,45 @@ export default async function Page() {
   );
   const ossStars = Object.fromEntries(
     await Promise.all(openSource.map(async (r) => [r.repo, (await getRepoMeta(r.repo))?.stars] as const)),
+  );
+
+  // Headline numbers are derived from the data files so they never drift from the page.
+  const mergedPRs = openSource.flatMap((r) => r.prs).filter((p) => p.state === "merged").length;
+
+  const featured = FEATURED_PROJECTS.map((t) => DATA.projects.find((p) => p.title === t)!);
+  const more = DATA.projects.filter((p) => !(FEATURED_PROJECTS as readonly string[]).includes(p.title));
+  const row = (project: (typeof DATA.projects)[number], index: number) => {
+    const meta = projectMeta[project.title];
+    return (
+      <ProjectRow
+        key={project.title}
+        index={index}
+        href={project.href}
+        title={project.title}
+        description={project.description}
+        dates={project.dates}
+        tags={project.technologies}
+        image={project.image}
+        links={project.links}
+        stars={meta?.stars}
+        language={meta?.language}
+      />
+    );
+  };
+  const job = (work: (typeof DATA.work)[number], id: number) => (
+    <BlurFade key={work.company + work.start} inView delay={id * 0.05}>
+      <ResumeCard
+        logoUrl={work.logoUrl}
+        altText={work.company}
+        title={work.company}
+        subtitle={work.title}
+        href={work.href}
+        badges={work.badges}
+        period={`${work.start} - ${work.end ?? "Present"}`}
+        bullets={work.bullets}
+        details={work.details}
+      />
+    </BlurFade>
   );
 
   return (
@@ -50,7 +88,7 @@ export default async function Page() {
         </div>
 
         <BlurFade delay={D * 2}>
-          <ShineBorder
+          <ShineBorder borderRadius={12}
             color={["#640D5F", "#D91656", "#EE66A6", "#FFEB55"]}
             className="w-full place-items-stretch rounded-xl bg-card p-6 text-card-foreground shadow-xl sm:p-8 dark:bg-card dark:text-card-foreground"
           >
@@ -85,30 +123,21 @@ export default async function Page() {
         </BlurFade>
       </section>
 
-      {/* EXPERIENCE */}
-      <section id="experience" aria-labelledby="experience-title">
-        <SectionHeading index="02" eyebrow="Experience" title={<span id="experience-title">Where I&apos;ve worked</span>} />
-        <div className="space-y-3">
-          {DATA.work.map((work, id) => (
-            <BlurFade key={work.company + work.start} inView delay={id * 0.05}>
-              <ResumeCard
-                logoUrl={work.logoUrl}
-                altText={work.company}
-                title={work.company}
-                subtitle={work.title}
-                href={work.href}
-                badges={work.badges}
-                period={`${work.start} - ${work.end ?? "Present"}`}
-                description={work.description}
-              />
-            </BlurFade>
-          ))}
-        </div>
-      </section>
+      {/* WORK */}
+      <section id="work" aria-labelledby="work-title">
+        <SectionHeading
+          index="02"
+          eyebrow="Work"
+          title={<span id="work-title">Where I&apos;ve worked</span>}
+          lead="The headline results per role. Pause on one to see the full detail."
+        />
+        <SubHeading className="!mt-0">Experience</SubHeading>
+        <div className="space-y-6">{DATA.work.slice(0, 3).map((w, i) => job(w, i))}</div>
+        <ShowMore label={`Show ${DATA.work.length - 3} earlier roles`}>
+          <div className="space-y-6">{DATA.work.slice(3).map((w, i) => job(w, i))}</div>
+        </ShowMore>
 
-      {/* EDUCATION */}
-      <section id="education" aria-labelledby="education-title">
-        <SectionHeading index="03" eyebrow="Education" title={<span id="education-title">Where I studied</span>} />
+        <SubHeading>Education</SubHeading>
         <div className="space-y-4">
           {DATA.education.map((e) => (
             <BlurFade key={e.school} inView>
@@ -123,77 +152,68 @@ export default async function Page() {
             </BlurFade>
           ))}
         </div>
-        <Certifications items={DATA.certifications} />
-      </section>
-
-      {/* SKILLS */}
-      <section id="skills" aria-labelledby="skills-title">
-        <SectionHeading index="04" eyebrow="Skills" title={<span id="skills-title">What I work with</span>} />
-        <div className="grid items-center gap-8 md:grid-cols-2">
-          <ul className="flex flex-wrap gap-1.5">
-            {DATA.skills.map((skill, id) => (
-              <li key={skill}>
-                <BlurFade inView delay={id * 0.02}>
-                  <Badge>{skill}</Badge>
-                </BlurFade>
-              </li>
-            ))}
-          </ul>
-          <div className="flex items-center justify-center overflow-hidden rounded-xl border bg-background px-10 pb-12 pt-6" data-card>
-            <IconCloud iconSlugs={DATA.iconCloud} />
-          </div>
+        <div className="mt-4">
+          <Certifications items={DATA.certifications} />
         </div>
       </section>
 
       {/* PROJECTS */}
       <section id="projects" aria-labelledby="projects-title">
         <SectionHeading
-          index="05"
+          index="03"
           eyebrow="Projects"
           title={<span id="projects-title">Things I&apos;ve built</span>}
-          lead="Hover a project for a quick preview, click it to open the source."
+          lead="Three flagship projects first. Pause on one to expand it, click to open the source."
         />
         <BlurFade inView>
-        <ol className="space-y-3">
-          {DATA.projects.map((project, id) => {
-            const meta = projectMeta[project.title];
-            return (
-                <ProjectRow
-                  key={project.title}
-                  index={id + 1}
-                  href={project.href}
-                  title={project.title}
-                  description={project.description}
-                  dates={project.dates}
-                  tags={project.technologies}
-                  image={project.image}
-                  links={project.links}
-                  stars={meta?.stars}
-                  language={meta?.language}
-                />
-            );
-          })}
-        </ol>
+          <ol className="space-y-3">{featured.map((p, i) => row(p, i + 1))}</ol>
         </BlurFade>
+        <ShowMore label={`Show ${more.length} more projects`}>
+          <ol className="space-y-3">{more.map((p, i) => row(p, featured.length + i + 1))}</ol>
+        </ShowMore>
       </section>
 
-      {/* OPEN SOURCE */}
-      <section id="open-source" aria-labelledby="oss-title" className="space-y-6">
+      {/* CONTRIBUTIONS: open source + research */}
+      <section id="contributions" aria-labelledby="contrib-title">
         <SectionHeading
-          index="06"
-          eyebrow="Open Source"
-          title={<span id="oss-title">Contributions</span>}
-          lead="Pull requests to public projects, plus my GitHub activity over the last year."
+          index="04"
+          eyebrow="Contributions"
+          title={<span id="contrib-title">Open source &amp; research</span>}
+          lead="Code merged into public projects, and papers I have co-authored."
         />
-        <BlurFade inView>
-          <ContributionGraph />
-        </BlurFade>
+        <SubHeading aside={`${mergedPRs} merged PRs`}>Open source</SubHeading>
         <OpenSource stars={ossStars} />
+        <ShowMore label="Show last year's GitHub activity" hideLabel="Hide activity">
+          <ContributionGraph />
+        </ShowMore>
+
+        <SubHeading aside={`${research.length} papers`}>Research</SubHeading>
+        <ResearchList items={research.slice(0, 3)} />
+        <ShowMore label={`Show ${research.length - 3} more papers`}>
+          <ResearchList items={research.slice(3)} start={4} />
+        </ShowMore>
       </section>
 
-      {/* TALKS & AWARDS */}
-      <section id="talks" aria-labelledby="talks-title">
-        <SectionHeading index="07" eyebrow="Talks & Awards" title={<span id="talks-title">Talks, hackathons &amp; competitions</span>} />
+      {/* WRITING & TALKS */}
+      <section id="writing" aria-labelledby="writing-title">
+        <SectionHeading
+          index="05"
+          eyebrow="Writing & Talks"
+          title={<span id="writing-title">Writing and talks</span>}
+          lead="Long-form explainers on Medium, and where I have spoken or competed."
+        />
+        <SubHeading aside="Medium">Blog series</SubHeading>
+        <BlurFade inView>
+          <WritingSeries />
+        </BlurFade>
+        <p className="mt-4 text-sm text-muted-foreground">
+          More on{" "}
+          <a className="underline underline-offset-4" href="https://medium.com/@Omkar-Wagholikar" target="_blank" rel="noreferrer">
+            Medium ↗︎
+          </a>
+        </p>
+
+        <SubHeading>Talks, hackathons &amp; competitions</SubHeading>
         <BlurFade inView>
           <ul className="mb-4 ml-4 divide-y divide-dashed border-l">
             {DATA.hackathons.map((project) => (
@@ -212,39 +232,9 @@ export default async function Page() {
         </BlurFade>
       </section>
 
-      {/* WRITING */}
-      <section id="writing" aria-labelledby="writing-title">
-        <SectionHeading
-          index="08"
-          eyebrow="Writing"
-          title={<span id="writing-title">Blog series</span>}
-          lead="Long-form explainers on Medium. Open a series to see its posts."
-        />
-        <BlurFade inView>
-          <WritingSeries />
-        </BlurFade>
-        <p className="mt-4 text-sm text-muted-foreground">
-          More on{" "}
-          <a className="underline underline-offset-4" href="https://medium.com/@Omkar-Wagholikar" target="_blank" rel="noreferrer">
-            Medium ↗︎
-          </a>
-        </p>
-      </section>
-
-      {/* RESEARCH */}
-      <section id="research" aria-labelledby="research-title">
-        <SectionHeading
-          index="09"
-          eyebrow="Research"
-          title={<span id="research-title">Papers</span>}
-          lead="Media provenance, wearables in healthcare, flexible electronics and technology in education."
-        />
-        <ResearchList />
-      </section>
-
       {/* CONTACT */}
       <section id="contact" aria-labelledby="contact-title" className="pb-16 text-center">
-        <SectionHeading index="10" eyebrow="Contact" title={<span id="contact-title">Get in touch</span>} />
+        <SectionHeading index="06" eyebrow="Contact" title={<span id="contact-title">Get in touch</span>} />
         <p className="mx-auto max-w-lg text-muted-foreground">
           Want to chat about backend systems, observability or open source? Send a{" "}
           <Link href={DATA.contact.social.Email.url} className="text-[hsl(var(--brand))] underline underline-offset-4">

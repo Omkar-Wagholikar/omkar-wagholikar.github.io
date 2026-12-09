@@ -117,6 +117,16 @@ export const DATA = {
             location: "Pune",
             title: "Backend Software Development Engineer",
             logoUrl: "/Intangles.png",
+            bullets: [
+                "**4x throughput** on the most-used event consumer",
+                "Led the org-wide **OpenTelemetry** rollout",
+                "Cut redundant reads, shipped **TimescaleDB** fixes",
+            ],
+            details: [
+                "**Boosted throughput by 4x** for the org's most-used event consumer, using a **Redis-cached short-circuit** and a heuristics-based approach with **push invalidation** to minimize redundant compute.",
+                "Owned the **end-to-end OpenTelemetry rollout**, establishing the entire org's **observability baseline**.",
+                "Drove a **platform stability initiative on TimescaleDB**: profiled consumption patterns, cut redundant reads and double-count queries, and shipped several **database optimizations**.",
+            ],
             start: "June 2026",
             end: "Present",
             description:
@@ -129,6 +139,16 @@ export const DATA = {
             location: "Pune",
             title: "Associate Software Development Engineer",
             logoUrl: "/nice.png",
+            bullets: [
+                "Sped up critical **C#** backend paths",
+                "Fixed an infinite **DLQ** reprocessing loop",
+                "Built checkpointed ingestion on **AWS**",
+            ],
+            details: [
+                "**Optimized core backend application logic in C#**, improving performance and reliability of critical paths.",
+                "**Fixed an infinite reprocessing issue in the DLQ** by debugging and correcting routing logic to prevent retries.",
+                "Designed **document ingestion pipelines** with checkpointing, batch processing, and retry/failure handling, using **AWS Bedrock, Lambda, and Batch** for scalable, event-driven solutions.",
+            ],
             start: "July 2025",
             end: "May 2026",
             description:
@@ -141,6 +161,15 @@ export const DATA = {
             location: "Pune",
             title: "Project Assistant",
             logoUrl: "/pkc.png",
+            bullets: [
+                "Built a **national-level** data-challenge platform",
+                "Large-upload pipeline on **Azure**",
+            ],
+            details: [
+                "**Architected and deployed a full-stack platform** for a national-level data challenge competition.",
+                "Designed a **scalable submission pipeline** handling large user file uploads via **Azure object storage**.",
+                "Created **internal tools** for communication, contact registration, and workflow automation.",
+            ],
             start: "October 2024",
             end: "February 2025",
             description:
@@ -153,6 +182,15 @@ export const DATA = {
             location: "Mumbai",
             title: "Software Engineering Intern, Digital and Technology",
             logoUrl: "/generalmills.png",
+            bullets: [
+                "File-ingestion project on **BigQuery**",
+                "**DBT** quality checks in Airflow",
+            ],
+            details: [
+                "Worked with the Data Engineering team on a commercial **File Data Ingestion** project utilizing **BigQuery**.",
+                "Established **standardized procedures** for incoming file management via shared mailbox and GCP Buckets.",
+                "Executed the FDI process with **data quality checks using DBT**, integrated into **Airflow DAGs**.",
+            ],
             start: "June 2024",
             end: "August 2024",
             description:
@@ -165,6 +203,15 @@ export const DATA = {
             location: "Pune",
             title: "Research Associate",
             logoUrl: "/pkc.png",
+            bullets: [
+                "Government project on Docker, Elasticsearch, DRF",
+                "Built a **RAG** retrieval system",
+            ],
+            details: [
+                "Developed solutions for a **Central Government problem statement** using Docker, Elastic Search, and DRF.",
+                "Led the **full project lifecycle** from requirement analysis to system design, development, and deployment.",
+                "Implemented a **custom Information Retrieval System using RAG** to assist social healthcare workers.",
+            ],
             start: "November 2023",
             end: "February 2024",
             description:
@@ -176,7 +223,7 @@ export const DATA = {
             school: "BITS Pilani, Work Integrated Learning Programmes (WILP)",
             href: "https://www.bits-pilani-wilp.ac.in",
             degree: "Master's in Artificial Intelligence and Machine Learning",
-            logoUrl: "/bits.png",
+            logoUrl: "/bits.svg",
             start: "October 2026",
             end: "October 2028",
         },

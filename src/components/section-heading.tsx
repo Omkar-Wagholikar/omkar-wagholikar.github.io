@@ -23,3 +23,12 @@ export function SectionHeading({
     </BlurFade>
   );
 }
+
+export function SubHeading({ children, aside, className }: { children: React.ReactNode; aside?: string; className?: string }) {
+  return (
+    <div className={`mb-4 mt-12 flex items-baseline justify-between gap-4 border-b border-dashed pb-2 ${className ?? ""}`}>
+      <h3 className="font-display text-xl font-semibold tracking-tight">{children}</h3>
+      {aside && <span className="font-mono text-xs text-muted-foreground">{aside}</span>}
+    </div>
+  );
+}

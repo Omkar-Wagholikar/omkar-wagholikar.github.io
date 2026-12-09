@@ -31,31 +31,31 @@ export default function ShineBorder({
   className,
   children,
 }: ShineBorderProps) {
+  const colors = color instanceof Array ? color : [color];
   return (
     <div
-      style={
-        {
-          "--border-radius": `${borderRadius}px`,
-        } as React.CSSProperties
-      }
-      className={cn(
-        "relative grid min-h-[60px] w-fit min-w-[300px] place-items-center rounded-[--border-radius] bg-white p-3 text-black dark:bg-black dark:text-white",
-        className,
-      )}
+      style={{ borderRadius, padding: borderWidth }}
+      className="relative isolate w-full overflow-hidden [transform:translateZ(0)]"
     >
+      {/* Rotating conic gradient: animated with transform only (GPU-composited),
+          so it never repaints or flickers while scrolling. */}
       <div
-        style={
-          {
-            "--border-width": `${borderWidth}px`,
-            "--border-radius": `${borderRadius}px`,
-            "--duration": `${duration}s`,
-            "--mask-linear-gradient": `linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)`,
-            "--background-radial-gradient": `radial-gradient(transparent,transparent, ${color instanceof Array ? color.join(",") : color},transparent,transparent)`,
-          } as React.CSSProperties
-        }
-        className={`pointer-events-none before:bg-shine-size before:absolute before:inset-0 before:aspect-square before:size-full before:rounded-[--border-radius] before:p-[--border-width] before:will-change-[background-position] before:content-[""] before:![-webkit-mask-composite:xor] before:![mask-composite:exclude] before:[background-image:--background-radial-gradient] before:[background-size:300%_300%] before:[mask:--mask-linear-gradient] motion-safe:before:animate-shine`}
-      ></div>
-      {children}
+        aria-hidden
+        style={{
+          animationDuration: `${duration}s`,
+          background: `conic-gradient(from 0deg, ${[...colors, colors[0]].join(",")})`,
+        }}
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[300%] -translate-x-1/2 -translate-y-1/2 animate-spin will-change-transform [animation-timing-function:linear] motion-reduce:animate-none"
+      />
+      <div
+        style={{ borderRadius: Math.max(borderRadius - borderWidth, 0) }}
+        className={cn(
+          "relative grid min-h-[60px] w-full min-w-[300px] place-items-center bg-white p-3 text-black dark:bg-black dark:text-white",
+          className,
+        )}
+      >
+        {children}
+      </div>
     </div>
   );
 }

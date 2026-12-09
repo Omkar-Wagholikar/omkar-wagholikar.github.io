@@ -1,10 +1,10 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 
 interface Props {
   index: number;
@@ -19,108 +19,105 @@ interface Props {
   language?: string | null;
 }
 
-const POP_W = 380;
-const POP_H = 440; // approximate; used only to decide whether to flip above the row
+const OPEN_DELAY = 350; // hover and wait
+const CLOSE_DELAY = 150;
 
+/** A numbered project tile that expands in place on hover (after a short wait) or keyboard focus,
+ *  and contracts again when the pointer or focus moves elsewhere. */
 export function ProjectRow({ index, title, href, description, dates, tags, image, links, stars, language }: Props) {
-  const rowRef = useRef<HTMLLIElement>(null);
+  const [open, setOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>();
-  const [pop, setPop] = useState<{ top: number; left: number } | null>(null);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
 
-  const show = useCallback(() => {
-    if (!window.matchMedia("(hover: hover) and (min-width: 1024px)").matches) return;
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const schedule = useCallback((next: boolean, delay: number) => {
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      const r = rowRef.current?.getBoundingClientRect();
-      if (!r) return;
-      const left = Math.min(Math.max(12, r.left + 48), window.innerWidth - POP_W - 12);
-      const below = r.bottom + 8;
-      const top = below + POP_H < window.innerHeight ? below : Math.max(12, r.top - POP_H - 8);
-      setPop({ top, left });
-    }, 150);
+    timer.current = setTimeout(() => setOpen(next), delay);
   }, []);
-  const hide = useCallback(() => {
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setPop(null), 120);
-  }, []);
-  useEffect(() => {
-    const off = () => setPop(null);
-    window.addEventListener("scroll", off, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", off);
-      clearTimeout(timer.current);
-    };
-  }, []);
+
+  const onEnter = () => {
+    // Touch devices have no hover; they just open the project link.
+    if (window.matchMedia("(hover: hover)").matches) schedule(true, OPEN_DELAY);
+  };
 
   return (
     <li
-      ref={rowRef}
-      onMouseEnter={show}
-      onMouseLeave={hide}
-      onFocus={show}
-      onBlur={hide}
-      className="group rounded-xl border bg-card px-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+      onMouseEnter={onEnter}
+      onMouseLeave={() => schedule(false, CLOSE_DELAY)}
+      onFocus={() => schedule(true, 0)}
+      onBlur={(e) => {
+        // Contract only when focus leaves the whole tile
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) schedule(false, 0);
+      }}
+      onKeyDown={(e) => e.key === "Escape" && schedule(false, 0)}
+      className={cn(
+        "group rounded-xl border bg-card px-5 transition-all duration-300",
+        open ? "shadow-lg" : "hover:shadow-md",
+      )}
     >
-      <Link href={href ?? "#"} target="_blank" rel="noreferrer" className="grid grid-cols-[2.5rem_1fr] gap-x-4 py-4 outline-offset-4">
-        <span className="pt-0.5 font-mono text-sm text-muted-foreground tabular-nums">{String(index).padStart(2, "0")}</span>
+      <Link href={href ?? "#"} target="_blank" rel="noreferrer" className="grid grid-cols-[2.5rem_1fr] gap-x-4 pt-4 outline-offset-4">
+        <span className="pt-0.5 font-mono text-sm tabular-nums text-muted-foreground">{String(index).padStart(2, "0")}</span>
         <span className="min-w-0">
           <span className="flex items-center gap-3">
-            <span className="font-medium underline decoration-foreground/40 underline-offset-4 transition-colors group-hover:decoration-[hsl(var(--brand))]">
+            <span
+              className={cn(
+                "font-medium underline underline-offset-4 transition-colors",
+                open ? "decoration-[hsl(var(--brand))]" : "decoration-foreground/40",
+              )}
+            >
               {title}
             </span>
             <span aria-hidden className="h-px flex-1 border-t border-dotted border-muted-foreground/50" />
-            <span aria-hidden className="text-lg leading-none transition-transform duration-200 group-hover:translate-x-1">→</span>
+            <span aria-hidden className={cn("text-lg leading-none transition-transform duration-300", open && "translate-x-1")}>→</span>
           </span>
-          <span className="mt-2 line-clamp-2 block text-pretty text-sm leading-relaxed text-muted-foreground">{description}</span>
+          <span className="mt-2 block text-pretty text-sm leading-relaxed text-muted-foreground">{description}</span>
         </span>
       </Link>
 
-      {mounted &&
-        pop &&
-        createPortal(
-          <div
-            role="tooltip"
-            onMouseEnter={() => clearTimeout(timer.current)}
-            onMouseLeave={hide}
-            style={{ top: pop.top, left: pop.left, width: POP_W }}
-            className="fixed z-40 animate-in fade-in-0 zoom-in-95 overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-2xl duration-150"
-          >
-            {image && <Image src={image} alt="" width={720} height={400} className="h-44 w-full object-cover object-top" />}
-            <div className="space-y-3 p-4">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h4 className="font-display text-base font-semibold leading-tight">{title}</h4>
-                  <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">{dates}</p>
-                </div>
-                {typeof stars === "number" && (
-                  <span className="shrink-0 font-mono text-xs text-muted-foreground" title="GitHub stars">★ {stars}</span>
-                )}
-              </div>
-              <p className="text-pretty text-xs leading-relaxed text-muted-foreground">{description}</p>
+      {/* Expanding details. Invisible while closed, so its links are not tabbable. */}
+      <div
+        className={cn(
+          "grid transition-[grid-template-rows,opacity,visibility] duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
+          open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="overflow-hidden">
+          <div className="grid gap-4 pb-4 pl-[3.5rem] pt-4 sm:grid-cols-[11rem_1fr]">
+            {image ? (
+              <Image
+                src={image}
+                alt=""
+                width={440}
+                height={280}
+                className="aspect-[16/10] w-full rounded-lg border object-cover object-top"
+              />
+            ) : null}
+            <div className={cn("flex min-w-0 flex-col gap-3", !image && "sm:col-span-2")}>
+              <p className="font-mono text-[11px] text-muted-foreground">
+                {[dates, stars && stars > 0 ? `★ ${stars}` : null, language].filter(Boolean).join("  ·  ")}
+              </p>
               <div className="flex flex-wrap gap-1">
                 {tags.map((t) => (
-                  <Badge key={t} variant="secondary" className="rounded-full px-2 py-0 text-[10px] font-normal">{t}</Badge>
+                  <Badge key={t} variant="secondary" className="rounded-full px-2 py-0 text-[10px] font-normal">
+                    {t}
+                  </Badge>
                 ))}
               </div>
-              <div className="flex items-center justify-between pt-1">
-                <div className="flex flex-wrap gap-1.5">
-                  {links?.map((l, i) => (
-                    <Link key={i} href={l.href} target="_blank">
-                      <Badge variant="outline" className="flex gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-normal">
-                        {l.icon}
-                        {l.type}
-                      </Badge>
-                    </Link>
-                  ))}
-                </div>
-                {language && <span className="text-[10px] text-muted-foreground">{language}</span>}
+              <div className="flex flex-wrap gap-1.5">
+                {links?.map((l, i) => (
+                  <Link key={i} href={l.href} target="_blank">
+                    <Badge variant="outline" className="flex gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-normal">
+                      {l.icon}
+                      {l.type}
+                    </Badge>
+                  </Link>
+                ))}
               </div>
             </div>
-          </div>,
-          document.body,
-        )}
+          </div>
+        </div>
+      </div>
+      <div className={cn("transition-[padding] duration-500", open ? "pb-0" : "pb-4")} />
     </li>
   );
 }

@@ -3,16 +3,15 @@
 
 export const SECTIONS = [
   { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
-  { id: "skills", label: "Skills" },
+  { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
-  { id: "open-source", label: "Open Source" },
-  { id: "talks", label: "Talks & Awards" },
-  { id: "writing", label: "Writing" },
-  { id: "research", label: "Research" },
+  { id: "contributions", label: "Contributions" },
+  { id: "writing", label: "Writing & Talks" },
   { id: "contact", label: "Contact" },
 ] as const;
+
+// Flagship projects shown first (the same three your resume leads with).
+export const FEATURED_PROJECTS = ["Project MAVIS", "BRAGS: Build your own RAGs", "Cloudrive"] as const;
 
 export type PR = { title: string; url: string; state: "merged" | "open" | "closed" };
 
