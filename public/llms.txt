@@ -1,0 +1,15 @@
+# Omkar Wagholikar
+
+> Backend software engineer based in Pune, India. Works on event-driven data pipelines, observability (OpenTelemetry) and on-device RAG tooling. Open-source contributor and published researcher.
+
+## Links
+- [Portfolio](https://omkar-wagholikar.github.io): work, projects, open-source contributions, research papers, writing and talks
+- [GitHub](https://github.com/Omkar-Wagholikar)
+- [LinkedIn](https://linkedin.com/in/omkar-wagholikar)
+- [Resume (PDF)](https://omkar-wagholikar.github.io/resume.pdf)
+
+## Focus areas
+- Backend engineering: Python, Java, TypeScript, C#, Django, Kafka, Redis, PostgreSQL/TimescaleDB
+- Data engineering: Airflow, dbt, BigQuery
+- Observability: OpenTelemetry, distributed tracing
+- Research: image provenance, retrieval-augmented generation

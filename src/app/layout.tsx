@@ -2,26 +2,31 @@ import Navbar from "@/components/navbar";
 import { SideNav } from "@/components/side-nav";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { JsonLd } from "@/components/json-ld";
 import { DATA } from "@/data/resume";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { DotPattern } from "@/components/ui/dot-pattern";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-    metadataBase: new URL(DATA.url),
+    metadataBase: new URL(SITE_URL),
+    alternates: { canonical: "/" },
     title: {
-        default: DATA.name,
+        default: SITE_TITLE,
         template: `%s | ${DATA.name}`,
     },
-    description: DATA.description,
+    description: SITE_DESCRIPTION,
     openGraph: {
-        title: `${DATA.name}`,
-        description: DATA.description,
-        url: DATA.url,
+        title: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        url: SITE_URL,
         siteName: `${DATA.name}`,
         locale: "en_US",
-        type: "website",
+        type: "profile",
+        firstName: "Omkar",
+        lastName: "Wagholikar",
     },
     robots: {
         index: true,
@@ -35,7 +40,8 @@ export const metadata: Metadata = {
         },
     },
     twitter: {
-        title: `${DATA.name}`,
+        title: SITE_TITLE,
+        description: SITE_DESCRIPTION,
         card: "summary_large_image",
     },
     verification: {
@@ -52,6 +58,7 @@ export default function RootLayout({
     return (
         <html lang="en" suppressHydrationWarning>
             <body className={cn("min-h-screen bg-background font-sans antialiased")}>
+                <JsonLd />
                 <ThemeProvider attribute="class" defaultTheme="light">
                     <TooltipProvider delayDuration={0}>
                         <SideNav />
