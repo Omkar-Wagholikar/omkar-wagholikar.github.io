@@ -1,0 +1,31 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Omkar Wagholikar",
+    "identifier": "https://omkar-wagholikar.github.io/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:omkar-wagholikar.github.io:profile:index",
+      "displayName": "Omkar Wagholikar public profile",
+      "type": "text/plain",
+      "url": "https://omkar-wagholikar.github.io/llms.txt",
+      "description": "Public profile: experience, projects, open-source contributions, research papers and writing. Markdown served as plain text.",
+      "representativeQueries": [
+        "What does Omkar Wagholikar work on?",
+        "Which open-source projects has Omkar Wagholikar contributed to?"
+      ]
+    },
+    {
+      "identifier": "urn:air:omkar-wagholikar.github.io:profile:full",
+      "displayName": "Omkar Wagholikar full profile",
+      "type": "text/plain",
+      "url": "https://omkar-wagholikar.github.io/llms-full.txt",
+      "description": "Full role-by-role detail, project descriptions, PR links, papers, blog posts, talks and education. Markdown served as plain text.",
+      "representativeQueries": [
+        "Summarize Omkar Wagholikar's backend engineering experience.",
+        "What research papers has Omkar Wagholikar published?"
+      ]
+    }
+  ]
+}

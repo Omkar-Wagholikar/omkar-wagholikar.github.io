@@ -2,6 +2,6 @@
 
 import { AnimatedThemeToggler } from "./ui/animated-theme-toggler";
 
-export function ModeToggle() {
-  return <AnimatedThemeToggler />;
+export function ModeToggle(props: React.ComponentProps<typeof AnimatedThemeToggler>) {
+  return <AnimatedThemeToggler {...props} />;
 }

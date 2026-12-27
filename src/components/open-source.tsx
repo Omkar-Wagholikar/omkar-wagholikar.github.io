@@ -1,3 +1,5 @@
+import { BulletNode } from "@/components/bullets";
+import { LiveStars } from "@/components/live-stars";
 import BlurFade from "@/components/magicui/blur-fade";
 import { openSource, type PR } from "@/data/extras";
 import { cn } from "@/lib/utils";
@@ -20,17 +22,17 @@ export function OpenSource({ stars }: { stars: Record<string, number | undefined
                   {r.repo}
                 </a>
               </h3>
-              {stars[r.repo] != null && (
-                <span className="shrink-0 font-mono text-xs text-muted-foreground" title="GitHub stars">
-                  ★ {stars[r.repo]!.toLocaleString()}
-                </span>
-              )}
+              <LiveStars repo={r.repo} initial={stars[r.repo]} className="shrink-0 font-mono text-xs text-muted-foreground" />
             </div>
             <p className="mt-1 text-xs text-muted-foreground">{r.blurb}</p>
             <ul className="mt-4 space-y-2">
               {r.prs.map((p) => (
-                <li key={p.url} className="flex items-start gap-2 text-sm">
-                  <span className={cn("mt-0.5 shrink-0 rounded-full px-2 py-px text-[10px] font-medium capitalize", STATE[p.state])}>{p.state}</span>
+                <li key={p.url} className="flex items-start gap-2.5 text-sm">
+                  <BulletNode className="mt-[0.3rem]" />
+                  {/* every listed PR is merged, so only an open or closed one gets a label */}
+                  {p.state !== "merged" && (
+                    <span className={cn("mt-0.5 shrink-0 rounded-md px-1.5 py-px text-[10px] font-medium capitalize", STATE[p.state])}>{p.state}</span>
+                  )}
                   <a href={p.url} target="_blank" rel="noreferrer" className="text-pretty leading-snug text-foreground/90 hover:underline">
                     {p.title}
                   </a>

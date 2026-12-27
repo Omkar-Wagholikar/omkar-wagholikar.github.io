@@ -1,5 +1,4 @@
 import Navbar from "@/components/navbar";
-import { SideNav } from "@/components/side-nav";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { JsonLd } from "@/components/json-ld";
@@ -7,12 +6,23 @@ import { DATA } from "@/data/resume";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { DotPattern } from "@/components/ui/dot-pattern";
 import { cn } from "@/lib/utils";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+export const viewport: Viewport = {
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#eceef1" },
+        { media: "(prefers-color-scheme: dark)", color: "#131417" },
+    ],
+};
+
 export const metadata: Metadata = {
+    manifest: "/manifest.webmanifest",
     metadataBase: new URL(SITE_URL),
-    alternates: { canonical: "/" },
+    alternates: {
+        canonical: "/",
+        types: { "application/rss+xml": "/feed.xml" },
+    },
     title: {
         default: SITE_TITLE,
         template: `%s | ${DATA.name}`,
@@ -28,6 +38,8 @@ export const metadata: Metadata = {
         firstName: "Omkar",
         lastName: "Wagholikar",
     },
+    authors: [{ name: DATA.name, url: SITE_URL }],
+    creator: DATA.name,
     robots: {
         index: true,
         follow: true,
@@ -57,12 +69,26 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" suppressHydrationWarning>
+            <head>
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: "try{if(localStorage.getItem('rail')!=='expanded')document.documentElement.dataset.rail='collapsed'}catch(e){document.documentElement.dataset.rail='collapsed'}",
+                    }}
+                />
+                <link rel="describedby" type="text/plain" href="/llms.txt" />
+                <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full profile (plain text)" />
+            </head>
             <body className={cn("min-h-screen bg-background font-sans antialiased")}>
+                <a
+                    href="#main"
+                    className="sr-only fixed left-4 top-4 z-[100] rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background focus:not-sr-only"
+                >
+                    Skip to content
+                </a>
                 <JsonLd />
                 <ThemeProvider attribute="class" defaultTheme="light">
                     <TooltipProvider delayDuration={0}>
-                        <SideNav />
-                        <div className="lg:pl-72">{children}</div>
+                        {children}
                         <Navbar />
                     </TooltipProvider>
                     <DotPattern

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { useState } from "react";
 
 export function WritingSeries() {
-  const [open, setOpen] = useState<string | null>(writing[1].id);
+  const [open, setOpen] = useState<string | null>(null);
 
   return (
     <div className="space-y-3">
@@ -28,11 +28,6 @@ export function WritingSeries() {
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="font-display text-lg font-semibold">{s.title}</span>
-                    {s.status && (
-                      <span className="rounded-full bg-[hsl(var(--brand)/0.12)] px-2 py-px text-[10px] font-medium text-[hsl(var(--brand))]">
-                        {s.status}
-                      </span>
-                    )}
                   </span>
                   <span className="mt-1 block text-sm text-muted-foreground">{s.blurb}</span>
                 </span>

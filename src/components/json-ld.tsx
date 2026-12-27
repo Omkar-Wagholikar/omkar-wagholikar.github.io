@@ -18,7 +18,15 @@ export function JsonLd() {
       sameAs: [
         "https://github.com/Omkar-Wagholikar",
         "https://linkedin.com/in/omkar-wagholikar",
+        "https://medium.com/@Omkar-Wagholikar",
       ],
+      worksFor: { "@type": "Organization", name: "Intangles", url: "https://www.intangles.ai/" },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profile`,
+      url: SITE_URL,
+      mainEntity: { "@id": `${SITE_URL}/#me` },
     },
     {
       "@type": "WebSite",

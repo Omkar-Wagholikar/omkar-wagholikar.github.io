@@ -1,5 +1,6 @@
 import { Icons } from "@/components/icons";
 import {
+    FlaskConicalIcon,
     HomeIcon,
     NotebookIcon,
     BookUserIcon,
@@ -72,6 +73,7 @@ export const DATA = {
     ],
     navbar: [
         { href: "/", icon: HomeIcon, label: "Home" },
+        { href: "/labs/", icon: FlaskConicalIcon, label: "Labs" },
         {
             href: "https://medium.com/@Omkar-Wagholikar",
             icon: NotebookIcon,
@@ -117,6 +119,8 @@ export const DATA = {
             location: "Pune",
             title: "Backend Software Development Engineer",
             logoUrl: "/Intangles.png",
+            links: [],
+            tags: ["Redis","OpenTelemetry","TimescaleDB"],
             bullets: [
                 "**4x throughput** on the most-used event consumer",
                 "Led the org-wide **OpenTelemetry** rollout",
@@ -139,12 +143,27 @@ export const DATA = {
             location: "Pune",
             title: "Associate Software Development Engineer",
             logoUrl: "/nice.png",
+            tags: ["C#", "SharePoint", "Knowledge Hub", "AWS", "Bedrock"],
+            links: [
+                {
+                    label: "SharePoint v2 connector docs",
+                    href: "https://help.nicecxone.com/content/knowledgehub/customknowledge/sharepointv2connector.htm",
+                },
+                {
+                    label: "Knowledge Hub",
+                    href: "https://www.nice.com/interactive-product-tours/knowledge-hub",
+                },
+            ],
             bullets: [
+                "Owned the **SharePoint v2 connector** end to end",
+                "Debugged the **Knowledge Hub** core code",
                 "Sped up critical **C#** backend paths",
                 "Fixed an infinite **DLQ** reprocessing loop",
                 "Built checkpointed ingestion on **AWS**",
             ],
             details: [
+                "**Owned the SharePoint v2 connector end to end**: development, architecture and release of the CXone Knowledge Hub connector that syncs SharePoint pages, lists and document libraries into knowledge bases.",
+                "Did extensive **debugging of the underlying Knowledge Hub code**, tracing and fixing problems in the platform the connectors run on.",
                 "**Optimized core backend application logic in C#**, improving performance and reliability of critical paths.",
                 "**Fixed an infinite reprocessing issue in the DLQ** by debugging and correcting routing logic to prevent retries.",
                 "Designed **document ingestion pipelines** with checkpointing, batch processing, and retry/failure handling, using **AWS Bedrock, Lambda, and Batch** for scalable, event-driven solutions.",
@@ -152,7 +171,7 @@ export const DATA = {
             start: "July 2025",
             end: "May 2026",
             description:
-                "Optimized core backend application logic in C#, improving performance and reliability of critical paths. Fixed an infinite reprocessing issue in the DLQ by debugging and correcting routing logic to prevent unwanted retries. Designed document ingestion pipelines with checkpointing, batch processing, retry logic, and failure handling. Leveraged AWS services like Bedrock, Lambda, and Batch to build scalable, event-driven cloud solutions.",
+                "Owned the development, architecture and release of the SharePoint v2 connector for the CXone Knowledge Hub, and did extensive debugging of the underlying Knowledge Hub code. Optimized core backend application logic in C#, improving performance and reliability of critical paths. Fixed an infinite reprocessing issue in the DLQ by debugging and correcting routing logic to prevent unwanted retries. Designed document ingestion pipelines with checkpointing, batch processing, retry logic, and failure handling. Leveraged AWS services like Bedrock, Lambda, and Batch to build scalable, event-driven cloud solutions.",
         },
         {
             company: "Pune Knowledge Cluster",
@@ -161,6 +180,8 @@ export const DATA = {
             location: "Pune",
             title: "Project Assistant",
             logoUrl: "/pkc.png",
+            links: [],
+            tags: ["Azure","React","Django"],
             bullets: [
                 "Built a **national-level** data-challenge platform",
                 "Large-upload pipeline on **Azure**",
@@ -182,6 +203,8 @@ export const DATA = {
             location: "Mumbai",
             title: "Software Engineering Intern, Digital and Technology",
             logoUrl: "/generalmills.png",
+            links: [],
+            tags: ["BigQuery","DBT","Airflow","GCP"],
             bullets: [
                 "File-ingestion project on **BigQuery**",
                 "**DBT** quality checks in Airflow",
@@ -203,6 +226,8 @@ export const DATA = {
             location: "Pune",
             title: "Research Associate",
             logoUrl: "/pkc.png",
+            links: [],
+            tags: ["Docker","Elasticsearch","DRF","RAG"],
             bullets: [
                 "Government project on Docker, Elasticsearch, DRF",
                 "Built a **RAG** retrieval system",
@@ -348,6 +373,11 @@ export const DATA = {
             technologies: ["Rust", "SQLite", "B-tree"],
             links: [
                 {
+                    type: "Try it",
+                    href: "/labs/mydb/",
+                    icon: <FlaskConicalIcon className="size-3" />,
+                },
+                {
                     type: "Source",
                     href: "https://github.com/Omkar-Wagholikar/myDb",
                     icon: <Icons.github className="size-3" />,
@@ -366,6 +396,11 @@ export const DATA = {
                 "AVX2 SIMD-accelerated N-body gravity simulator capped at exactly 8 bodies, one vectorized pass per frame, rendered live with raylib.",
             technologies: ["C", "AVX2", "SIMD", "raylib"],
             links: [
+                {
+                    type: "Try it",
+                    href: "/labs/orbital8/",
+                    icon: <FlaskConicalIcon className="size-3" />,
+                },
                 {
                     type: "Source",
                     href: "https://github.com/Omkar-Wagholikar/Orbital8",

@@ -31,6 +31,10 @@ jobs:
 
       - name: Build static export
         run: npm run build
+        env:
+          # Public demo token for /labs/mavis/. It ends up in the site's JavaScript on purpose,
+          # and is a separate token from the private one the MAVIS service shares with its UI.
+          NEXT_PUBLIC_MAVIS_TOKEN: ${{ secrets.MAVIS_DEMO_TOKEN }}
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4

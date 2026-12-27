@@ -1,6 +1,7 @@
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { BulletNode } from "@/components/bullets";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -34,10 +35,7 @@ function Points({ items }: { items: readonly string[] }) {
     <ul className="space-y-1 py-0.5 pl-1.5">
       {items.map((b) => (
         <li key={b} className="flex gap-2.5 text-pretty text-xs leading-snug text-foreground/75">
-          <span
-            aria-hidden
-            className="mt-[0.45em] size-[5px] shrink-0 rotate-45 rounded-[1px] bg-[hsl(var(--brand))] shadow-[0_0_0_2.5px_hsl(var(--brand)/0.15)]"
-          />
+          <BulletNode className="mt-[0.2em] size-[11px]" />
           <span>
             <Bold text={b} />
           </span>
@@ -68,9 +66,9 @@ function FullPoints({ items, show }: { items: readonly string[]; show: boolean }
           >
             <motion.span
               aria-hidden
-              className="mt-[0.5em] size-[6px] shrink-0 rounded-[1px] bg-[hsl(var(--brand))] shadow-[0_0_0_3px_hsl(var(--brand)/0.15)]"
+              className="mt-[0.3em] inline-grid size-3 shrink-0 place-items-center rounded-full border-[1.5px] border-[hsl(var(--brand))] bg-card after:size-1 after:rounded-full after:bg-[hsl(var(--brand))] after:content-['']"
               initial={false}
-              animate={show ? { scale: 1, rotate: 45 } : { scale: 0, rotate: -135 }}
+              animate={show ? { scale: 1 } : { scale: 0 }}
               transition={show && !reduce ? { delay: d + 0.05, type: "spring", stiffness: 380, damping: 14 } : { duration: 0 }}
             />
             <span>

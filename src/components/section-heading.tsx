@@ -6,7 +6,7 @@ export function SectionHeading({
   title,
   lead,
 }: {
-  index: string;
+  index?: string;
   eyebrow: string;
   title: React.ReactNode;
   lead?: string;
@@ -15,7 +15,8 @@ export function SectionHeading({
     <BlurFade inView>
       <header className="mb-8 space-y-3">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-[hsl(var(--brand))]">
-          {index} / {eyebrow}
+          {index && `${index} / `}
+          {eyebrow}
         </p>
         <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
         {lead && <p className="max-w-2xl text-pretty text-muted-foreground">{lead}</p>}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
+import { useRepoStars } from "@/lib/live-stars";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,6 +16,8 @@ interface Props {
   image?: string;
   links?: readonly { icon: React.ReactNode; type: string; href: string }[];
   stars?: number;
+  /** "owner/name", so the star count can be refreshed live. */
+  repo?: string;
   language?: string | null;
 }
 
@@ -24,8 +26,16 @@ const CLOSE_DELAY = 150;
 
 /** A numbered project tile that expands in place on hover (after a short wait) or keyboard focus,
  *  and contracts again when the pointer or focus moves elsewhere. */
-export function ProjectRow({ index, title, href, description, dates, tags, image, links, stars, language }: Props) {
+export function ProjectRow({ index, title, href, description, dates, tags, image, links, stars: buildStars, repo, language }: Props) {
+  const stars = useRepoStars(repo, buildStars);
+  const flip = index % 2 === 0; // alternate image side: odd rows image-left, even rows image-right
   const [open, setOpen] = useState(false);
+  const shortUrl = (links?.[0]?.href ?? href ?? "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const stats = [
+    ["Year", dates],
+    stars && stars > 0 ? ["Stars", `★ ${stars.toLocaleString("en-US")}`] : null,
+    language ? ["Language", language] : null,
+  ].filter(Boolean) as [string, string][];
   const timer = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -82,36 +92,82 @@ export function ProjectRow({ index, title, href, description, dates, tags, image
         )}
       >
         <div className="overflow-hidden">
-          <div className="grid gap-4 pb-4 pl-[3.5rem] pt-4 sm:grid-cols-[11rem_1fr]">
-            {image ? (
-              <Image
-                src={image}
-                alt=""
-                width={440}
-                height={280}
-                className="aspect-[16/10] w-full rounded-lg border object-cover object-top"
-              />
-            ) : null}
-            <div className={cn("flex min-w-0 flex-col gap-3", !image && "sm:col-span-2")}>
-              <p className="font-mono text-[11px] text-muted-foreground">
-                {[dates, stars && stars > 0 ? `★ ${stars}` : null, language].filter(Boolean).join("  ·  ")}
-              </p>
-              <div className="flex flex-wrap gap-1">
-                {tags.map((t) => (
-                  <Badge key={t} variant="secondary" className="rounded-full px-2 py-0 text-[10px] font-normal">
-                    {t}
-                  </Badge>
-                ))}
+          <div className="pb-5 pt-1 sm:pl-[3.5rem]">
+            <div aria-hidden className="mb-5 border-t border-dashed" />
+            <div className={cn("grid items-stretch gap-6", flip ? "md:grid-cols-[minmax(0,1fr)_18rem]" : "md:grid-cols-[18rem_minmax(0,1fr)]")}>
+              {/* preview in a small browser frame */}
+              <div className={cn("group/frame relative", flip && "md:order-2")}>
+                <div className="flex h-full flex-col overflow-hidden rounded-xl border bg-muted/40 shadow-sm">
+                  <div className="flex items-center gap-1.5 border-b bg-muted/60 px-3 py-2">
+                    <span aria-hidden className="size-2 rounded-full bg-foreground/15" />
+                    <span aria-hidden className="size-2 rounded-full bg-foreground/15" />
+                    <span aria-hidden className="size-2 rounded-full bg-foreground/15" />
+                    <span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-background/70 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+                      {shortUrl}
+                    </span>
+                  </div>
+                  <div className="relative min-h-[10.5rem] flex-1 bg-[hsl(220_14%_96.5%)] dark:bg-[hsl(40_14%_84%)]">
+                    {image ? (
+                      <Image
+                        src={image}
+                        alt={`${title} preview`}
+                        width={680}
+                        height={408}
+                        className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 group-hover/frame:scale-[1.04] motion-reduce:transform-none"
+                      />
+                    ) : (
+                      <div className="grid size-full place-items-center bg-muted/50 font-display text-5xl font-bold text-[hsl(var(--brand))]">{title[0]}</div>
+                    )}
+                  </div>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {links?.map((l, i) => (
-                  <Link key={i} href={l.href} target="_blank">
-                    <Badge variant="outline" className="flex gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-normal">
-                      {l.icon}
-                      {l.type}
-                    </Badge>
-                  </Link>
-                ))}
+
+              {/* details */}
+              <div className={cn("flex min-w-0 flex-col gap-5", flip && "md:order-1")}>
+                <dl className="grid divide-x divide-dashed overflow-hidden rounded-lg border bg-background/50" style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}>
+                  {stats.map(([label, value]) => (
+                    <div key={label} className="min-w-0 px-3.5 py-2.5">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{label}</dt>
+                      <dd className="mt-1 font-display text-sm font-semibold leading-snug">
+                        {value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Built with</p>
+                  <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Technologies">
+                    {tags.map((t) => (
+                      <li key={t} className="rounded-md border border-[hsl(var(--brand)/0.35)] bg-[hsl(var(--brand)/0.08)] px-2 py-0.5 text-[11px] font-medium text-[hsl(var(--brand))]">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {links && links.length > 0 && (
+                  <div className="mt-auto flex flex-wrap gap-2">
+                    {links.map((l, i) => (
+                      <Link
+                        key={i}
+                        href={l.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={cn(
+                          "inline-flex items-center gap-2 rounded-md px-3.5 py-1.5 text-sm font-medium transition-all hover:-translate-y-0.5",
+                          i === 0
+                            ? "bg-foreground text-background hover:shadow-md"
+                            : "border bg-background hover:border-[hsl(var(--brand)/0.5)] hover:bg-[hsl(var(--brand)/0.06)]",
+                        )}
+                      >
+                        {l.icon}
+                        {l.type}
+                        <span aria-hidden className="opacity-60">↗&#xFE0E;</span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>
