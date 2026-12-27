@@ -1,0 +1,238 @@
+# Omkar Wagholikar
+
+> Backend engineer at Intangles (ex-NiCE), Pune. Event-driven data pipelines, OpenTelemetry and RAG tooling. Open-source contributor and published researcher.
+
+Based in Pune, Maharashtra, India. Updated 2026-12-27.
+
+## Links
+
+- [Portfolio](https://omkar-wagholikar.github.io/)
+- [GitHub](https://github.com/Omkar-Wagholikar)
+- [LinkedIn](https://linkedin.com/in/omkar-wagholikar)
+- [Resume (PDF)](https://omkar-wagholikar.github.io/resume.pdf)
+- [Writing on Medium](https://medium.com/@Omkar-Wagholikar)
+
+## Focus areas
+
+- **Backend and event-driven systems**: high-throughput consumers, caching and invalidation, TimescaleDB and PostgreSQL tuning
+- **Observability**: OpenTelemetry rollout, distributed tracing
+- **Data engineering**: Airflow, dbt, BigQuery ingestion pipelines
+- **Applied AI**: RAG systems, on-device inference, media provenance and verification
+- **Systems programming**: Rust, terminal and PTY internals, SIMD
+
+## Summary
+
+I'm a Software Engineer at Intangles, working on backend systems. I took an event consumer to 4x throughput with Redis-cached short-circuiting, led the org-wide OpenTelemetry rollout, and tune TimescaleDB. Before that, I built C# services and AWS ingestion pipelines at NiCE.
+
+I mostly write Python, Java, TypeScript and C# across Django, React, Kafka and Airflow/BigQuery, and explore lower-level work in Rust and C. I also built BRAGS, a published Python package for on-device RAG.
+
+Outside work: reading, astronomy and some graphic design. I contribute to open source, enter hackathons, and spoke at FOSS United Pune on Unix file descriptors and PTY internals.
+
+## Skills
+
+Java, Python, JavaScript, TypeScript, C#, Django, DRF, React, Node.js, Celery, PostgreSQL, MongoDB, MySQL, Redis, Docker, Kafka, RabbitMQ, Elastic Search, Airflow, DBT, BigQuery, GCS, AWS Bedrock, OpenTelemetry, Distributed Tracing, Claude Code, GitHub Copilot
+
+## Experience
+
+### Intangles - Backend Software Development Engineer
+
+**June 2026 - Present** | Pune | Redis, OpenTelemetry, TimescaleDB
+
+- Boosted throughput by 4x for the org's most-used event consumer, using a Redis-cached short-circuit and a heuristics-based approach with push invalidation to minimize redundant compute.
+- Owned the end-to-end OpenTelemetry rollout, establishing the entire org's observability baseline.
+- Drove a platform stability initiative on TimescaleDB: profiled consumption patterns, cut redundant reads and double-count queries, and shipped several database optimizations.
+
+### NiCE Ltd - Associate Software Development Engineer
+
+**July 2025 - May 2026** | Pune | C#, SharePoint, Knowledge Hub, AWS, Bedrock
+
+- Owned the SharePoint v2 connector end to end: development, architecture and release of the CXone Knowledge Hub connector that syncs SharePoint pages, lists and document libraries into knowledge bases.
+- Did extensive debugging of the underlying Knowledge Hub code, tracing and fixing problems in the platform the connectors run on.
+- Optimized core backend application logic in C#, improving performance and reliability of critical paths.
+- Fixed an infinite reprocessing issue in the DLQ by debugging and correcting routing logic to prevent retries.
+- Designed document ingestion pipelines with checkpointing, batch processing, and retry/failure handling, using AWS Bedrock, Lambda, and Batch for scalable, event-driven solutions.
+
+Links: [SharePoint v2 connector docs](https://help.nicecxone.com/content/knowledgehub/customknowledge/sharepointv2connector.htm), [Knowledge Hub](https://www.nice.com/interactive-product-tours/knowledge-hub)
+
+### Pune Knowledge Cluster - Project Assistant
+
+**October 2024 - February 2025** | Pune | Azure, React, Django
+
+- Architected and deployed a full-stack platform for a national-level data challenge competition.
+- Designed a scalable submission pipeline handling large user file uploads via Azure object storage.
+- Created internal tools for communication, contact registration, and workflow automation.
+
+### General Mills India - Software Engineering Intern, Digital and Technology
+
+**June 2024 - August 2024** | Mumbai | BigQuery, DBT, Airflow, GCP
+
+- Worked with the Data Engineering team on a commercial File Data Ingestion project utilizing BigQuery.
+- Established standardized procedures for incoming file management via shared mailbox and GCP Buckets.
+- Executed the FDI process with data quality checks using DBT, integrated into Airflow DAGs.
+
+### Pune Knowledge Cluster - Research Associate
+
+**November 2023 - February 2024** | Pune | Docker, Elasticsearch, DRF, RAG
+
+- Developed solutions for a Central Government problem statement using Docker, Elastic Search, and DRF.
+- Led the full project lifecycle from requirement analysis to system design, development, and deployment.
+- Implemented a custom Information Retrieval System using RAG to assist social healthcare workers.
+
+## Projects
+
+### NightJournal
+
+2026 | Kotlin, Room, whisper.cpp, llama.cpp, LiteRT-LM
+
+Offline-first Android journaling app that runs on-device inference for voice transcription, mood detection, and calendar event extraction — no network, no cloud, no API keys.
+
+Source: https://github.com/Omkar-Wagholikar/NightJournal
+
+### Project MAVIS
+
+BE Project, 2024 - 2025 | Python, FastAPI, Gradio, OpenCV, PyWavelets
+
+Media authenticity system that signs images at capture with RSA-signed, hardware-backed device hashes and verifies them through a dual-channel scheme (EXIF metadata + embedded QR watermark) that degrades gracefully when metadata is stripped.
+
+Source: https://github.com/Project-MAVIS/MAVIS
+
+### BRAGS: Build your own RAGs
+
+2024 - Present | Python, Go, FAISS, Chroma, tree-sitter, MCP, RAG
+
+CLI + Python package for spinning up custom RAG pipelines, with a live-syncing file watcher, hallucination checking, and an MCP server for Claude Code.
+
+Source: https://pypi.org/project/brags/
+
+### Cloudrive
+
+2026 | Go, Kotlin, Jetpack Compose, SQLite, SeaweedFS, Kafka, Media3
+
+Self-hosted, Google Drive-style storage system with a Go backend built for low-RAM ARM devices and a native Android client with offline music playback.
+
+Source: https://github.com/Omkar-Wagholikar/Cloudrive
+
+### Termion: Terminal Emulator
+
+2025 | Rust, egui, nix, PTY
+
+Terminal emulator built from scratch on PTY and egui, with ANSI escape parsing, non-blocking I/O, and command history.
+
+Source: https://github.com/Omkar-Wagholikar/Termion
+
+### myDb
+
+2026 | Rust, SQLite, B-tree
+
+SQLite-inspired database engine built from scratch in Rust, with a REPL, disk-backed pager, and rows stored in a B-tree paged in fixed 4KB blocks.
+
+Source: https://github.com/Omkar-Wagholikar/myDb
+
+### Orbital8: SIMD Gravity Simulator
+
+2026 | C, AVX2, SIMD, raylib
+
+AVX2 SIMD-accelerated N-body gravity simulator capped at exactly 8 bodies, one vectorized pass per frame, rendered live with raylib.
+
+Source: https://github.com/Omkar-Wagholikar/Orbital8
+
+### EduNexus
+
+2024 - 2025 | Django, React, TypeScript, Celery, Firebase, pgvector, PostgreSQL, Tailwind CSS
+
+Academic file-sharing platform with hybrid lexical + semantic search over PDFs, slides, and docs, plus OCR and LLM summaries.
+
+Source: https://github.com/Omkar-Wagholikar/EduNexus.git
+
+## Open source contributions
+
+### apache/datafusion
+
+Query engine written in Rust, built on Apache Arrow.
+
+- [fix: treat missing Parquet null counts as zero for older parquet-rs writers](https://github.com/apache/datafusion/pull/27546) (merged)
+- [refactor: avoid redundant clones in optimizer rules](https://github.com/apache/datafusion/pull/27544) (merged)
+- [refactor: avoid redundant clones in planning and simplification](https://github.com/apache/datafusion/pull/27029) (merged)
+
+### uutils/sed
+
+Cross-platform Rust rewrite of GNU sed.
+
+- [perf: fast_regex: store literal needles in an Arc](https://github.com/uutils/sed/pull/604) (merged)
+- [feat: support back-references in byte mode](https://github.com/uutils/sed/pull/602) (merged)
+
+### CircuitVerse/CircuitVerse
+
+Open-source platform for designing and simulating digital circuits.
+
+- [fix: update manifest.js](https://github.com/CircuitVerse/CircuitVerse/pull/7156) (merged)
+- [refactor: use guard clause style for redirect](https://github.com/CircuitVerse/CircuitVerse/pull/7147) (merged)
+- [fix: correct typo in separator variable in base_controller pagination](https://github.com/CircuitVerse/CircuitVerse/pull/7121) (merged)
+
+### axpdev-lab/aeroftp
+
+Cross-platform FTP/SFTP client.
+
+- [feat(appearance): add scheduled day and night themes (co-author)](https://github.com/axpdev-lab/aeroftp/pull/1116) (merged)
+- [feat(security): add backend-confirmed Lock Now shortcut (co-author)](https://github.com/axpdev-lab/aeroftp/pull/1117) (merged)
+- [feat(gui): resizable connected Local/Remote divider with shared split logic (co-author)](https://github.com/axpdev-lab/aeroftp/pull/1118) (merged)
+
+## Research
+
+- [MAVIS: End-to-End System for Image Provenance and Integrity Verification Using TEEs and Steganographic Techniques](https://doi.org/10.1007/978-3-032-31230-3_27) (Springer Nature)
+- [State of Media Provenance: A Brief Survey](https://doi.org/10.1007/978-981-96-8350-5_31) (Springer Nature)
+- [Nanomaterials used in Flexible Electronics: Recent Trends and Future Approaches](https://doi.org/10.2174/1872212118666230519161338) (Bentham Science)
+- [Role of Smart Wearables in Remote Patient Monitoring for Diabetes](https://doi.org/10.55041/ijsrem30235) (IJSREM)
+- [Innovative Programs in Higher Educational Institute: With Special Reference to Data Science](https://doi.org/10.1201/9781003430469-24) (Taylor & Francis)
+- [ChatGPT - Boon or Bane: A Study from Students Perspective](https://doi.org/10.1109/incacct57535.2023.10141820) (IEEE Xplore)
+- [Application of Wearables in Healthcare Management: Recent Trends and Futuristic Approach](https://doi.org/10.1109/otcon56053.2023.10113968) (IEEE Xplore)
+- [Recent Trends in Remote Healthcare Applications and Futuristic Approach](https://doi.org/10.1109/otcon56053.2023.10113949) (IEEE Xplore)
+
+## Writing
+
+### Software Design Patterns
+
+The classic behavioural patterns, with Java examples and when to reach for each.
+
+- [Strategy Pattern](https://medium.com/@Omkar-Wagholikar/strategy-pattern-8868262c05e0) (Sep 2025)
+- [Command Pattern](https://medium.com/@Omkar-Wagholikar/command-pattern-a20972f8c448) (Sep 2025)
+- [Observer Pattern](https://medium.com/@Omkar-Wagholikar/observer-pattern-21c002b802b9) (Oct 2025)
+
+### Distributed Systems Deep Dive
+
+Replication, quorums and consensus algorithms, from first principles.
+
+- [Durability and Replication](https://medium.com/@Omkar-Wagholikar/what-is-replication-11a340ec74d9) (Oct 2025)
+- [Single Leader Replication](https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-single-leader-replication-0a96fb303036) (Oct 2025)
+- [Leaderless Replication](https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-leaderless-replication-8dcae33da6c9) (Oct 2025)
+- [Paxos](https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-paxos-cf6ef9761997) (Oct 2025)
+- [Two-Phase Commit](https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-two-phase-commit-08438e8cd3f5) (Nov 2025)
+
+### Standalone
+
+One-off posts.
+
+- [One encoding to rule them all](https://medium.com/@Omkar-Wagholikar/one-encoding-to-rule-them-all-8b525b64deb3) (Nov 2025)
+
+## Talks, hackathons and awards
+
+- **FOSS United Pune** (April 2026, Pune): Speaker. Spoke on Unix file descriptors and PTY internals at FOSS United Pune.
+- **Impetus and Concepts 2025** (2025, PICT, Pune): 1st Prize 🥇. Winner at PICT InC' 2025 with a project on media provenance and authenticity verification.
+- **Nexus 2.0** (2025, Army Institute of Technology, Pune): 1st Prize 🥇. Winner at Nexus 2.0 (AIT) for an end-to-end system tackling deepfakes via hardware-backed image provenance and steganographic techniques resilient to compression.
+- **Innovation '25** (2025, Cummins College of Engineering, Pune): Top 5. Top 5 finalist at Innovation '25 (Cummins COE).
+
+## Education
+
+- BITS Pilani, Work Integrated Learning Programmes (WILP), Master's in Artificial Intelligence and Machine Learning (October 2026 - October 2028)
+- Pune Institute of Computer Technology, Bachelor of Engineering (B.E.) in Computer Engineering (Hons. Data Science and Visualization) — CGPA: 8.8 (July 2021 - July 2025)
+
+## Certifications
+
+- [Deep Learning Specialization](https://coursera.org/share/89ea828184f62fca51f5823288501cec)
+- [Basic GANs](https://coursera.org/share/3eaf11ccbac55376e58a4f1781216145)
+- [GCP Core Infrastructure](https://coursera.org/share/bb036975dcfbcf235e731257ccfb6291)
+- [LFD103: Linux Kernel Development](https://www.credly.com/badges/ac8a4440-822c-4c6d-90b6-063950d6cfbc/public_url)
+
+## Contact
+
+- Email: omkarrwagholikar@gmail.com

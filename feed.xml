@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Omkar Wagholikar: writing</title>
+    <link>https://omkar-wagholikar.github.io/</link>
+    <description>Backend engineer at Intangles (ex-NiCE), Pune. Event-driven data pipelines, OpenTelemetry and RAG tooling. Open-source contributor and published researcher.</description>
+    <language>en</language>
+    <atom:link href="https://omkar-wagholikar.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Two-Phase Commit</title>
+      <link>https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-two-phase-commit-08438e8cd3f5</link>
+      <guid isPermaLink="true">https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-two-phase-commit-08438e8cd3f5</guid>
+      <pubDate>Sat, 01 Nov 2025 00:00:00 GMT</pubDate>
+      <category>Distributed Systems Deep Dive</category>
+    </item>
+    <item>
+      <title>One encoding to rule them all</title>
+      <link>https://medium.com/@Omkar-Wagholikar/one-encoding-to-rule-them-all-8b525b64deb3</link>
+      <guid isPermaLink="true">https://medium.com/@Omkar-Wagholikar/one-encoding-to-rule-them-all-8b525b64deb3</guid>
+      <pubDate>Sat, 01 Nov 2025 00:00:00 GMT</pubDate>
+      <category>Standalone</category>
+    </item>
+    <item>
+      <title>Observer Pattern</title>
+      <link>https://medium.com/@Omkar-Wagholikar/observer-pattern-21c002b802b9</link>
+      <guid isPermaLink="true">https://medium.com/@Omkar-Wagholikar/observer-pattern-21c002b802b9</guid>
+      <pubDate>Wed, 01 Oct 2025 00:00:00 GMT</pubDate>
+      <category>Software Design Patterns</category>
+    </item>
+    <item>
+      <title>Durability and Replication</title>
+      <link>https://medium.com/@Omkar-Wagholikar/what-is-replication-11a340ec74d9</link>
+      <guid isPermaLink="true">https://medium.com/@Omkar-Wagholikar/what-is-replication-11a340ec74d9</guid>
+      <pubDate>Wed, 01 Oct 2025 00:00:00 GMT</pubDate>
+      <category>Distributed Systems Deep Dive</category>
+    </item>
+    <item>
+      <title>Single Leader Replication</title>
+      <link>https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-single-leader-replication-0a96fb303036</link>
+      <guid isPermaLink="true">https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-single-leader-replication-0a96fb303036</guid>
+      <pubDate>Wed, 01 Oct 2025 00:00:00 GMT</pubDate>
+      <category>Distributed Systems Deep Dive</category>
+    </item>
+    <item>
+      <title>Leaderless Replication</title>
+      <link>https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-leaderless-replication-8dcae33da6c9</link>
+      <guid isPermaLink="true">https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-leaderless-replication-8dcae33da6c9</guid>
+      <pubDate>Wed, 01 Oct 2025 00:00:00 GMT</pubDate>
+      <category>Distributed Systems Deep Dive</category>
+    </item>
+    <item>
+      <title>Paxos</title>
+      <link>https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-paxos-cf6ef9761997</link>
+      <guid isPermaLink="true">https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-paxos-cf6ef9761997</guid>
+      <pubDate>Wed, 01 Oct 2025 00:00:00 GMT</pubDate>
+      <category>Distributed Systems Deep Dive</category>
+    </item>
+    <item>
+      <title>Strategy Pattern</title>
+      <link>https://medium.com/@Omkar-Wagholikar/strategy-pattern-8868262c05e0</link>
+      <guid isPermaLink="true">https://medium.com/@Omkar-Wagholikar/strategy-pattern-8868262c05e0</guid>
+      <pubDate>Mon, 01 Sep 2025 00:00:00 GMT</pubDate>
+      <category>Software Design Patterns</category>
+    </item>
+    <item>
+      <title>Command Pattern</title>
+      <link>https://medium.com/@Omkar-Wagholikar/command-pattern-a20972f8c448</link>
+      <guid isPermaLink="true">https://medium.com/@Omkar-Wagholikar/command-pattern-a20972f8c448</guid>
+      <pubDate>Mon, 01 Sep 2025 00:00:00 GMT</pubDate>
+      <category>Software Design Patterns</category>
+    </item>
+  </channel>
+</rss>

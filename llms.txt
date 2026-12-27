@@ -1,15 +1,83 @@
 # Omkar Wagholikar
 
-> Backend software engineer based in Pune, India. Works on event-driven data pipelines, observability (OpenTelemetry) and on-device RAG tooling. Open-source contributor and published researcher.
+> Backend engineer at Intangles (ex-NiCE), Pune. Event-driven data pipelines, OpenTelemetry and RAG tooling. Open-source contributor and published researcher.
+
+Full detail for every role, project, paper and post: [llms-full.txt](https://omkar-wagholikar.github.io/llms-full.txt)
+
+Based in Pune, Maharashtra, India. Updated 2026-12-27.
 
 ## Links
-- [Portfolio](https://omkar-wagholikar.github.io): work, projects, open-source contributions, research papers, writing and talks
+
+- [Portfolio](https://omkar-wagholikar.github.io/)
 - [GitHub](https://github.com/Omkar-Wagholikar)
 - [LinkedIn](https://linkedin.com/in/omkar-wagholikar)
 - [Resume (PDF)](https://omkar-wagholikar.github.io/resume.pdf)
+- [Writing on Medium](https://medium.com/@Omkar-Wagholikar)
 
 ## Focus areas
-- Backend engineering: Python, Java, TypeScript, C#, Django, Kafka, Redis, PostgreSQL/TimescaleDB
-- Data engineering: Airflow, dbt, BigQuery
-- Observability: OpenTelemetry, distributed tracing
-- Research: image provenance, retrieval-augmented generation
+
+- **Backend and event-driven systems**: high-throughput consumers, caching and invalidation, TimescaleDB and PostgreSQL tuning
+- **Observability**: OpenTelemetry rollout, distributed tracing
+- **Data engineering**: Airflow, dbt, BigQuery ingestion pipelines
+- **Applied AI**: RAG systems, on-device inference, media provenance and verification
+- **Systems programming**: Rust, terminal and PTY internals, SIMD
+
+## Experience
+
+- **Intangles**, Backend Software Development Engineer (June 2026 - Present): 4x throughput on the most-used event consumer; Led the org-wide OpenTelemetry rollout; Cut redundant reads, shipped TimescaleDB fixes
+- **NiCE Ltd**, Associate Software Development Engineer (July 2025 - May 2026): Owned the SharePoint v2 connector end to end; Debugged the Knowledge Hub core code; Sped up critical C# backend paths; Fixed an infinite DLQ reprocessing loop; Built checkpointed ingestion on AWS
+- **Pune Knowledge Cluster**, Project Assistant (October 2024 - February 2025): Built a national-level data-challenge platform; Large-upload pipeline on Azure
+- **General Mills India**, Software Engineering Intern, Digital and Technology (June 2024 - August 2024): File-ingestion project on BigQuery; DBT quality checks in Airflow
+- **Pune Knowledge Cluster**, Research Associate (November 2023 - February 2024): Government project on Docker, Elasticsearch, DRF; Built a RAG retrieval system
+
+## Projects
+
+- [NightJournal](https://github.com/Omkar-Wagholikar/NightJournal): Offline-first Android journaling app that runs on-device inference for voice transcription, mood detection, and calendar event extraction — no network, no cloud, no API keys.
+- [Project MAVIS](https://github.com/Project-MAVIS/MAVIS): Media authenticity system that signs images at capture with RSA-signed, hardware-backed device hashes and verifies them through a dual-channel scheme (EXIF metadata + embedded QR watermark) that degrades gracefully when metadata is stripped.
+- [BRAGS: Build your own RAGs](https://pypi.org/project/brags/): CLI + Python package for spinning up custom RAG pipelines, with a live-syncing file watcher, hallucination checking, and an MCP server for Claude Code.
+- [Cloudrive](https://github.com/Omkar-Wagholikar/Cloudrive): Self-hosted, Google Drive-style storage system with a Go backend built for low-RAM ARM devices and a native Android client with offline music playback.
+- [Termion: Terminal Emulator](https://github.com/Omkar-Wagholikar/Termion): Terminal emulator built from scratch on PTY and egui, with ANSI escape parsing, non-blocking I/O, and command history.
+- [myDb](https://github.com/Omkar-Wagholikar/myDb): SQLite-inspired database engine built from scratch in Rust, with a REPL, disk-backed pager, and rows stored in a B-tree paged in fixed 4KB blocks.
+- [Orbital8: SIMD Gravity Simulator](https://github.com/Omkar-Wagholikar/Orbital8): AVX2 SIMD-accelerated N-body gravity simulator capped at exactly 8 bodies, one vectorized pass per frame, rendered live with raylib.
+- [EduNexus](https://github.com/Omkar-Wagholikar/EduNexus.git): Academic file-sharing platform with hybrid lexical + semantic search over PDFs, slides, and docs, plus OCR and LLM summaries.
+
+## Open source
+
+- [apache/datafusion](https://github.com/apache/datafusion): Query engine written in Rust, built on Apache Arrow. 3 merged PRs.
+- [uutils/sed](https://github.com/uutils/sed): Cross-platform Rust rewrite of GNU sed. 2 merged PRs.
+- [CircuitVerse/CircuitVerse](https://github.com/CircuitVerse/CircuitVerse): Open-source platform for designing and simulating digital circuits. 3 merged PRs.
+- [axpdev-lab/aeroftp](https://github.com/axpdev-lab/aeroftp): Cross-platform FTP/SFTP client. 3 merged PRs.
+
+## Research
+
+- [MAVIS: End-to-End System for Image Provenance and Integrity Verification Using TEEs and Steganographic Techniques](https://doi.org/10.1007/978-3-032-31230-3_27) (Springer Nature)
+- [State of Media Provenance: A Brief Survey](https://doi.org/10.1007/978-981-96-8350-5_31) (Springer Nature)
+- [Nanomaterials used in Flexible Electronics: Recent Trends and Future Approaches](https://doi.org/10.2174/1872212118666230519161338) (Bentham Science)
+- [Role of Smart Wearables in Remote Patient Monitoring for Diabetes](https://doi.org/10.55041/ijsrem30235) (IJSREM)
+- [Innovative Programs in Higher Educational Institute: With Special Reference to Data Science](https://doi.org/10.1201/9781003430469-24) (Taylor & Francis)
+- [ChatGPT - Boon or Bane: A Study from Students Perspective](https://doi.org/10.1109/incacct57535.2023.10141820) (IEEE Xplore)
+- [Application of Wearables in Healthcare Management: Recent Trends and Futuristic Approach](https://doi.org/10.1109/otcon56053.2023.10113968) (IEEE Xplore)
+- [Recent Trends in Remote Healthcare Applications and Futuristic Approach](https://doi.org/10.1109/otcon56053.2023.10113949) (IEEE Xplore)
+
+## Writing
+
+- **Software Design Patterns**: The classic behavioural patterns, with Java examples and when to reach for each. (3 posts)
+- **Distributed Systems Deep Dive**: Replication, quorums and consensus algorithms, from first principles. (5 posts)
+- **Standalone**: One-off posts. (1 posts)
+
+## Education
+
+- BITS Pilani, Work Integrated Learning Programmes (WILP), Master's in Artificial Intelligence and Machine Learning (October 2026 - October 2028)
+- Pune Institute of Computer Technology, Bachelor of Engineering (B.E.) in Computer Engineering (Hons. Data Science and Visualization) — CGPA: 8.8 (July 2021 - July 2025)
+
+## Certifications
+
+- [Deep Learning Specialization](https://coursera.org/share/89ea828184f62fca51f5823288501cec)
+- [Basic GANs](https://coursera.org/share/3eaf11ccbac55376e58a4f1781216145)
+- [GCP Core Infrastructure](https://coursera.org/share/bb036975dcfbcf235e731257ccfb6291)
+- [LFD103: Linux Kernel Development](https://www.credly.com/badges/ac8a4440-822c-4c6d-90b6-063950d6cfbc/public_url)
+
+## Contact
+
+- Email: omkarrwagholikar@gmail.com
+- [LinkedIn](https://linkedin.com/in/omkar-wagholikar) · [GitHub](https://github.com/Omkar-Wagholikar)

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">
+<defs>
+  <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2b2420"/><stop offset="100%" stop-color="#171310"/></linearGradient>
+  <linearGradient id="node" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f4713c"/><stop offset="100%" stop-color="#ce422b"/></linearGradient>
+</defs>
+<rect width="1000" height="600" fill="url(#bg)"/>
+<!-- starts below the badge the tile puts in the top left corner -->
+<g transform="translate(35 47) scale(0.93)">
+<rect x="120" y="100" width="760" height="84" rx="14" fill="#171310" stroke="#e07b4f" stroke-opacity="0.5" stroke-width="3"/>
+<text x="152" y="156" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="40" fill="#e07b4f" textLength="594.0" lengthAdjust="spacingAndGlyphs">grep -E '(cat|dog)s?$'</text>
+<rect x="219.6" y="260" width="91.2" height="56" rx="8" fill="url(#node)" opacity="0.95"/><text x="120" y="300" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="44" fill="#efe6dc" textLength="184.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">one cat</text><text x="225.6" y="300" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="44" font-weight="700" fill="#171310" textLength="79.2" lengthAdjust="spacingAndGlyphs">cat</text>
+<text x="120" y="380" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="44" fill="#6f6259" textLength="158.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">a bird</text>
+<rect x="219.6" y="420" width="117.6" height="56" rx="8" fill="url(#node)" opacity="0.95"/><text x="120" y="460" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="44" fill="#efe6dc" textLength="211.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">two dogs</text><text x="225.6" y="460" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="44" font-weight="700" fill="#171310" textLength="105.6" lengthAdjust="spacingAndGlyphs">dogs</text>
+<text x="120" y="540" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="44" fill="#6f6259" textLength="343.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">hot dog stand</text>
+</g>
+</svg>
