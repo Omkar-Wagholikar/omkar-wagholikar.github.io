@@ -13,19 +13,67 @@ const BAKED_TOKEN = process.env.NEXT_PUBLIC_MAVIS_TOKEN ?? "";
 type Mode = "embed" | "extract";
 type Dims = { w: number; h: number };
 
-/** Scale an image down so it fits the service's pixel limit. Only used when embedding. */
-async function fitToLimit(file: File, d: Dims): Promise<File> {
-  if (d.w * d.h <= MAX_PIXELS) return file;
-  const scale = Math.sqrt(MAX_PIXELS / (d.w * d.h)) * 0.98;
+/**
+ * How much text fits in an image. The service rounds each side down to a multiple of 16 and hides the QR code
+ * in 8x8 blocks of the wavelet band (6 bits per block). Every bit is stored 9 times, and the QR code (error
+ * correction H, with a 1-module border, so 4v+19 modules wide for version v) needs one bit per module plus 32 bits
+ * for its size. This mirrors processing-service/app/algorithms/core/qr_code.py.
+ */
+const QR_H_BYTES = [0, 7, 14, 24, 34, 44, 58, 64, 84, 98, 119, 137, 155, 177, 194, 220, 250, 280, 310, 338, 382, 403, 439, 461, 511, 535, 593, 625, 658, 698, 742];
+const MOST_ANY = 119; // text that fits in the largest image the service takes
+const ENLARGE_CAP = 1_400_000; // the most pixels we ever send, safely under the service's 1.5 MP limit
+
+function roomInBits(w: number, h: number) {
+  const band = (n: number) => Math.floor(Math.floor((Math.floor(n / 16) * 16 + 7) / 2) / 8);
+  return band(w) * band(h) * 6;
+}
+/** How many characters an image of this size can hold. */
+function capacityChars(w: number, h: number) {
+  const room = roomInBits(w, h);
+  let best = 0;
+  for (let v = 1; v < QR_H_BYTES.length; v++) {
+    const modules = 4 * v + 19;
+    if ((modules * modules + 32) * 9 > room) break;
+    best = QR_H_BYTES[v];
+  }
+  return best;
+}
+/** The factor to scale an image by so that `chars` fit, or null if even the largest allowed size is too small. */
+function scaleToFit(d: Dims, chars: number) {
+  for (let s = 1; ; s += 0.02) {
+    const w = Math.floor(d.w * s);
+    const h = Math.floor(d.h * s);
+    if (w * h > ENLARGE_CAP) return null;
+    if (capacityChars(w, h) >= chars) return s;
+  }
+}
+/** The longest text any version of this image can hold: as it is, or enlarged (or shrunk) to the pixel cap. */
+function mostChars(d: Dims) {
+  const big = atCap(d);
+  const grown = capacityChars(big.w, big.h);
+  return d.w * d.h > MAX_PIXELS ? grown : Math.max(capacityChars(d.w, d.h), grown);
+}
+
+/** The size an image would have at the pixel cap, keeping its shape. */
+function atCap(d: Dims): Dims {
+  const s = Math.sqrt(ENLARGE_CAP / (d.w * d.h));
+  return { w: Math.floor(d.w * s), h: Math.floor(d.h * s) };
+}
+
+async function resizeTo(file: File, w: number, h: number): Promise<File> {
   const bmp = await createImageBitmap(file);
   const canvas = document.createElement("canvas");
-  canvas.width = Math.floor(d.w * scale);
-  canvas.height = Math.floor(d.h * scale);
-  canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(bmp, 0, 0, w, h);
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/png"));
-  if (!blob) throw new Error("Could not shrink the image.");
+  if (!blob) throw new Error("Could not resize the image.");
   return new File([blob], "image.png", { type: "image/png" });
 }
+
+const TOO_LONG = "That text is too long for this image. Use a shorter text or a larger image.";
 
 async function describeError(res: Response): Promise<string> {
   let detail = "";
@@ -36,7 +84,7 @@ async function describeError(res: Response): Promise<string> {
   if (res.status === 401) return "The service rejected the access token.";
   if (res.status === 413) return "The image is too large for the service (limit 1.5 megapixels).";
   if (res.status === 404 && detail) return "No watermark found in this image.";
-  if (detail.includes("exceeds capacity")) return "That text is too long for an image this size. Use a shorter text or a larger image.";
+  if (detail.includes("exceeds capacity")) return TOO_LONG;
   return detail || `The service answered with an error (${res.status}).`;
 }
 
@@ -100,18 +148,50 @@ export function MavisDemo() {
     setBusy(true);
     try {
       let upload = file;
-      if (mode === "embed" && dims.w * dims.h > MAX_PIXELS) {
-        upload = await fitToLimit(file, dims);
+      let size: Dims = dims;
+      const notes: string[] = [];
+      if (mode === "embed") {
+        if (size.w * size.h > MAX_PIXELS) {
+          size = atCap(size);
+          upload = await resizeTo(file, size.w, size.h);
+          notes.push(`The image was over 1.5 megapixels, so it was shrunk to ${size.w} × ${size.h}.`);
+        }
+        if (capacityChars(size.w, size.h) < payload.length) {
+          // Enlarge just enough. If the estimate says even the largest size is too small, still go to the largest
+          // and let the service decide, because some texts (digits only) fit better than the estimate assumes.
+          const s = scaleToFit(size, payload.length);
+          const target = s === null ? atCap(size) : { w: Math.floor(size.w * s), h: Math.floor(size.h * s) };
+          if (target.w * target.h > size.w * size.h) {
+            upload = await resizeTo(upload, target.w, target.h);
+            notes.push(`The image was enlarged from ${size.w} × ${size.h} to ${target.w} × ${target.h} so the text fits.`);
+            size = target;
+          }
+        }
         if (id !== job.current) return;
-        setNote("The image was over 1.5 megapixels, so it was shrunk before embedding.");
+        setNote(notes.join(" ") || null);
       }
       if (upload.size > MAX_BYTES) return setError("This image is too large to send (limit 4.4 MB). Try a smaller one.");
-      const body = new FormData();
-      body.set("method", "qr");
-      body.set("image", upload);
-      if (mode === "embed") body.set("payload", payload);
-      const res = await fetch(`${MAVIS_API}/${mode}`, { method: "POST", body, headers: { "X-Processing-Token": key } });
-      const failure = res.ok ? null : await describeError(res);
+      const send = (image: File) => {
+        const body = new FormData();
+        body.set("method", "qr");
+        body.set("image", image);
+        if (mode === "embed") body.set("payload", payload);
+        return fetch(`${MAVIS_API}/${mode}`, { method: "POST", body, headers: { "X-Processing-Token": key } });
+      };
+      let res = await send(upload);
+      let failure = res.ok ? null : await describeError(res);
+      if (id !== job.current) return;
+      // The estimate can be a little off, so on a capacity error try once more at the largest size.
+      const cap = atCap(size);
+      if (mode === "embed" && failure === TOO_LONG && cap.w * cap.h > size.w * size.h * 1.05) {
+        upload = await resizeTo(file, cap.w, cap.h);
+        if (upload.size <= MAX_BYTES) {
+          setNote(`The image was enlarged to ${cap.w} × ${cap.h}, the most the service takes, so the text fits.`);
+          res = await send(upload);
+          failure = res.ok ? null : await describeError(res);
+        }
+      }
+      if (failure === TOO_LONG) failure = `That text is too long. The service takes about ${mostChars(dims)} characters at the most, a few more if it is only digits.`;
       const reply = failure ? null : mode === "embed" ? await res.blob() : await res.json();
       if (id !== job.current) return;
       if (failure) setError(failure);
@@ -132,6 +212,9 @@ export function MavisDemo() {
   };
 
   const tooBig = !!dims && dims.w * dims.h > MAX_PIXELS;
+  // How much text fits as it is, and the most it could be after the image is resized (done automatically).
+  const asIs = dims ? (tooBig ? mostChars(dims) : capacityChars(dims.w, dims.h)) : 0;
+  const most = dims ? mostChars(dims) : MOST_ANY;
 
   return (
     <div className="p-5 sm:p-6">
@@ -174,7 +257,16 @@ export function MavisDemo() {
           {mode === "embed" && (
             <div>
               <Label aside={`${payload.length} chars`}>Text to hide</Label>
-              <input className={FIELD} value={payload} onChange={(e) => setPayload(e.target.value)} placeholder="hello" maxLength={100} />
+              <input className={FIELD} value={payload} onChange={(e) => setPayload(e.target.value)} placeholder="hello" maxLength={300} />
+              {dims && (
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  {asIs === 0
+                    ? `This image is small, so it is enlarged automatically to hold your text, up to about ${most} characters.`
+                    : asIs >= most
+                      ? `This image holds about ${most} characters.`
+                      : `This image holds about ${asIs} characters as it is. A longer text enlarges it automatically, up to about ${most}.`}
+                </p>
+              )}
             </div>
           )}
 
