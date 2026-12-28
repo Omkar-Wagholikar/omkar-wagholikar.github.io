@@ -32,14 +32,14 @@ Based in Pune, Maharashtra, India. Updated 2026-12-28.
 
 ## Projects
 
-- [NightJournal](https://github.com/Omkar-Wagholikar/NightJournal): Offline-first Android journaling app that runs on-device inference for voice transcription, mood detection, and calendar event extraction — no network, no cloud, no API keys.
-- [Project MAVIS](https://github.com/Project-MAVIS/MAVIS): Media authenticity system that signs images at capture with RSA-signed, hardware-backed device hashes and verifies them through a dual-channel scheme (EXIF metadata + embedded QR watermark) that degrades gracefully when metadata is stripped.
-- [BRAGS: Build your own RAGs](https://pypi.org/project/brags/): CLI + Python package for spinning up custom RAG pipelines, with a live-syncing file watcher, hallucination checking, and an MCP server for Claude Code.
-- [Cloudrive](https://github.com/Omkar-Wagholikar/Cloudrive): Self-hosted, Google Drive-style storage system with a Go backend built for low-RAM ARM devices and a native Android client with offline music playback.
-- [Termion: Terminal Emulator](https://github.com/Omkar-Wagholikar/Termion): Terminal emulator built from scratch on PTY and egui, with ANSI escape parsing, non-blocking I/O, and command history.
-- [myDb](https://github.com/Omkar-Wagholikar/myDb): SQLite-inspired database engine built from scratch in Rust, with a REPL, disk-backed pager, and rows stored in a B-tree paged in fixed 4KB blocks.
-- [Orbital8: SIMD Gravity Simulator](https://github.com/Omkar-Wagholikar/Orbital8): AVX2 SIMD-accelerated N-body gravity simulator capped at exactly 8 bodies, one vectorized pass per frame, rendered live with raylib.
-- [EduNexus](https://github.com/Omkar-Wagholikar/EduNexus.git): Academic file-sharing platform with hybrid lexical + semantic search over PDFs, slides, and docs, plus OCR and LLM summaries.
+- [NightJournal](https://github.com/Omkar-Wagholikar/NightJournal): An Android journal that works offline. Voice transcription, mood detection and calendar event extraction all run on the phone, so it needs no network and no API keys.
+- [Project MAVIS](https://github.com/Project-MAVIS/MAVIS): Proves where a photo came from. It signs each image at capture with a hardware-backed RSA key and stores the proof twice, in the EXIF metadata and in an embedded QR watermark, so it can still be checked after the metadata is stripped.
+- [BRAGS: Build your own RAGs](https://pypi.org/project/brags/): A Python package and CLI for setting up your own RAG pipeline. It watches your files and re-syncs when they change, checks answers for hallucinations, and has an MCP server for Claude Code.
+- [Cloudrive](https://github.com/Omkar-Wagholikar/Cloudrive): A self-hosted take on Google Drive. The Go backend is built for ARM devices with little RAM, and the Android app can play your music offline.
+- [Termion: Terminal Emulator](https://github.com/Omkar-Wagholikar/Termion): A terminal emulator written from scratch on top of PTYs and egui. It parses ANSI escapes, does non-blocking I/O and keeps command history.
+- [myDb](https://github.com/Omkar-Wagholikar/myDb): A small database engine in Rust, modelled on SQLite. It has a REPL and a pager that writes to disk, and keeps its rows in a B-tree of 4 KB pages.
+- [Orbital8: SIMD Gravity Simulator](https://github.com/Omkar-Wagholikar/Orbital8): A gravity simulator that handles exactly 8 bodies, because 8 floats fill one AVX register. Each frame is a single vectorized pass, drawn with raylib.
+- [EduNexus](https://github.com/Omkar-Wagholikar/EduNexus.git): Academic file sharing. It searches PDFs, slides and docs by keyword and by meaning, and adds OCR and LLM summaries.
 
 ## Open source
 
@@ -61,14 +61,14 @@ Based in Pune, Maharashtra, India. Updated 2026-12-28.
 
 ## Writing
 
-- **Software Design Patterns**: The classic behavioural patterns, with Java examples and when to reach for each. (3 posts)
-- **Distributed Systems Deep Dive**: Replication, quorums and consensus algorithms, from first principles. (5 posts)
-- **Standalone**: One-off posts. (1 posts)
+- **Software Design Patterns**: Behavioural patterns with Java examples, and when each one is worth using. (3 posts)
+- **Distributed Systems Deep Dive**: How replication, quorums and consensus work. (5 posts)
+- **Everything else**: Posts that aren't part of a series. (1 posts)
 
 ## Education
 
 - BITS Pilani, Work Integrated Learning Programmes (WILP), Master's in Artificial Intelligence and Machine Learning (October 2026 - October 2028)
-- Pune Institute of Computer Technology, Bachelor of Engineering (B.E.) in Computer Engineering (Hons. Data Science and Visualization) — CGPA: 8.8 (July 2021 - July 2025)
+- Pune Institute of Computer Technology, Bachelor of Engineering (B.E.) in Computer Engineering (Hons. Data Science and Visualization), CGPA 8.8 (July 2021 - July 2025)
 
 ## Certifications
 
