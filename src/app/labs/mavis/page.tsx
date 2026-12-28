@@ -24,14 +24,13 @@ export default function MavisLabPage() {
   return (
     <main id="main" className="mx-auto max-w-4xl px-6 pb-32 pt-16 lg:pt-24">
       <header className="mb-8 space-y-3">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[hsl(var(--brand))]">
+        <p className="text-sm text-[hsl(var(--brand))]">
           <Link href="/labs/" className="underline-offset-4 hover:underline">
             <span aria-hidden>←</span> Labs
-          </Link>{" "}
-          / Hosted
+          </Link>
         </p>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">MAVIS</h1>
+          <h1 className="font-funk text-5xl sm:text-6xl">MAVIS</h1>
           <div className="flex flex-wrap gap-2">
             <a
               href={`${MAVIS_API}/docs`}
@@ -40,7 +39,6 @@ export default function MavisLabPage() {
               className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-all hover:-translate-y-0.5 hover:shadow-md"
             >
               API docs
-              <span aria-hidden>↗&#xFE0E;</span>
             </a>
             <a
               href={lab.repo}
@@ -50,7 +48,6 @@ export default function MavisLabPage() {
             >
               <Icons.github className="size-4" />
               Source
-              <span aria-hidden>↗&#xFE0E;</span>
             </a>
           </div>
         </div>
@@ -114,7 +111,7 @@ export default function MavisLabPage() {
                 : []),
             ].map((note) => (
               <li key={note} className="flex gap-3 text-pretty text-sm leading-relaxed text-foreground/80">
-                <BulletNode className="mt-[0.4rem]" />
+                <BulletNode className="mt-[0.5rem]" />
                 <span>
                   {note.split("**").map((part, i) =>
                     i % 2 ? (

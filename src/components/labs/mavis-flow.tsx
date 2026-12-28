@@ -41,7 +41,7 @@ function Picture({ qr }: { qr?: boolean }) {
 }
 
 function Caption({ children }: { children: React.ReactNode }) {
-  return <p className="mt-2 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{children}</p>;
+  return <p className="mt-2 text-center text-xs text-muted-foreground">{children}</p>;
 }
 
 function Arrow({ label, delay, kind }: { label: string; delay: "embed" | "extract"; kind: "chip" | "dot" }) {
@@ -49,7 +49,7 @@ function Arrow({ label, delay, kind }: { label: string; delay: "embed" | "extrac
   const embed = delay === "embed";
   return (
     <div className="flex w-12 flex-col items-center gap-1 sm:w-24">
-      <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{label}</span>
+      <span className="text-[11px] text-muted-foreground">{label}</span>
       <div className="relative h-px w-full border-t border-dashed border-[hsl(var(--brand)/0.6)]">
         <span aria-hidden className="absolute -right-0.5 top-0 -translate-y-[58%] leading-none text-[hsl(var(--brand))]">›</span>
         {!reduce && (

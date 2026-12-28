@@ -4,71 +4,73 @@
 
 @layer base {
     :root {
-      --background: 220 13% 93%;
-      --foreground: 222 18% 12%;
+      --background: 315 45% 97%;
+      --foreground: 303 62% 10%;
 
-      --card: 220 14% 96.5%;
-      --card-foreground: 222 18% 12%;
+      --card: 0 0% 100%;
+      --card-foreground: 303 62% 10%;
 
-      --popover: 220 14% 96.5%;
-      --popover-foreground: 222 18% 12%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 303 62% 10%;
 
-      --primary: 222 18% 12%;
-      --primary-foreground: 220 14% 97%;
+      --primary: 303 62% 10%;
+      --primary-foreground: 315 45% 97%;
 
-      --secondary: 220 13% 89.5%;
-      --secondary-foreground: 222 18% 12%;
+      --secondary: 315 30% 92%;
+      --secondary-foreground: 303 62% 10%;
 
-      --muted: 220 13% 89.5%;
-      --muted-foreground: 220 9% 40%;
+      --muted: 315 30% 92%;
+      --muted-foreground: 305 14% 36%;
 
-      --accent: 220 13% 89.5%;
-    --accent-foreground: 222 18% 12%;
+      --accent: 315 30% 92%;
+    --accent-foreground: 303 62% 10%;
 
       --destructive: 0 84.2% 60.2%;
       --destructive-foreground: 0 0% 98%;
 
-      --border: 220 12% 84%;
-      --input: 220 12% 84%;
-      --ring: 222 18% 20%;
+      --border: 312 24% 85%;
+      --input: 312 24% 85%;
+      --ring: 303 77% 22%;
 
       --radius: 0.5rem;
       --rail-w: 18rem;
-      --brand: 300 77% 22%;
-      --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --row-closed: #fff;
+      --brand: 303 77% 22%;
+      --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-display: var(--font-sans);
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     .dark {
-      --background: 228 7% 8%;
-      --foreground: 40 12% 92%;
+      --background: 303 38% 7%;
+      --foreground: 40 60% 96%;
 
-      --card: 228 7% 11.5%;
-      --card-foreground: 40 12% 92%;
+      --card: 303 30% 11.5%;
+      --card-foreground: 40 60% 96%;
 
-      --popover: 228 7% 11.5%;
-      --popover-foreground: 40 12% 92%;
+      --popover: 303 30% 11.5%;
+      --popover-foreground: 40 60% 96%;
 
-      --primary: 40 12% 92%;
-      --primary-foreground: 228 7% 8%;
+      --primary: 40 60% 96%;
+      --primary-foreground: 303 38% 7%;
 
-      --secondary: 228 6% 16%;
-      --secondary-foreground: 40 12% 92%;
+      --secondary: 303 22% 17%;
+      --secondary-foreground: 40 60% 96%;
 
-      --muted: 228 6% 16%;
-      --muted-foreground: 228 5% 62%;
+      --muted: 303 22% 17%;
+      --muted-foreground: 310 14% 72%;
 
-      --accent: 228 6% 16%;
-      --accent-foreground: 40 12% 92%;
+      --accent: 303 22% 17%;
+      --accent-foreground: 40 60% 96%;
 
       --destructive: 0 62.8% 30.6%;
       --destructive-foreground: 0 0% 98%;
 
-      --border: 228 6% 20%;
-      --input: 228 6% 20%;
-      --ring: 228 6% 70%;
-      --brand: 36 100% 55%;
+      --border: 303 18% 23%;
+      --input: 303 18% 23%;
+      --ring: 332 80% 70%;
+      --brand: 332 80% 70%;
+      --row-closed: hsl(303 30% 11.5%);
     }
   html[data-rail="collapsed"] {
       --rail-w: 4.5rem;
@@ -178,4 +180,57 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 section[id] { scroll-margin-top: 4.5rem; }
 @media (min-width: 1024px) { section[id] { scroll-margin-top: 3rem; } }
+::selection { background: hsl(var(--brand) / 0.22); }
+input, textarea { caret-color: hsl(var(--brand)); }
 :focus-visible { outline: 2px solid hsl(var(--brand)); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ */
+/* Colour blocks                                                       */
+/* Each tone re-points the theme variables, so anything placed inside  */
+/* picks up readable text, borders and accents by itself.              */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .tone-plum {
+    --background: 303 77% 22%; --card: 303 70% 27%; --foreground: 40 60% 96%; --card-foreground: 40 60% 96%;
+    --muted: 303 60% 30%; --muted-foreground: 315 50% 88%; --border: 303 45% 42%; --brand: 53 100% 67%;
+    background-color: #640d5f; color: hsl(var(--foreground));
+  }
+  .tone-crimson {
+    --background: 340 82% 47%; --card: 340 82% 42%; --foreground: 0 0% 100%; --card-foreground: 0 0% 100%;
+    --muted: 340 82% 40%; --muted-foreground: 340 100% 97%; --border: 340 80% 66%; --brand: 53 100% 72%;
+    background-color: #d91656; color: hsl(var(--foreground));
+  }
+  .tone-pink {
+    --background: 332 80% 67%; --card: 332 85% 74%; --foreground: 303 62% 10%; --card-foreground: 303 62% 10%;
+    --muted: 332 75% 61%; --muted-foreground: 303 62% 14%; --border: 332 55% 48%; --brand: 303 77% 18%;
+    background-color: #ee66a6; color: hsl(var(--foreground));
+  }
+  .tone-yellow {
+    --background: 53 100% 67%; --card: 53 100% 78%; --foreground: 303 62% 10%; --card-foreground: 303 62% 10%;
+    --muted: 50 90% 58%; --muted-foreground: 303 45% 18%; --border: 46 75% 45%; --brand: 303 77% 22%;
+    background-color: #ffeb55; color: hsl(var(--foreground));
+  }
+
+  /* Highlighter stroke behind a heading. Drawn as the heading scrolls in, where the browser supports it. */
+  .marker {
+    background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 82% / 100% 34%;
+    padding: 0 0.18em; margin: 0 -0.18em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .dark .marker { background-image: linear-gradient(color-mix(in srgb, var(--mark) 45%, transparent), color-mix(in srgb, var(--mark) 45%, transparent)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pop-letter { display: inline-block; animation: pop-letter 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) both; animation-delay: calc(var(--i) * 45ms); }
+  .photo-in { animation: photo-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .burst { transition: transform 0.7s cubic-bezier(0.22, 1.3, 0.36, 1); }
+  .group\/talk:hover .burst { transform: rotate(180deg); }
+  .group\/tile:hover .logo-chip { animation: wiggle 0.5s ease-in-out; }
+  @supports (animation-timeline: view()) {
+    .marker { animation: draw-marker linear both; animation-timeline: view(); animation-range: entry 60% cover 32%; }
+  }
+}
+@keyframes pop-letter { from { transform: translateY(0.45em) rotate(-14deg) scale(0.8); } }
+@keyframes photo-in { from { transform: scale(0.82) rotate(-10deg); } }
+@keyframes draw-marker { from { background-size: 0% 34%; } to { background-size: 100% 34%; } }
+@keyframes wiggle { 25% { transform: rotate(-4deg); } 60% { transform: rotate(3deg); } }

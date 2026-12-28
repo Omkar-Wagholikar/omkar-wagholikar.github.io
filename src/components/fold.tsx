@@ -20,7 +20,7 @@ export function Fold({
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
-    <div className="overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-md" data-card>
+    <div className="overflow-hidden rounded-2xl border-2 bg-card transition-colors hover:border-[hsl(var(--brand))]" data-card>
       <h3>
         <button
           id={`${id}-btn`}
@@ -33,7 +33,7 @@ export function Fold({
             <span className="block font-display text-lg font-semibold">{title}</span>
             {blurb && <span className="mt-1 block text-sm text-muted-foreground">{blurb}</span>}
           </span>
-          {meta && <span className="shrink-0 font-mono text-xs text-muted-foreground">{meta}</span>}
+          {meta && <span className="shrink-0 text-sm text-muted-foreground">{meta}</span>}
           <svg
             aria-hidden
             viewBox="0 0 24 24"

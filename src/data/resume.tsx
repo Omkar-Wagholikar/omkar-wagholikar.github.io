@@ -13,9 +13,9 @@ export const DATA = {
     location: "Pune, Maharashtra",
     locationLink: "https://www.google.com/maps/place/pune",
     description:
-        "22 year old Backend Software Engineer at Intangles. I enjoy backend, data engineering, and building things that touch real systems — from event-driven cloud pipelines to RAG packages.",
+        "22 year old backend software engineer at Intangles. I like backend work and data engineering, from event-driven cloud pipelines to RAG packages.",
     summary:
-        "I'm a **Software Engineer** at **Intangles**, working on backend systems. I took an event consumer to **4x** throughput with **Redis**-cached short-circuiting, led the org-wide **OpenTelemetry** rollout, and tune **TimescaleDB**. Before that, I built **C#** services and AWS ingestion pipelines at **NiCE**.\n\nI mostly write **Python, Java, TypeScript and C#** across **Django, React, Kafka** and **Airflow/BigQuery**, and explore lower-level work in **Rust** and **C**. I also built **BRAGS**, a published Python package for on-device RAG.\n\nOutside work: reading, astronomy and some graphic design. I contribute to open source, enter hackathons, and spoke at **FOSS United Pune** on Unix file descriptors and PTY internals.",
+        "I'm a backend engineer at **Intangles** in Pune. So far I've raised the throughput of our most-used event consumer 4x, led the OpenTelemetry rollout across the org, and spent a good while tuning TimescaleDB. Before that I was at **NiCE**, writing C# services and AWS ingestion pipelines.\n\nMost of my code is in Python, Java, TypeScript or C#. When I want to work on something lower-level I use Rust or C. I also wrote **BRAGS**, a Python package for running RAG on your own device.\n\nI contribute to open source and enter the odd hackathon, and I've given a talk at FOSS United Pune on Unix file descriptors and PTY internals. Away from the keyboard I read, follow astronomy and do some graphic design.",
     avatarUrl: "/me.jpg",
     skills: [
         "Java",
@@ -127,9 +127,9 @@ export const DATA = {
                 "Cut redundant reads, shipped **TimescaleDB** fixes",
             ],
             details: [
-                "**Boosted throughput by 4x** for the org's most-used event consumer, using a **Redis-cached short-circuit** and a heuristics-based approach with **push invalidation** to minimize redundant compute.",
-                "Owned the **end-to-end OpenTelemetry rollout**, establishing the entire org's **observability baseline**.",
-                "Drove a **platform stability initiative on TimescaleDB**: profiled consumption patterns, cut redundant reads and double-count queries, and shipped several **database optimizations**.",
+                "Raised throughput 4x on the org's most-used event consumer. A Redis cache, some heuristics and push invalidation let it skip work it doesn't need to do.",
+                "Owned the OpenTelemetry rollout from start to finish. It is now the observability baseline for the whole org.",
+                "Profiled how TimescaleDB was being used, removed redundant reads and queries that counted twice, and shipped several other database optimizations.",
             ],
             start: "June 2026",
             end: "Present",
@@ -162,11 +162,11 @@ export const DATA = {
                 "Built checkpointed ingestion on **AWS**",
             ],
             details: [
-                "**Owned the SharePoint v2 connector end to end**: development, architecture and release of the CXone Knowledge Hub connector that syncs SharePoint pages, lists and document libraries into knowledge bases.",
-                "Did extensive **debugging of the underlying Knowledge Hub code**, tracing and fixing problems in the platform the connectors run on.",
-                "**Optimized core backend application logic in C#**, improving performance and reliability of critical paths.",
-                "**Fixed an infinite reprocessing issue in the DLQ** by debugging and correcting routing logic to prevent retries.",
-                "Designed **document ingestion pipelines** with checkpointing, batch processing, and retry/failure handling, using **AWS Bedrock, Lambda, and Batch** for scalable, event-driven solutions.",
+                "Owned the SharePoint v2 connector for CXone Knowledge Hub, from architecture to release. It syncs SharePoint pages, lists and document libraries into knowledge bases.",
+                "Did a lot of debugging in Knowledge Hub itself, the platform the connectors run on.",
+                "Made critical C# backend paths faster and more reliable.",
+                "Fixed a routing bug that kept reprocessing messages in the dead-letter queue forever.",
+                "Designed document ingestion pipelines on AWS Bedrock, Lambda and Batch, with checkpointing, batching and retries.",
             ],
             start: "July 2025",
             end: "May 2026",
@@ -187,9 +187,9 @@ export const DATA = {
                 "Large-upload pipeline on **Azure**",
             ],
             details: [
-                "**Architected and deployed a full-stack platform** for a national-level data challenge competition.",
-                "Designed a **scalable submission pipeline** handling large user file uploads via **Azure object storage**.",
-                "Created **internal tools** for communication, contact registration, and workflow automation.",
+                "Built and deployed the full-stack platform for a national-level data challenge.",
+                "Designed its submission pipeline, which takes large file uploads through Azure object storage.",
+                "Made internal tools for communication, contact registration and workflow automation.",
             ],
             start: "October 2024",
             end: "February 2025",
@@ -210,9 +210,9 @@ export const DATA = {
                 "**DBT** quality checks in Airflow",
             ],
             details: [
-                "Worked with the Data Engineering team on a commercial **File Data Ingestion** project utilizing **BigQuery**.",
-                "Established **standardized procedures** for incoming file management via shared mailbox and GCP Buckets.",
-                "Executed the FDI process with **data quality checks using DBT**, integrated into **Airflow DAGs**.",
+                "Worked with the Data Engineering team on a commercial file ingestion project in BigQuery.",
+                "Set up a standard way to handle files arriving through a shared mailbox and GCP buckets.",
+                "Ran data quality checks in DBT as part of the Airflow DAGs.",
             ],
             start: "June 2024",
             end: "August 2024",
@@ -233,9 +233,9 @@ export const DATA = {
                 "Built a **RAG** retrieval system",
             ],
             details: [
-                "Developed solutions for a **Central Government problem statement** using Docker, Elastic Search, and DRF.",
-                "Led the **full project lifecycle** from requirement analysis to system design, development, and deployment.",
-                "Implemented a **custom Information Retrieval System using RAG** to assist social healthcare workers.",
+                "Worked on a Central Government problem statement using Docker, Elasticsearch and DRF.",
+                "Led the project from requirements through design, development and deployment.",
+                "Built a custom retrieval system with RAG to assist social healthcare workers.",
             ],
             start: "November 2023",
             end: "February 2024",
@@ -255,7 +255,7 @@ export const DATA = {
         {
             school: "Pune Institute of Computer Technology",
             href: "https://pict.edu",
-            degree: "Bachelor of Engineering (B.E.) in Computer Engineering (Hons. Data Science and Visualization) — CGPA: 8.8",
+            degree: "Bachelor of Engineering (B.E.) in Computer Engineering (Hons. Data Science and Visualization), CGPA 8.8",
             logoUrl: "/pict.jpg",
             start: "July 2021",
             end: "July 2025",
@@ -269,7 +269,7 @@ export const DATA = {
             dates: "2026",
             active: true,
             description:
-                "Offline-first Android journaling app that runs on-device inference for voice transcription, mood detection, and calendar event extraction — no network, no cloud, no API keys.",
+                "An Android journal that works offline. Voice transcription, mood detection and calendar event extraction all run on the phone, so it needs no network and no API keys.",
             technologies: ["Kotlin", "Room", "whisper.cpp", "llama.cpp", "LiteRT-LM"],
             links: [
                 {
@@ -288,7 +288,7 @@ export const DATA = {
             dates: "BE Project, 2024 - 2025",
             active: true,
             description:
-                "Media authenticity system that signs images at capture with RSA-signed, hardware-backed device hashes and verifies them through a dual-channel scheme (EXIF metadata + embedded QR watermark) that degrades gracefully when metadata is stripped.",
+                "Proves where a photo came from. It signs each image at capture with a hardware-backed RSA key and stores the proof twice, in the EXIF metadata and in an embedded QR watermark, so it can still be checked after the metadata is stripped.",
             technologies: ["Python", "FastAPI", "Gradio", "OpenCV", "PyWavelets"],
             links: [
                 {
@@ -307,7 +307,7 @@ export const DATA = {
             dates: "2024 - Present",
             active: true,
             description:
-                "CLI + Python package for spinning up custom RAG pipelines, with a live-syncing file watcher, hallucination checking, and an MCP server for Claude Code.",
+                "A Python package and CLI for setting up your own RAG pipeline. It watches your files and re-syncs when they change, checks answers for hallucinations, and has an MCP server for Claude Code.",
             technologies: ["Python", "Go", "FAISS", "Chroma", "tree-sitter", "MCP", "RAG"],
             links: [
                 {
@@ -331,7 +331,7 @@ export const DATA = {
             dates: "2026",
             active: true,
             description:
-                "Self-hosted, Google Drive-style storage system with a Go backend built for low-RAM ARM devices and a native Android client with offline music playback.",
+                "A self-hosted take on Google Drive. The Go backend is built for ARM devices with little RAM, and the Android app can play your music offline.",
             technologies: ["Go", "Kotlin", "Jetpack Compose", "SQLite", "SeaweedFS", "Kafka", "Media3"],
             links: [
                 {
@@ -350,7 +350,7 @@ export const DATA = {
             dates: "2025",
             active: true,
             description:
-                "Terminal emulator built from scratch on PTY and egui, with ANSI escape parsing, non-blocking I/O, and command history.",
+                "A terminal emulator written from scratch on top of PTYs and egui. It parses ANSI escapes, does non-blocking I/O and keeps command history.",
             technologies: ["Rust", "egui", "nix", "PTY"],
             links: [
                 {
@@ -369,7 +369,7 @@ export const DATA = {
             dates: "2026",
             active: true,
             description:
-                "SQLite-inspired database engine built from scratch in Rust, with a REPL, disk-backed pager, and rows stored in a B-tree paged in fixed 4KB blocks.",
+                "A small database engine in Rust, modelled on SQLite. It has a REPL and a pager that writes to disk, and keeps its rows in a B-tree of 4 KB pages.",
             technologies: ["Rust", "SQLite", "B-tree"],
             links: [
                 {
@@ -393,7 +393,7 @@ export const DATA = {
             dates: "2026",
             active: true,
             description:
-                "AVX2 SIMD-accelerated N-body gravity simulator capped at exactly 8 bodies, one vectorized pass per frame, rendered live with raylib.",
+                "A gravity simulator that handles exactly 8 bodies, because 8 floats fill one AVX register. Each frame is a single vectorized pass, drawn with raylib.",
             technologies: ["C", "AVX2", "SIMD", "raylib"],
             links: [
                 {
@@ -417,7 +417,7 @@ export const DATA = {
             dates: "2024 - 2025",
             active: true,
             description:
-                "Academic file-sharing platform with hybrid lexical + semantic search over PDFs, slides, and docs, plus OCR and LLM summaries.",
+                "Academic file sharing. It searches PDFs, slides and docs by keyword and by meaning, and adds OCR and LLM summaries.",
             technologies: [
                 "Django",
                 "React",
@@ -444,14 +444,14 @@ export const DATA = {
             title: "FOSS United Pune",
             type: "Speaker",
             dates: "April 2026",
-            position: "Speaker",
+            position: "speaker",
             location: "Pune",
             description:
-                "Spoke on Unix file descriptors and PTY internals at FOSS United Pune.",
+                "A talk on Unix file descriptors and PTY internals.",
             image: "/fossunited.png",
             links: [
                 {
-                    title: "Talk Page",
+                    title: "Talk page",
                     icon: <Icons.globe className="size-3" />,
                     href: "https://fossunited.org/c/pune/2026-march/cfp/38r9ib8ar8",
                 },
@@ -461,10 +461,10 @@ export const DATA = {
             title: "Impetus and Concepts 2025",
             type: "Project Competition",
             dates: "2025",
-            position: "1st Prize 🥇",
+            position: "1st prize",
             location: "PICT, Pune",
             description:
-                "Winner at PICT InC' 2025 with a project on media provenance and authenticity verification.",
+                "Won with our project on media provenance and checking whether images are authentic.",
             image: "/pict.jpg",
             links: [],
         },
@@ -472,10 +472,10 @@ export const DATA = {
             title: "Nexus 2.0",
             type: "Project Competition",
             dates: "2025",
-            position: "1st Prize 🥇",
+            position: "1st prize",
             location: "Army Institute of Technology, Pune",
             description:
-                "Winner at Nexus 2.0 (AIT) for an end-to-end system tackling deepfakes via hardware-backed image provenance and steganographic techniques resilient to compression.",
+                "Won with a system against deepfakes. It ties each image to the hardware that took it and hides a watermark that survives compression.",
             image: "/ait.png",
             links: [],
         },
@@ -483,10 +483,10 @@ export const DATA = {
             title: "Innovation '25",
             type: "Project Competition",
             dates: "2025",
-            position: "Top 5",
+            position: "top 5",
             location: "Cummins College of Engineering, Pune",
             description:
-                "Top 5 finalist at Innovation '25 (Cummins COE).",
+                "Finished in the top 5 at Cummins College.",
             image: "/cummins.png",
             links: [],
         },

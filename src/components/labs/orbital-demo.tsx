@@ -50,7 +50,7 @@ function loadModule(): Promise<WebAssembly.Module> {
 }
 
 /** The simulation on a canvas. `bare` is the version without controls, used on the labs index. */
-export function OrbitalDemo({ bare = false }: { bare?: boolean }) {
+export function OrbitalDemo({ bare = false, className }: { bare?: boolean; className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [speed, setSpeed] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -179,7 +179,7 @@ export function OrbitalDemo({ bare = false }: { bare?: boolean }) {
   }, [round, bare]);
 
   const picture = (
-    <canvas ref={canvas} role="img" aria-label="Eight bodies moving under gravity: a sun and seven planets" className={cn("block w-full", bare ? "h-72" : "h-[26rem]")} />
+    <canvas ref={canvas} role="img" aria-label="Eight bodies moving under gravity: a sun and seven planets" className={cn("block w-full", bare ? "h-72" : "h-[26rem]", className)} />
   );
   if (bare) return picture;
 

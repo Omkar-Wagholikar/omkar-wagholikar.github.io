@@ -4,15 +4,29 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { JsonLd } from "@/components/json-ld";
 import { DATA } from "@/data/resume";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
-import { DotPattern } from "@/components/ui/dot-pattern";
+import localFont from "next/font/local";
 import { cn } from "@/lib/utils";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const schibsted = localFont({
+    src: "./fonts/schibsted-grotesk-latin.woff2",
+    weight: "400 900",
+    display: "swap",
+    variable: "--font-schibsted",
+});
+
+const shrikhand = localFont({
+    src: "./fonts/shrikhand-400-latin.woff2",
+    weight: "400",
+    display: "swap",
+    variable: "--font-shrikhand",
+});
+
 export const viewport: Viewport = {
     themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#eceef1" },
-        { media: "(prefers-color-scheme: dark)", color: "#131417" },
+        { media: "(prefers-color-scheme: light)", color: "#640d5f" },
+        { media: "(prefers-color-scheme: dark)", color: "#640d5f" },
     ],
 };
 
@@ -68,11 +82,11 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className={cn(schibsted.variable, shrikhand.variable)} suppressHydrationWarning>
             <head>
                 <script
                     dangerouslySetInnerHTML={{
-                        __html: "try{if(localStorage.getItem('rail')!=='expanded')document.documentElement.dataset.rail='collapsed'}catch(e){document.documentElement.dataset.rail='collapsed'}",
+                        __html: "try{if(localStorage.getItem('rail')==='collapsed')document.documentElement.dataset.rail='collapsed'}catch(e){}",
                     }}
                 />
                 <link rel="describedby" type="text/plain" href="/llms.txt" />
@@ -91,11 +105,6 @@ export default function RootLayout({
                         {children}
                         <Navbar />
                     </TooltipProvider>
-                    <DotPattern
-                        className={cn(
-                            "fixed -z-10 [mask-image:radial-gradient(500px_circle_at_center,white,transparent)]"
-                        )}
-                    />
                 </ThemeProvider>
             </body>
         </html>

@@ -15,7 +15,6 @@ export default function Navbar() {
   const social = Object.entries(DATA.contact.social).filter(([, s]) => s.navbar);
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-2 pb-4">
-      <div className="fixed inset-x-0 bottom-0 h-16 w-full bg-background backdrop-blur-lg [-webkit-mask-image:linear-gradient(to_top,black,transparent)]" />
       <nav
         aria-label="Quick links"
         className="pointer-events-auto relative z-50 flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border bg-card p-1.5 shadow-[0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.08)] [scrollbar-width:none]"

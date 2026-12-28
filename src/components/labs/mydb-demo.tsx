@@ -30,7 +30,7 @@ function readPage(db: Uint8Array, page: number): Page {
 function PageBox({ data, root }: { data: Page; root?: boolean }) {
   return (
     <div className="rounded-lg border bg-background p-3">
-      <p className="flex justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+      <p className="flex justify-between gap-2 text-[11px] text-muted-foreground">
         <span>
           Page {data.page}
           {root && " · root"}

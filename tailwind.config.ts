@@ -22,6 +22,7 @@ const config = {
             fontFamily: {
                 sans: ["var(--font-sans)", ...fontFamily.sans],
                 display: ["var(--font-display)", ...fontFamily.sans],
+                funk: ["var(--font-shrikhand)", "Georgia", "serif"],
                 mono: ["var(--font-mono)", ...fontFamily.mono],
             },
             colors: {

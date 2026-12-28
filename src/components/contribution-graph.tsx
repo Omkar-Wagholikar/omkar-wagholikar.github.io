@@ -26,8 +26,8 @@ export function ContributionGraph() {
         <span className="font-display text-lg font-semibold">
           {data.total} contributions <span className="text-sm font-normal text-muted-foreground">in the last year</span>
         </span>
-        <span className="font-mono text-xs text-muted-foreground">
-          {[`${data.prs} PRs`, `${data.commits} commits`, data.reviews > 0 && `${data.reviews} reviews`].filter(Boolean).join(" · ")}
+        <span className="text-sm text-muted-foreground">
+          {[`${data.prs} PRs`, `${data.commits} commits`, data.reviews > 0 && `${data.reviews} reviews`].filter(Boolean).join(", ")}
         </span>
       </figcaption>
       <div className="overflow-x-auto pb-1">

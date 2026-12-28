@@ -8,8 +8,8 @@ export const FIELD =
 export function Label({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) {
   return (
     <div className="mb-2 flex items-baseline justify-between gap-3">
-      <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[hsl(var(--brand))]">{children}</span>
-      {aside && <span className="font-mono text-[11px] text-muted-foreground">{aside}</span>}
+      <span className="text-sm font-semibold">{children}</span>
+      {aside && <span className="text-xs text-muted-foreground">{aside}</span>}
     </div>
   );
 }

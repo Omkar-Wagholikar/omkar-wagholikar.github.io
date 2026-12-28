@@ -312,7 +312,7 @@ export function MavisDemo() {
             )}
             {extracted && (
               <div className="space-y-2">
-                <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Payload</p>
+                <p className="text-sm text-muted-foreground">Payload</p>
                 <pre className="overflow-x-auto rounded-md border bg-card !px-3 text-[13px]">{extracted.payload}</pre>
                 <details className="text-xs text-muted-foreground">
                   <summary className="cursor-pointer">What the service reported</summary>

@@ -238,7 +238,7 @@ export function SideNav() {
         </div>
 
         <div className="space-y-5">
-          <div className="rounded-xl border bg-card/80 p-3.5 shadow-sm backdrop-blur-sm [@media(max-height:780px)]:hidden [[data-rail=collapsed]_&]:hidden">
+          <div className="rounded-xl border bg-card/80 p-3.5 shadow-sm backdrop-blur-sm [@media(max-height:670px)]:hidden [[data-rail=collapsed]_&]:hidden">
             <p className="mb-2.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/80">
               <span aria-hidden className="relative flex size-1.5">
                 <span className="absolute inset-0 animate-ping rounded-full bg-[hsl(var(--brand)/0.6)] [animation-duration:2.2s] motion-reduce:animate-none" />

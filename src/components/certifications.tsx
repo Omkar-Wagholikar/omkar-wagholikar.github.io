@@ -9,12 +9,11 @@ export function Certifications({ items }: { items: readonly Cert[] }) {
   return (
     <Fold
       title="Certifications"
-      blurb="Courses and credentials, with links to verify each one."
-      meta={`${items.length} certificates`}
+      meta={`${items.length} courses`}
       flush
     >
       <ol>
-        {items.map((c, i) => (
+        {items.map((c) => (
           <li key={c.name} className="border-b last:border-b-0">
             <a
               href={c.href}
@@ -22,10 +21,8 @@ export function Certifications({ items }: { items: readonly Cert[] }) {
               rel="noreferrer"
               className="group flex items-center gap-4 px-5 py-3 text-sm transition-colors hover:bg-muted/60"
             >
-              <span className="w-6 font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
               <span className="flex-1 font-medium group-hover:underline">{c.name}</span>
-              <span className="text-xs text-muted-foreground">{issuer(c.href)}</span>
-              <span aria-hidden className="transition-transform group-hover:translate-x-1">↗︎</span>
+              <span className="text-sm text-muted-foreground">{issuer(c.href)}</span>
             </a>
           </li>
         ))}

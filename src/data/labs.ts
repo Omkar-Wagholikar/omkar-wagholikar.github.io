@@ -50,7 +50,7 @@ export const LABS: readonly Lab[] = [
     wasm: "bloom.wasm",
     repo: `${GITHUB}/Bloom_rs`,
     tags: ["Rust", "SHA-256", "Probabilistic"],
-    blurb: "A Bloom filter you can see inside. Add words, check others, and shrink it until it starts getting answers wrong.",
+    blurb: "Add words to a Bloom filter, check others, and shrink it until it starts getting answers wrong.",
     notes: [
       "A **no** is always right. A **maybe** can be wrong, because other words may have filled the same slots.",
       "Each word is hashed with chained SHA-256, and each hash picks one slot.",
@@ -106,8 +106,7 @@ export const HOSTED: readonly HostedLab[] = [
     repo: "https://github.com/Project-MAVIS/MAVIS",
     tags: ["Python", "FastAPI", "Vercel"],
     blurb:
-      "The watermarking service behind Project MAVIS: embed a payload into an image as a QR watermark and extract it again. " +
-      "Pick an image, hide a short text in it and download the result, or read a text back out of a marked image. The API runs on Vercel, and the page links to its docs.",
+      "The watermarking service behind Project MAVIS. Hide a short text in an image as a QR watermark and download it, or read the text back out of a marked one.",
     image: "/mavis.png",
     href: "/labs/mavis/",
     cta: "Open",

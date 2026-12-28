@@ -113,7 +113,7 @@ export const writing: readonly {
   {
     id: "design-patterns",
     title: "Software Design Patterns",
-    blurb: "The classic behavioural patterns, with Java examples and when to reach for each.",
+    blurb: "Behavioural patterns with Java examples, and when each one is worth using.",
     posts: [
       { title: "Strategy Pattern", date: "Sep 2025", href: "https://medium.com/@Omkar-Wagholikar/strategy-pattern-8868262c05e0" },
       { title: "Command Pattern", date: "Sep 2025", href: "https://medium.com/@Omkar-Wagholikar/command-pattern-a20972f8c448" },
@@ -123,7 +123,7 @@ export const writing: readonly {
   {
     id: "distributed-systems",
     title: "Distributed Systems Deep Dive",
-    blurb: "Replication, quorums and consensus algorithms, from first principles.",
+    blurb: "How replication, quorums and consensus work.",
     posts: [
       { title: "Durability and Replication", date: "Oct 2025", href: "https://medium.com/@Omkar-Wagholikar/what-is-replication-11a340ec74d9" },
       { title: "Single Leader Replication", date: "Oct 2025", href: "https://medium.com/@Omkar-Wagholikar/distributed-systems-deep-dive-single-leader-replication-0a96fb303036" },
@@ -134,8 +134,8 @@ export const writing: readonly {
   },
   {
     id: "standalone",
-    title: "Standalone",
-    blurb: "One-off posts.",
+    title: "Everything else",
+    blurb: "Posts that aren't part of a series.",
     posts: [
       { title: "One encoding to rule them all", date: "Nov 2025", href: "https://medium.com/@Omkar-Wagholikar/one-encoding-to-rule-them-all-8b525b64deb3" },
     ],

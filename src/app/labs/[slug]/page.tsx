@@ -51,14 +51,13 @@ export default function LabPage({ params }: Props) {
   return (
     <main id="main" className="mx-auto max-w-4xl px-6 pb-32 pt-16 lg:pt-24">
       <header className="mb-8 space-y-3">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[hsl(var(--brand))]">
+        <p className="text-sm text-[hsl(var(--brand))]">
           <Link href="/labs/" className="underline-offset-4 hover:underline">
             <span aria-hidden>←</span> Labs
-          </Link>{" "}
-          / {lab.tags[0]}
+          </Link>
         </p>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{lab.name}</h1>
+          <h1 className="font-funk text-5xl sm:text-6xl">{lab.name}</h1>
           <a
             href={lab.repo}
             target="_blank"
@@ -67,7 +66,6 @@ export default function LabPage({ params }: Props) {
           >
             <Icons.github className="size-4" />
             Source
-            <span aria-hidden>↗&#xFE0E;</span>
           </a>
         </div>
         <p className="max-w-2xl text-pretty text-muted-foreground">{lab.blurb}</p>
@@ -81,7 +79,7 @@ export default function LabPage({ params }: Props) {
           <ul className="space-y-3">
             {lab.notes.map((note) => (
               <li key={note} className="flex gap-3 text-pretty text-sm leading-relaxed text-foreground/80">
-                <BulletNode className="mt-[0.4rem]" />
+                <BulletNode className="mt-[0.5rem]" />
                 <Markdown className="[&_code]:!text-[13px] [&_strong]:font-semibold [&_strong]:text-foreground">{note}</Markdown>
               </li>
             ))}

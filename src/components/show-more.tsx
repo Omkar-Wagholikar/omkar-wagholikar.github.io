@@ -30,7 +30,7 @@ export function ShowMore({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="mx-auto mt-5 flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+        className="mt-5 flex items-center gap-2 rounded-full border-2 border-[hsl(var(--brand))] px-4 py-2 text-sm font-semibold text-[hsl(var(--brand))] transition-colors hover:bg-[hsl(var(--brand))] hover:text-background"
       >
         {open ? hideLabel : label}
         <svg
