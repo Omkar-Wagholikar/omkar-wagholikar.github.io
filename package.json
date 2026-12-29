@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "photos": "python3 scripts/achievement-photos.py",
+    "photos:download": "python3 scripts/download-achievement-photos.py",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

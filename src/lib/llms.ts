@@ -105,7 +105,10 @@ ${w.details.map((d) => `- ${plain(d)}`).join("\n")}${w.links.length ? `\n\nLinks
     .map((s) => `### ${s.title}\n\n${s.blurb}\n\n${s.posts.map((p) => `- [${p.title}](${p.href}) (${p.date})`).join("\n")}`)
     .join("\n\n");
   const talks = DATA.hackathons
-    .map((h) => `- **${h.title}** (${h.dates}, ${h.location}): ${h.position}. ${h.description}`)
+    .map((h) => {
+      const context = [h.dates || h.type, h.location].filter(Boolean).join(", ");
+      return `- **${h.title}** (${context}): ${h.position}. ${h.description}`.trimEnd();
+    })
     .join("\n");
   return `${header("")}${focus}
 ## Summary
@@ -136,7 +139,7 @@ ${research.map((r) => `- [${r.title}](${r.href}) (${r.publisher})`).join("\n")}
 
 ${posts}
 
-## Talks, hackathons and awards
+## Talks, Competitions and Events
 
 ${talks}
 

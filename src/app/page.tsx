@@ -128,7 +128,7 @@ export default async function Page() {
             </a>
           </p>
 
-          <SubHeading><T>Talks and competitions</T></SubHeading>
+          <SubHeading><T>Talks, Competitions and Events</T></SubHeading>
           <ul className="talks">
             {DATA.hackathons.map((project) => (
               <HackathonCard
@@ -137,7 +137,9 @@ export default async function Page() {
                 position={project.position ?? ""}
                 description={project.description}
                 location={project.location}
+                type={project.type}
                 dates={project.dates}
+                photoFolder={project.photoFolder}
                 image={project.image}
                 links={project.links}
               />

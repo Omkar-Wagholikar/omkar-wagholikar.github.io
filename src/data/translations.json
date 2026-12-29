@@ -1,4 +1,9 @@
 {
+  "View photo": {
+    "de": "Foto ansehen",
+    "ar": "عرض الصورة",
+    "zh": "查看照片"
+  },
   "Labs": {
     "de": "Labor",
     "ar": "المختبر",
@@ -189,10 +194,25 @@
     "ar": "المزيد على",
     "zh": "更多文章见"
   },
-  "Talks and competitions": {
-    "de": "Vorträge und Wettbewerbe",
-    "ar": "محاضرات ومسابقات",
-    "zh": "演讲与竞赛"
+  "Talks, Competitions and Events": {
+    "de": "Vorträge, Wettbewerbe und Veranstaltungen",
+    "ar": "محاضرات ومسابقات وفعاليات",
+    "zh": "演讲、竞赛与活动"
+  },
+  "participant": {
+    "de": "Teilnehmer",
+    "ar": "مشارك",
+    "zh": "参与者"
+  },
+  "Conference": {
+    "de": "Konferenz",
+    "ar": "مؤتمر",
+    "zh": "会议"
+  },
+  "Worked on Hive, a social networking platform.": {
+    "de": "Ich habe an der Social-Media-Plattform Hive mitgearbeitet.",
+    "ar": "شاركت في تطوير Hive، وهي منصة للتواصل الاجتماعي.",
+    "zh": "参与开发社交网络平台 Hive。"
   },
   "Get in touch": {
     "de": "Kontakt",
