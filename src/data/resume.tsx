@@ -8,9 +8,9 @@ export const DATA = {
     location: "Pune, Maharashtra",
     locationLink: "https://www.google.com/maps/place/India",
     description:
-        "22 year old backend software engineer at Intangles. I like backend work and data engineering, from event-driven cloud pipelines to RAG packages.",
+        "I build backend systems at Intangles in Pune and write open source software.",
     summary:
-        "I'm a backend engineer at **Intangles** in Pune. So far I've raised the throughput of our most-used event consumer 2x, led the OpenTelemetry rollout across the org, and spent a good while tuning TimescaleDB. Before that I was at **NiCE**, writing C# services and AWS ingestion pipelines.\n\nMost of my code is in Python, Java, TypeScript or C#. When I want to work on something lower-level I use Rust or C. I also wrote **BRAGS**, a Python package for running RAG on your own device.\n\nI contribute to open source and enter the odd hackathon, and I've given a talk at FOSS United Pune on Unix file descriptors and PTY internals. Away from the keyboard I read, follow astronomy and do some graphic design.",
+        "I build backend systems at Intangles in Pune. I work on event processing, caching and database performance.\n\nI contribute to open source and wrote BRAGS, a Python package for running RAG locally. At FOSS United Pune, I spoke about Unix file descriptors and pseudoterminals.\n\nOutside work, I read, follow astronomy and design graphics.",
     avatarUrl: "/me.jpg",
     skills: [
         "Java",
@@ -110,11 +110,11 @@ export const DATA = {
                 "Cut redundant reads, shipped **TimescaleDB** fixes",
             ],
             details: [
-                "Raised throughput 2x on the org's most-used event consumer. A Redis cache, some heuristics and push invalidation let it skip work it doesn't need to do.",
-                "Owned the OpenTelemetry rollout from start to finish. It is now the observability baseline for the whole org.",
-                "Prototyped and deployed a read-through edge cache that let us downsize a reserved node and cut costs.",
-                "Built a two-tier model cache that uses a version token to detect changes. Reusing unchanged models reduced S3 and deserialization costs and lowered latency.",
-                "Profiled how TimescaleDB was being used, removed redundant reads and queries that counted twice, and shipped several other database optimizations.",
+                "Doubled throughput on our busiest event consumer with Redis caching and push invalidation.",
+                "Led the companywide rollout of OpenTelemetry.",
+                "Added a read-through edge cache so we could switch to a smaller reserved node.",
+                "Cut latency and S3 costs with a two-tier cache that reloads models only when their version changes.",
+                "Removed redundant reads and fixed double counting in TimescaleDB queries.",
             ],
             start: "June 2026",
             end: "Present",
@@ -147,11 +147,10 @@ export const DATA = {
                 "Built checkpointed ingestion on **AWS**",
             ],
             details: [
-                "Owned the SharePoint v2 connector for CXone Knowledge Hub, from architecture to release. It syncs SharePoint pages, lists and document libraries into knowledge bases.",
-                "Did a lot of debugging in Knowledge Hub itself, the platform the connectors run on.",
-                "Made critical C# backend paths faster and more reliable.",
-                "Fixed a routing bug that kept reprocessing messages in the dead-letter queue forever.",
-                "Designed document ingestion pipelines on AWS Bedrock, Lambda and Batch, with checkpointing, batching and retries.",
+                "Built the SharePoint v2 connector to sync pages, lists and document libraries with CXone Knowledge Hub.",
+                "Fixed a routing bug that trapped failed messages in an endless retry loop.",
+                "Built AWS pipelines that process documents in batches and resume at the last checkpoint after a failure.",
+                "Debugged Knowledge Hub and sped up its C# backend.",
             ],
             start: "July 2025",
             end: "May 2026",
@@ -172,9 +171,8 @@ export const DATA = {
                 "**DBT** quality checks in Airflow",
             ],
             details: [
-                "Worked with the Data Engineering team on a commercial file ingestion project in BigQuery.",
-                "Set up a standard way to handle files arriving through a shared mailbox and GCP buckets.",
-                "Ran data quality checks in DBT as part of the Airflow DAGs.",
+                "Standardized how we loaded files into BigQuery from a shared inbox and Google Cloud Storage.",
+                "Added dbt data quality checks to Airflow workflows.",
             ],
             start: "June 2024",
             end: "August 2024",
@@ -195,9 +193,8 @@ export const DATA = {
                 "Large-upload pipeline on **Azure**",
             ],
             details: [
-                "Built and deployed the full-stack platform for a national-level data challenge.",
-                "Designed its submission pipeline, which takes large file uploads through Azure object storage.",
-                "Made internal tools for communication, contact registration and workflow automation.",
+                "Built a national data competition platform that accepted large submissions through Azure storage.",
+                "Built tools to register contacts, send messages and automate internal workflows.",
             ],
             start: "October 2024",
             end: "February 2025",
@@ -218,9 +215,8 @@ export const DATA = {
                 "Built a **RAG** retrieval system",
             ],
             details: [
-                "Worked on a Central Government problem statement using Docker, Elasticsearch and DRF.",
-                "Led the project from requirements through design, development and deployment.",
-                "Built a custom retrieval system with RAG to assist social healthcare workers.",
+                "Led a project for the Indian government to build a search tool for community health workers.",
+                "Built the retrieval system with RAG, Elasticsearch and Django REST Framework.",
             ],
             start: "November 2023",
             end: "February 2024",
@@ -254,7 +250,7 @@ export const DATA = {
             dates: "2026",
             active: true,
             description:
-                "An Android journal that works offline. Voice transcription, mood detection and calendar event extraction all run on the phone, so it needs no network and no API keys.",
+                "This Android journal transcribes speech, detects mood and finds calendar events on your phone. It works offline without API keys.",
             technologies: ["Kotlin", "Room", "whisper.cpp", "llama.cpp", "LiteRT-LM"],
             links: [
                 {
@@ -273,7 +269,7 @@ export const DATA = {
             dates: "BE Project, 2024 - 2025",
             active: true,
             description:
-                "Proves where a photo came from. It signs each image at capture with a hardware-backed RSA key and stores the proof twice, in the EXIF metadata and in an embedded QR watermark, so it can still be checked after the metadata is stripped.",
+                "MAVIS signs photos at capture with a hardware-backed RSA key. A QR watermark keeps the signature verifiable even if someone removes the EXIF data.",
             technologies: ["Python", "FastAPI", "Gradio", "OpenCV", "PyWavelets"],
             links: [
                 {
@@ -292,7 +288,7 @@ export const DATA = {
             dates: "2024 - Present",
             active: true,
             description:
-                "A Python package and CLI for setting up your own RAG pipeline. It watches your files and re-syncs when they change, checks answers for hallucinations, and has an MCP server for Claude Code.",
+                "BRAGS syncs local files into a RAG pipeline and checks answers for hallucinations. It includes a Python package, a CLI and an MCP server for Claude Code.",
             technologies: ["Python", "Go", "FAISS", "Chroma", "tree-sitter", "MCP", "RAG"],
             links: [
                 {
@@ -316,7 +312,7 @@ export const DATA = {
             dates: "2026",
             active: true,
             description:
-                "A self-hosted take on Google Drive. The Go backend is built for ARM devices with little RAM, and the Android app can play your music offline.",
+                "Cloudrive lets you host files on an ARM device with little memory. Its Android app plays music offline.",
             technologies: ["Go", "Kotlin", "Jetpack Compose", "SQLite", "SeaweedFS", "Kafka", "Media3"],
             links: [
                 {
@@ -335,7 +331,7 @@ export const DATA = {
             dates: "2025",
             active: true,
             description:
-                "A terminal emulator written from scratch on top of PTYs and egui. It parses ANSI escapes, does non-blocking I/O and keeps command history.",
+                "I built this terminal emulator with PTYs and egui. It handles ANSI escapes, nonblocking I/O and command history.",
             technologies: ["Rust", "egui", "nix", "PTY"],
             links: [
                 {
@@ -354,7 +350,7 @@ export const DATA = {
             dates: "2026",
             active: true,
             description:
-                "A small database engine in Rust, modelled on SQLite. It has a REPL and a pager that writes to disk, and keeps its rows in a B-tree of 4 KB pages.",
+                "I built a small SQLite-style database in Rust. It has an interactive shell and stores rows on disk in a B-tree with 4 KB pages.",
             technologies: ["Rust", "SQLite", "B-tree"],
             links: [
                 {
@@ -378,7 +374,7 @@ export const DATA = {
             dates: "2026",
             active: true,
             description:
-                "A gravity simulator that handles exactly 8 bodies, because 8 floats fill one AVX register. Each frame is a single vectorized pass, drawn with raylib.",
+                "Eight floats fit in one AVX register, so Orbital8 simulates eight bodies in a single vectorized pass per frame.",
             technologies: ["C", "AVX2", "SIMD", "raylib"],
             links: [
                 {
@@ -402,7 +398,7 @@ export const DATA = {
             dates: "2024 - 2025",
             active: true,
             description:
-                "Academic file sharing. It searches PDFs, slides and docs by keyword and by meaning, and adds OCR and LLM summaries.",
+                "Students can share notes and search PDFs, slides and documents by keyword or meaning. EduNexus also reads scanned text and generates summaries.",
             technologies: [
                 "Django",
                 "React",

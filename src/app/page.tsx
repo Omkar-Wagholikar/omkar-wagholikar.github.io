@@ -56,7 +56,7 @@ export default async function Page() {
         <section id="work" aria-labelledby="work-title">
           <SectionHeading
             number="01"
-            title={<span id="work-title"><T>Where I’ve worked</T></span>}
+            title={<span id="work-title"><T>Experience</T></span>}
             lead={
               <a className="text-link" href="/resume.pdf">
                 <T>Resume (PDF) ↗</T>
@@ -78,7 +78,7 @@ export default async function Page() {
             number="02"
             title={
               <Link id="projects-title" href="/labs/">
-                <T>Things I’ve built</T> <DraftIcon name="arrow" size="0.59em" />
+                <T>Things I&apos;ve built</T> <DraftIcon name="arrow" size="0.59em" />
               </Link>
             }
             lead={
@@ -150,7 +150,6 @@ export default async function Page() {
             <h2 id="contact-title">
               <T>Get in touch</T><span>.</span>
             </h2>
-            <p><T>The best way to reach me is email.</T></p>
             <a className="email" href={DATA.contact.social.Email.url}>
               {DATA.contact.email}
             </a>
