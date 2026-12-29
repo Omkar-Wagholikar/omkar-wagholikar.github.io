@@ -212,12 +212,16 @@ Posts that aren't part of a series.
 
 - [One encoding to rule them all](https://medium.com/@Omkar-Wagholikar/one-encoding-to-rule-them-all-8b525b64deb3) (Nov 2025)
 
-## Talks, hackathons and awards
+## Talks, Competitions and Events
 
+- **IndiaFOSS** (September 2026, NIMHANS Convention Centre, Bengaluru): participant.
 - **FOSS United Pune** (April 2026, Pune): speaker. A talk on Unix file descriptors and PTY internals.
-- **Impetus and Concepts 2025** (2025, PICT, Pune): 1st prize. Won with our project on media provenance and checking whether images are authentic.
+- **IndiaFOSS** (September 2025, NIMHANS Convention Centre, Bengaluru): participant.
 - **Nexus 2.0** (2025, Army Institute of Technology, Pune): 1st prize. Won with a system against deepfakes. It ties each image to the hardware that took it and hides a watermark that survives compression.
+- **Impetus and Concepts 2025** (2025, PICT, Pune): 1st prize. Won with our project on media provenance and checking whether images are authentic.
 - **Innovation '25** (2025, Cummins College of Engineering, Pune): top 5. Finished in the top 5 at Cummins College.
+- **Smart India Hackathon (SIH)** (2023): participant. Worked on Hive, a social networking platform.
+- **CodeBreak 4.0** (2023, MIT-ADT University, Pune): participant.
 
 ## Education
 
