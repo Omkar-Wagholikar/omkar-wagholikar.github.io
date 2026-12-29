@@ -14,6 +14,7 @@ import { WritingSeries } from "@/components/writing-series";
 import { FEATURED_PROJECTS, openSource, PROJECT_LANGUAGE, PROJECT_REPOS, research } from "@/data/extras";
 import { DATA } from "@/data/resume";
 import { getRepoMeta } from "@/lib/github";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 export default async function Page() {
@@ -62,7 +63,7 @@ export default async function Page() {
             }
           />
           {DATA.work.slice(0, 3).map(job)}
-          <ShowMore label={`Show ${DATA.work.length - 3} earlier roles`}>{DATA.work.slice(3).map(job)}</ShowMore>
+          <ShowMore label={`Show ${DATA.work.length - 3} more roles`}>{DATA.work.slice(3).map(job)}</ShowMore>
 
           <SubHeading>Education</SubHeading>
           {DATA.education.map((entry) => (
@@ -76,18 +77,18 @@ export default async function Page() {
             number="02"
             title={
               <Link id="projects-title" href="/labs/">
-                Things I’ve built
+                Things I’ve built <ArrowUpRight aria-hidden size="0.66em" strokeWidth={1.7} />
               </Link>
             }
             lead={
               <Link href="/labs/" className="text-link">
-                Explore the labs ↗
+                Explore the labs
               </Link>
             }
           />
-          <ol className="project-grid">{featured.map(row)}</ol>
+          <ol className="project-list">{featured.map(row)}</ol>
           <ShowMore label={`Show ${more.length} more projects`}>
-            <ol className="project-grid">{more.map(row)}</ol>
+            <ol className="project-list">{more.map(row)}</ol>
           </ShowMore>
         </section>
 

@@ -100,7 +100,7 @@ export function BloomDemo() {
               </>
             )}
           </div>
-          <button type="submit" disabled={!clean || words.includes(clean)} className="mt-3 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-transform hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0">
+          <button type="submit" disabled={!clean || words.includes(clean)} className="mt-3 ink-button font-display text-lg disabled:opacity-50">
             Add it
           </button>
         </form>

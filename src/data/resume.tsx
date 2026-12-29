@@ -15,7 +15,7 @@ export const DATA = {
     description:
         "22 year old backend software engineer at Intangles. I like backend work and data engineering, from event-driven cloud pipelines to RAG packages.",
     summary:
-        "I'm a backend engineer at **Intangles** in Pune. So far I've raised the throughput of our most-used event consumer 4x, led the OpenTelemetry rollout across the org, and spent a good while tuning TimescaleDB. Before that I was at **NiCE**, writing C# services and AWS ingestion pipelines.\n\nMost of my code is in Python, Java, TypeScript or C#. When I want to work on something lower-level I use Rust or C. I also wrote **BRAGS**, a Python package for running RAG on your own device.\n\nI contribute to open source and enter the odd hackathon, and I've given a talk at FOSS United Pune on Unix file descriptors and PTY internals. Away from the keyboard I read, follow astronomy and do some graphic design.",
+        "I'm a backend engineer at **Intangles** in Pune. So far I've raised the throughput of our most-used event consumer 2x, led the OpenTelemetry rollout across the org, and spent a good while tuning TimescaleDB. Before that I was at **NiCE**, writing C# services and AWS ingestion pipelines.\n\nMost of my code is in Python, Java, TypeScript or C#. When I want to work on something lower-level I use Rust or C. I also wrote **BRAGS**, a Python package for running RAG on your own device.\n\nI contribute to open source and enter the odd hackathon, and I've given a talk at FOSS United Pune on Unix file descriptors and PTY internals. Away from the keyboard I read, follow astronomy and do some graphic design.",
     avatarUrl: "/me.jpg",
     skills: [
         "Java",
@@ -120,21 +120,25 @@ export const DATA = {
             title: "Backend Software Development Engineer",
             logoUrl: "/Intangles.png",
             links: [],
-            tags: ["Redis","OpenTelemetry","TimescaleDB"],
+            tags: ["Redis", "OpenTelemetry", "Amazon S3", "TimescaleDB"],
             bullets: [
-                "**4x throughput** on the most-used event consumer",
+                "**2x throughput** on the most-used event consumer",
                 "Led the org-wide **OpenTelemetry** rollout",
+                "Deployed a **read-through edge cache** and downsized a reserved node",
+                "Reduced latency with a **two-tier model cache**",
                 "Cut redundant reads, shipped **TimescaleDB** fixes",
             ],
             details: [
-                "Raised throughput 4x on the org's most-used event consumer. A Redis cache, some heuristics and push invalidation let it skip work it doesn't need to do.",
+                "Raised throughput 2x on the org's most-used event consumer. A Redis cache, some heuristics and push invalidation let it skip work it doesn't need to do.",
                 "Owned the OpenTelemetry rollout from start to finish. It is now the observability baseline for the whole org.",
+                "Prototyped and deployed a read-through edge cache that let us downsize a reserved node and cut costs.",
+                "Built a two-tier model cache that uses a version token to detect changes. Reusing unchanged models reduced S3 and deserialization costs and lowered latency.",
                 "Profiled how TimescaleDB was being used, removed redundant reads and queries that counted twice, and shipped several other database optimizations.",
             ],
             start: "June 2026",
             end: "Present",
             description:
-                "Boosted throughput by 4x for the org's most-used event consumer using a Redis-cached short-circuit and a heuristics-based approach with push invalidation to minimize redundant compute. Owned the end-to-end OpenTelemetry rollout, establishing the entire org's observability baseline. Drove a platform stability initiative on TimescaleDB: profiled consumption patterns, cut redundant reads and double-count queries, and shipped several database optimizations.",
+                "Boosted throughput by 2x for the org's most-used event consumer using a Redis-cached short-circuit and a heuristics-based approach with push invalidation to minimize redundant compute. Owned the end-to-end OpenTelemetry rollout, establishing the entire org's observability baseline. Deployed a read-through edge cache to downsize a reserved node and built a two-tier model cache with a version token to cut S3 and deserialization costs and reduce latency. Drove a platform stability initiative on TimescaleDB: profiled consumption patterns, cut redundant reads and double-count queries, and shipped several database optimizations.",
         },
         {
             company: "NiCE Ltd",
@@ -174,29 +178,6 @@ export const DATA = {
                 "Owned the development, architecture and release of the SharePoint v2 connector for the CXone Knowledge Hub, and did extensive debugging of the underlying Knowledge Hub code. Optimized core backend application logic in C#, improving performance and reliability of critical paths. Fixed an infinite reprocessing issue in the DLQ by debugging and correcting routing logic to prevent unwanted retries. Designed document ingestion pipelines with checkpointing, batch processing, retry logic, and failure handling. Leveraged AWS services like Bedrock, Lambda, and Batch to build scalable, event-driven cloud solutions.",
         },
         {
-            company: "Pune Knowledge Cluster",
-            href: "https://pkc.org.in/",
-            badges: [],
-            location: "Pune",
-            title: "Project Assistant",
-            logoUrl: "/pkc.png",
-            links: [],
-            tags: ["Azure","React","Django"],
-            bullets: [
-                "Built a **national-level** data-challenge platform",
-                "Large-upload pipeline on **Azure**",
-            ],
-            details: [
-                "Built and deployed the full-stack platform for a national-level data challenge.",
-                "Designed its submission pipeline, which takes large file uploads through Azure object storage.",
-                "Made internal tools for communication, contact registration and workflow automation.",
-            ],
-            start: "October 2024",
-            end: "February 2025",
-            description:
-                "Architected and deployed a full-stack platform for a national-level data challenge competition. Built the frontend in React and the backend in Django REST Framework with secure token-based auth. Designed a scalable submission pipeline handling large user file uploads via Azure object storage, and created internal tools for communication, contact registration, and workflow automation.",
-        },
-        {
             company: "General Mills India",
             href: "https://www.generalmills.com/",
             badges: [],
@@ -218,6 +199,29 @@ export const DATA = {
             end: "August 2024",
             description:
                 "Worked with the Data Engineering team on a commercial File Data Ingestion project utilizing BigQuery. Established standardized procedures for incoming file management via shared mailbox and GCP Buckets. Executed the FDI process with data quality checks using DBT, integrated into Airflow DAGs.",
+        },
+        {
+            company: "Pune Knowledge Cluster",
+            href: "https://pkc.org.in/",
+            badges: [],
+            location: "Pune",
+            title: "Project Assistant",
+            logoUrl: "/pkc.png",
+            links: [],
+            tags: ["Azure","React","Django"],
+            bullets: [
+                "Built a **national-level** data-challenge platform",
+                "Large-upload pipeline on **Azure**",
+            ],
+            details: [
+                "Built and deployed the full-stack platform for a national-level data challenge.",
+                "Designed its submission pipeline, which takes large file uploads through Azure object storage.",
+                "Made internal tools for communication, contact registration and workflow automation.",
+            ],
+            start: "October 2024",
+            end: "February 2025",
+            description:
+                "Architected and deployed a full-stack platform for a national-level data challenge competition. Built the frontend in React and the backend in Django REST Framework with secure token-based auth. Designed a scalable submission pipeline handling large user file uploads via Azure object storage, and created internal tools for communication, contact registration, and workflow automation.",
         },
         {
             company: "Pune Knowledge Cluster",

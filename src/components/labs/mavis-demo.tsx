@@ -236,7 +236,7 @@ export function MavisDemo() {
             <Label aside={dims ? `${dims.w} × ${dims.h}` : undefined}>Image</Label>
             <label
               className={cn(
-                "flex min-h-40 cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-lg border border-dashed bg-background/60 p-3 text-center text-sm text-muted-foreground transition-colors hover:border-[hsl(var(--brand)/0.6)]",
+                "flex min-h-40 cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-sm border border-dashed bg-background/60 p-3 text-center text-sm text-muted-foreground transition-colors hover:border-[hsl(var(--brand)/0.6)]",
                 preview && "p-0",
               )}
             >
@@ -289,7 +289,7 @@ export function MavisDemo() {
             type="button"
             onClick={run}
             disabled={!file || !dims || busy}
-            className="inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background transition-all hover:-translate-y-0.5 hover:shadow-md disabled:pointer-events-none disabled:opacity-50"
+            className="ink-button font-display text-lg disabled:opacity-50"
           >
             {busy ? "Working…" : mode === "embed" ? "Embed" : "Extract"}
           </button>
@@ -297,14 +297,14 @@ export function MavisDemo() {
 
         <div aria-live="polite">
           <Label>Result</Label>
-          <div className="min-h-40 rounded-lg border bg-background/60 p-3 text-sm">
+          <div className="min-h-40 rounded-sm border bg-background/60 p-3 text-sm">
             {error && <p className="text-pretty text-destructive">{error}</p>}
             {note && !error && <p className="mb-2 text-xs text-muted-foreground">{note}</p>}
             {resultUrl && (
               <div className="space-y-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={resultUrl} alt="Watermarked result" className="max-h-64 w-full rounded-md border object-contain" />
-                <a href={resultUrl} download="mavis-marked.png" className="inline-flex items-center gap-2 rounded-md border bg-background px-3 py-1.5 text-xs font-medium hover:border-[hsl(var(--brand)/0.5)]">
+                <img src={resultUrl} alt="Watermarked result" className="max-h-64 w-full rounded-sm border object-contain" />
+                <a href={resultUrl} download="mavis-marked.png" className="inline-flex items-center gap-2 rounded-sm border bg-background px-3 py-1.5 text-xs font-medium hover:border-[hsl(var(--brand)/0.5)]">
                   Download PNG
                 </a>
                 <p className="text-xs text-muted-foreground">Keep it as a PNG. Re-saving as JPEG or resizing can destroy the watermark.</p>
@@ -313,7 +313,7 @@ export function MavisDemo() {
             {extracted && (
               <div className="space-y-2">
                 <p className="text-sm text-muted-foreground">Payload</p>
-                <pre className="overflow-x-auto rounded-md border bg-card !px-3 text-[13px]">{extracted.payload}</pre>
+                <pre className="overflow-x-auto rounded-sm border bg-card !px-3 text-[13px]">{extracted.payload}</pre>
                 <details className="text-xs text-muted-foreground">
                   <summary className="cursor-pointer">What the service reported</summary>
                   <p className="mt-1 whitespace-pre-line">{extracted.status}</p>

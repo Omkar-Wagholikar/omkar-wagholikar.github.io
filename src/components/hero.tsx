@@ -11,14 +11,7 @@ export function Hero() {
     <section id="about" aria-labelledby="hero-title">
       <div className="cover">
         <div>
-          <p className="folio occupation">
-            <svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden>
-              {[0, 30, 60, 90, 120, 150].map((angle) => (
-                <path key={angle} d="M0-11V11" transform={`rotate(${angle})`} stroke="currentColor" strokeWidth="2.3" />
-              ))}
-            </svg>
-            Backend &amp; Application Engineer
-          </p>
+          <p className="folio occupation">Backend &amp; Application Engineer</p>
           <h1 id="hero-title">
             {first}
             <br />

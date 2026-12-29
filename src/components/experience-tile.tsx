@@ -3,9 +3,9 @@ import type { DATA } from "@/data/resume";
 
 export function ExperienceTile({ work }: { work: (typeof DATA.work)[number] }) {
   return (
-    <article className="timeline">
+    <article className="timeline experience">
       <div className="timeline-meta">
-        <Image src={work.logoUrl} alt="" width={136} height={52} className="organization-logo" />
+        <Image src={work.logoUrl} alt="" width={310} height={125} className="organization-logo" />
         <p>{work.end === "Present" ? `Since ${work.start}` : `${work.start} – ${work.end}`}</p>
         <p>{work.location}</p>
       </div>

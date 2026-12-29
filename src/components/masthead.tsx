@@ -74,7 +74,7 @@ export function Masthead() {
     >
       <div className="sheet mast-inner">
         <a className="monogram" href="#about" aria-label={DATA.name} onClick={() => setOpen(false)}>
-          {DATA.initials}
+          {DATA.name.split(" ")[0]}
           <span>.</span>
         </a>
         <a className="location folio" href={DATA.locationLink} target="_blank" rel="noreferrer">

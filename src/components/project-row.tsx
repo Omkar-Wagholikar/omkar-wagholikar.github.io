@@ -1,17 +1,6 @@
-"use client";
-
+import { LiveStars } from "@/components/live-stars";
 import type { DATA } from "@/data/resume";
-import { useRepoStars } from "@/lib/live-stars";
-import { FlaskConical, Images } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-
-const plates: Record<string, string> = {
-  "Project MAVIS": "mavis",
-  "BRAGS: Build your own RAGs": "brags",
-  Cloudrive: "cloudrive",
-};
 
 interface Props {
   project: (typeof DATA.projects)[number];
@@ -20,55 +9,36 @@ interface Props {
   language?: string | null;
 }
 
-export function ProjectRow({ project, stars: initial, repo, language }: Props) {
-  const stars = useRepoStars(repo, initial);
-  const [preview, setPreview] = useState(false);
-  const { title, href, description, dates, technologies, links, image } = project;
-  const plate = plates[title];
-  const illustrated = plate && !preview;
+export function ProjectRow({ project, stars, repo, language }: Props) {
+  const { title, href, description, dates, technologies, links } = project;
 
   return (
     <li className="project">
-      <div className="project-art">
-        <Link href={href} aria-label={title} target="_blank" rel="noreferrer">
-          <Image
-            width={680}
-            height={420}
-            src={illustrated ? `/plates/${plate}.svg` : image}
-            alt={illustrated ? "" : `${title} preview`}
-            className={illustrated ? "engraving" : "screenshot"}
-          />
-        </Link>
-        {plate && (
-          <button
-            type="button"
-            onClick={() => setPreview(!preview)}
-            aria-label={`Show ${preview ? "illustration" : "preview"} for ${title}`}
-            title={preview ? "Show illustration" : "Show preview"}
-          >
-            <Images aria-hidden size={17} />
-          </button>
-        )}
+      <div>
+        <h3>
+          <a href={href} target="_blank" rel="noreferrer">
+            {title}
+          </a>
+        </h3>
+        <p className="project-meta">
+          {dates} · {language}
+          {repo && <LiveStars repo={repo} initial={stars} plain />}
+        </p>
       </div>
-      <p className="project-meta">
-        {[dates, language, stars ? `★ ${stars.toLocaleString("en-US")}` : null].filter(Boolean).join("  /  ")}
-      </p>
-      <h3>
-        <a target="_blank" rel="noreferrer" href={href}>
-          {title}
-        </a>
-      </h3>
-      <p className="project-desc">{description}</p>
-      <p className="tech">{technologies.join(" · ")}</p>
-      <div className="related">
+      <div>
+        <p className="project-desc">{description}</p>
+        <p className="tech">{technologies.join(" · ")}</p>
+      </div>
+      <div className="project-links">
         {links.map((link) => (
           <Link key={link.href} target="_blank" rel="noreferrer" href={link.href}>
-            {link.icon} {link.type}
+            {link.type}
+            <span className="sr-only"> for {title}</span>
           </Link>
         ))}
-        {plate === "mavis" && (
+        {title === "Project MAVIS" && (
           <Link href="/labs/mavis/">
-            <FlaskConical aria-hidden /> Try it
+            Try it<span className="sr-only"> in the MAVIS lab</span>
           </Link>
         )}
       </div>

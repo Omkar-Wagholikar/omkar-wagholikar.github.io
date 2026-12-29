@@ -5,7 +5,7 @@ export function EducationCard({ entry }: { entry: (typeof DATA.education)[number
   return (
     <article className="timeline">
       <div className="timeline-meta">
-        <Image src={entry.logoUrl} alt="" width={52} height={52} className="organization-logo" />
+        <Image src={entry.logoUrl} alt="" width={148} height={148} className="organization-logo" />
         <p>{entry.start} – {entry.end}</p>
       </div>
       <div>

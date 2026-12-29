@@ -3,14 +3,10 @@ import { BloomDemo } from "@/components/labs/bloom-demo";
 import { GrepDemo } from "@/components/labs/grep-demo";
 import { MyDbDemo } from "@/components/labs/mydb-demo";
 import { OrbitalDemo } from "@/components/labs/orbital-demo";
-import { TILE } from "@/components/labs/ui";
-import { SubHeading } from "@/components/section-heading";
-import { Icons } from "@/components/icons";
+import { LabHeader } from "@/components/labs/lab-header";
 import { LABS } from "@/data/labs";
-import { cn } from "@/lib/utils";
 import { statSync } from "fs";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import path from "path";
 import Markdown from "react-markdown";
@@ -50,36 +46,20 @@ export default function LabPage({ params }: Props) {
   const size = bytes > 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.round(bytes / 1e3)} KB`;
 
   return (
-    <main id="main" className="mx-auto max-w-4xl px-6 pb-32 pt-16 lg:pt-24">
-      <header className="mb-8 space-y-3">
-        <p className="text-sm text-[hsl(var(--brand))]">
-          <Link href="/labs/" className="underline-offset-4 hover:underline">
-            <span aria-hidden>←</span> Labs
-          </Link>
-        </p>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="font-display font-medium tracking-[-0.055em] text-5xl sm:text-6xl">{lab.name}</h1>
-          <a
-            href={lab.repo}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm font-medium transition-all hover:-translate-y-0.5 hover:shadow-md"
-          >
-            <Icons.github className="size-4" />
-            Source
-          </a>
-        </div>
-        <p className="max-w-2xl text-pretty font-display text-xl text-muted-foreground">{lab.blurb}</p>
-      </header>
+    <main id="main" className="lab-detail sheet">
+      <LabHeader lab={lab} />
 
       <Demo />
 
-      <div className="mt-3 space-y-3">
-        <section className={cn(TILE, "p-5")}>
-          <SubHeading aside={`${size} of WebAssembly`} className="!mt-0">What you are running</SubHeading>
+      <div className="lab-notes">
+        <section>
+          <div>
+            <h2>What you are running</h2>
+            <p className="folio">{size} of WebAssembly</p>
+          </div>
           <ul className="space-y-3">
             {lab.notes.map((note) => (
-              <li key={note} className="flex gap-3 text-pretty text-sm leading-relaxed text-foreground/80">
+              <li key={note} className="flex gap-3 text-pretty">
                 <BulletNode className="mt-[0.5rem]" />
                 <Markdown className="[&_code]:!text-[13px] [&_strong]:font-semibold [&_strong]:text-foreground">{note}</Markdown>
               </li>
@@ -87,9 +67,9 @@ export default function LabPage({ params }: Props) {
           </ul>
         </section>
 
-        <section className={cn(TILE, "p-5")}>
-          <SubHeading className="!mt-0">Run it yourself</SubHeading>
-          <pre className="overflow-x-auto rounded-lg border bg-background !px-4 text-[13px] leading-7">{lab.build}</pre>
+        <section>
+          <h2>Run it yourself</h2>
+          <pre className="overflow-x-auto rounded-none border-l-2 border-[hsl(var(--brand))] bg-muted/60 !px-4 text-[13px] leading-7">{lab.build}</pre>
         </section>
       </div>
     </main>

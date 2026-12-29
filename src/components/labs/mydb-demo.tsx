@@ -29,7 +29,7 @@ function readPage(db: Uint8Array, page: number): Page {
 
 function PageBox({ data, root }: { data: Page; root?: boolean }) {
   return (
-    <div className="rounded-lg border bg-background p-3">
+    <div className="rounded-sm border bg-background p-3">
       <p className="flex justify-between gap-2 text-[11px] text-muted-foreground">
         <span>
           Page {data.page}
@@ -130,7 +130,7 @@ export function MyDbDemo() {
     <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className={cn(TILE, "flex flex-col p-5")}>
         <Label aside={DB}>REPL</Label>
-        <div ref={screen} aria-live="polite" className="h-80 overflow-auto rounded-lg border bg-background p-4 font-mono text-[13px] leading-6">
+        <div ref={screen} aria-live="polite" className="h-80 overflow-auto rounded-sm border bg-background p-4 font-mono text-[13px] leading-6">
           {log.map((e, i) => (
             <div key={i} className="mb-2 whitespace-pre-wrap break-words">
               {e.input.split("\n").map((line, j) => (
@@ -144,7 +144,7 @@ export function MyDbDemo() {
           ))}
         </div>
         <form
-          className="mt-3 flex items-center gap-2 rounded-lg border bg-background px-4 font-mono text-sm focus-within:border-[hsl(var(--brand)/0.6)]"
+          className="mt-3 flex items-center gap-2 rounded-sm border bg-background px-4 font-mono text-sm focus-within:border-[hsl(var(--brand)/0.6)]"
           onSubmit={(e) => {
             e.preventDefault();
             submit(input);
@@ -165,7 +165,7 @@ export function MyDbDemo() {
             }}
             spellCheck={false}
             autoCapitalize="off"
-            className="w-full bg-transparent py-2.5 outline-none placeholder:text-muted-foreground/50"
+            className="min-w-0 w-full bg-transparent py-2.5 outline-none placeholder:text-muted-foreground/50"
           />
         </form>
         <div className="mt-3 flex flex-wrap gap-1.5">

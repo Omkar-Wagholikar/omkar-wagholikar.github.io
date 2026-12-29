@@ -114,3 +114,5 @@ export const HOSTED: readonly HostedLab[] = [
     privacy: "Runs on a server. Your image is sent to it. Up to 1.5 MP.",
   },
 ];
+
+export const EXPERIMENTS = [...HOSTED, ...LABS];

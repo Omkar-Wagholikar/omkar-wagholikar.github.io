@@ -20,9 +20,9 @@ export function HackathonCard({ title, description, position, dates, location, i
       </div>
       <div className="flex items-center gap-4">
         {image ? (
-          <Image src={image} alt="" width={40} height={40} className="organization-logo shrink-0" />
+          <Image src={image} alt="" width={64} height={64} className="organization-logo shrink-0" />
         ) : (
-          <Award size={40} strokeWidth={1.4} className="shrink-0 text-[hsl(var(--brand))]" aria-hidden />
+          <Award size={60} strokeWidth={1.4} className="shrink-0 text-[hsl(var(--brand))]" aria-hidden />
         )}
         <div>
           <h4>{title}</h4>

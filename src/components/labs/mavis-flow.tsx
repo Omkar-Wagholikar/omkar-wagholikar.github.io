@@ -18,9 +18,9 @@ function useStill() {
 function Picture({ qr }: { qr?: boolean }) {
   const reduce = useStill();
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border bg-gradient-to-br from-[#33477f] to-[#1d2747]">
-      <span className="absolute left-1/2 top-[44%] aspect-square w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f0aa3c]" />
-      <span className="absolute bottom-0 left-0 h-[28%] w-full bg-[#14203d]/70" />
+    <div className="relative aspect-[4/3] w-full overflow-hidden border bg-muted">
+      <span className="absolute left-1/2 top-[44%] aspect-square w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[hsl(var(--brand))]" />
+      <span className="absolute bottom-0 left-0 h-[28%] w-full bg-foreground/80" />
       {qr && (
         <motion.div
           aria-hidden
@@ -31,7 +31,7 @@ function Picture({ qr }: { qr?: boolean }) {
         >
           <div className="grid size-[58%] grid-cols-7 gap-px">
             {QR.map((c, i) => (
-              <span key={i} className={c === "1" ? "bg-white" : "bg-transparent"} />
+              <span key={i} className={c === "1" ? "bg-foreground" : "bg-transparent"} />
             ))}
           </div>
         </motion.div>
