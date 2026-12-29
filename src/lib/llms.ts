@@ -106,7 +106,7 @@ ${w.details.map((d) => `- ${plain(d)}`).join("\n")}${w.links.length ? `\n\nLinks
     .join("\n\n");
   const talks = DATA.hackathons
     .map((h) => {
-      const context = [h.dates || h.type, h.location].filter(Boolean).join(", ");
+      const context = [h.dates, h.location].filter(Boolean).join(", ");
       return `- **${h.title}** (${context}): ${h.position}. ${h.description}`.trimEnd();
     })
     .join("\n");

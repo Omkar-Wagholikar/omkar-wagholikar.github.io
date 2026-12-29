@@ -39,7 +39,8 @@ Install Pillow once with `python3 -m pip install "Pillow>=11.3"`. Run
 - `achievement-photos/impetus-2025/`
 - `achievement-photos/nexus-2025/`
 - `achievement-photos/foss-2026/`
-- `achievement-photos/indiafoss/`
+- `achievement-photos/indiafoss-2026/`
+- `achievement-photos/indiafoss-2025/`
 - `achievement-photos/sih-2023/`
 - `achievement-photos/codebreak-4/`
 - `achievement-photos/innovation-2025/`

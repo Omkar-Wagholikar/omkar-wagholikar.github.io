@@ -28,7 +28,7 @@ def prepare(source, output):
                 photo.info.clear()
                 photo.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
                 photo.save(staging / f"{index}.webp", quality=84)
-                photo.thumbnail((640, 480), Image.Resampling.LANCZOS)
+                photo.thumbnail((288, 252), Image.Resampling.LANCZOS)
                 photo.save(staging / f"{index}-thumb.webp", quality=76)
 
         output.mkdir(exist_ok=True)

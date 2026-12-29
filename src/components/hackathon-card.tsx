@@ -1,7 +1,9 @@
+import { EventRow } from "@/components/event-row";
 import { existsSync, readdirSync } from "node:fs";
+import { EventPhoto } from "@/components/event-photo";
 import { T } from "@/components/language";
 import Image from "next/image";
-import { Award, CodeXml, Expand } from "lucide-react";
+import { Award, CodeXml } from "lucide-react";
 import Link from "next/link";
 
 interface Props {
@@ -18,6 +20,7 @@ interface Props {
 
 export function HackathonCard({ title, description, position, type, dates, location, image, links, photoFolder }: Props) {
   const Icon = type === "Hackathon" ? CodeXml : Award;
+  const photoTitle = type === "Conference" ? `${title} · ${dates}` : title;
   const base = `/achievements/${photoFolder}`;
   const folder = `public${base}`;
   const photos = existsSync(folder)
@@ -26,50 +29,35 @@ export function HackathonCard({ title, description, position, type, dates, locat
         .sort((a, b) => parseInt(a) - parseInt(b))
     : [];
   return (
-    <li>
-      <div className="folio">
-        {dates || <T>{type}</T>} {position && <span><T>{position}</T></span>}
-      </div>
-      <div className="flex items-center gap-4">
-        {image ? (
-          <Image src={image} alt="" width={64} height={64} className="organization-logo shrink-0" />
-        ) : (
-          <Icon size={60} strokeWidth={1.4} className="shrink-0 text-[hsl(var(--brand))]" aria-hidden />
-        )}
-        <div>
-          <h4>{title}</h4>
-          {location && <p className="text-muted-foreground">{location}</p>}
-        </div>
-      </div>
-      {description && <p className="mt-2"><T>{description}</T></p>}
-      {photos.length > 0 && (
-        <div className="event-photos">
-          {photos.map((name, index) => (
-            <a key={name} href={`${base}/${name.replace("-thumb", "")}`}>
-              <Image
-                src={`${base}/${name}`}
-                alt=""
-                width={640}
-                height={480}
-                loading="lazy"
-                decoding="async"
-                fetchPriority="low"
-              />
-              <span className="sr-only"><T>View photo</T> {index + 1} · {title}</span>
-              <Expand size={16} aria-hidden />
-            </a>
-          ))}
-        </div>
+    <EventRow
+      title={photoTitle}
+      heading={
+        <>
+          {image ? (
+            <Image src={image} alt="" width={44} height={44} className="organization-logo" />
+          ) : (
+            <Icon size={40} strokeWidth={1.4} className="event-icon" aria-hidden />
+          )}
+          <span>
+            {title}
+            {links?.map(link => (
+              <Link className="event-link" key={link.href} href={link.href}>
+                <T>{link.title}</T> ↗
+              </Link>
+            ))}
+            <span className="event-meta">
+              {dates}
+              {position && <span><T>{position}</T></span>}
+            </span>
+          </span>
+        </>
+      }
+      gallery={photos.length > 0 && (
+        <EventPhoto title={photoTitle} photos={photos.map(name => `${base}/${name}`)} />
       )}
-      {!!links?.length && (
-        <div className="related">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href}>
-              {link.icon} {link.title} ↗
-            </Link>
-          ))}
-        </div>
-      )}
-    </li>
+    >
+      {location && <p className="text-muted-foreground">{location}</p>}
+      {description && <p><T>{description}</T></p>}
+    </EventRow>
   );
 }

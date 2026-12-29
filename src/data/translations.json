@@ -1,4 +1,24 @@
 {
+  "Talk page": {
+    "de": "Zum Vortrag",
+    "ar": "صفحة المحاضرة",
+    "zh": "演讲详情"
+  },
+  "Previous photo": {
+    "de": "Vorheriges Foto",
+    "ar": "الصورة السابقة",
+    "zh": "上一张照片"
+  },
+  "Next photo": {
+    "de": "Nächstes Foto",
+    "ar": "الصورة التالية",
+    "zh": "下一张照片"
+  },
+  "Close photo": {
+    "de": "Foto schließen",
+    "ar": "إغلاق الصورة",
+    "zh": "关闭照片"
+  },
   "View photo": {
     "de": "Foto ansehen",
     "ar": "عرض الصورة",

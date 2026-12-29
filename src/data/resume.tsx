@@ -427,6 +427,17 @@ export const DATA = {
     ],
     hackathons: [
         {
+            title: "IndiaFOSS",
+            photoFolder: "indiafoss-2026",
+            type: "Conference",
+            dates: "September 2026",
+            position: "participant",
+            location: "NIMHANS Convention Centre, Bengaluru",
+            description: "",
+            image: "/fossunited.png",
+            links: [],
+        },
+        {
             title: "FOSS United Pune",
             photoFolder: "foss-2026",
             type: "Speaker",
@@ -446,25 +457,13 @@ export const DATA = {
         },
         {
             title: "IndiaFOSS",
-            photoFolder: "indiafoss",
+            photoFolder: "indiafoss-2025",
             type: "Conference",
-            dates: "",
+            dates: "September 2025",
             position: "participant",
-            location: "",
+            location: "NIMHANS Convention Centre, Bengaluru",
             description: "",
             image: "/fossunited.png",
-            links: [],
-        },
-        {
-            title: "Impetus and Concepts 2025",
-            photoFolder: "impetus-2025",
-            type: "Project Competition",
-            dates: "2025",
-            position: "1st prize",
-            location: "PICT, Pune",
-            description:
-                "Won with our project on media provenance and checking whether images are authentic.",
-            image: "/inc.png",
             links: [],
         },
         {
@@ -477,6 +476,18 @@ export const DATA = {
             description:
                 "Won with a system against deepfakes. It ties each image to the hardware that took it and hides a watermark that survives compression.",
             image: "/ait.png",
+            links: [],
+        },
+        {
+            title: "Impetus and Concepts 2025",
+            photoFolder: "impetus-2025",
+            type: "Project Competition",
+            dates: "2025",
+            position: "1st prize",
+            location: "PICT, Pune",
+            description:
+                "Won with our project on media provenance and checking whether images are authentic.",
+            image: "/inc.png",
             links: [],
         },
         {
