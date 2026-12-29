@@ -3,7 +3,7 @@
 import { useTranslation } from "@/components/language";
 import { OrbitalPlate } from "@/components/orbital-plate";
 import { DATA } from "@/data/resume";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { DraftIcon } from "./draft-icon";
 import Image from "next/image";
 import Markdown from "react-markdown";
 
@@ -25,10 +25,10 @@ export function Hero() {
           <Markdown className="intro">{t(intro)}</Markdown>
           <div className="cover-actions">
             <a className="ink-button" href="#projects">
-              {t("See my projects")} <ArrowDown aria-hidden size={17} />
+              {t("See my projects")} <DraftIcon name="down" size={17} />
             </a>
             <a className="text-link" href="/resume.pdf">
-              {t("Resume (PDF)")} <ArrowUpRight aria-hidden size={16} />
+              {t("Resume (PDF)")} <DraftIcon name="arrow" size={16} />
             </a>
           </div>
         </div>

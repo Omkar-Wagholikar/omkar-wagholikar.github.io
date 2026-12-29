@@ -5,7 +5,7 @@ import { flushSync } from "react-dom"
 import { useTheme } from "next-themes"
 
 import { cn } from "@/lib/utils"
-import { MoonIcon, SunIcon } from "@radix-ui/react-icons"
+import { DraftIcon } from "../draft-icon"
 
 interface AnimatedThemeTogglerProps
   extends React.ComponentPropsWithoutRef<"button"> {
@@ -88,7 +88,7 @@ export const AnimatedThemeToggler = ({
       className={cn(className)}
       {...props}
     >
-      {isDark ? <SunIcon width={18} height={18} /> : <MoonIcon width={18} height={18} />}
+      <DraftIcon name={isDark ? "sun" : "moon"} />
       <span className={label ? "sr-only md:not-sr-only" : "sr-only"}>{label ?? "Toggle theme"}</span>
     </button>
   )

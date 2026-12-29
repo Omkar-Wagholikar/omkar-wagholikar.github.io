@@ -15,7 +15,7 @@ import { WritingSeries } from "@/components/writing-series";
 import { FEATURED_PROJECTS, openSource, PROJECT_LANGUAGE, PROJECT_REPOS, research } from "@/data/extras";
 import { DATA } from "@/data/resume";
 import { getRepoMeta } from "@/lib/github";
-import { ArrowUpRight } from "lucide-react";
+import { DraftIcon } from "@/components/draft-icon";
 import Link from "next/link";
 
 export default async function Page() {
@@ -78,12 +78,12 @@ export default async function Page() {
             number="02"
             title={
               <Link id="projects-title" href="/labs/">
-                <T>Things I’ve built</T> <ArrowUpRight aria-hidden size="0.66em" strokeWidth={1.7} />
+                <T>Things I’ve built</T> <DraftIcon name="arrow" size="0.59em" />
               </Link>
             }
             lead={
-              <Link href="/labs/" className="text-link">
-                <T>Explore the labs</T>
+              <Link href="/labs/" className="labs-button">
+                <DraftIcon name="labs" /> <T>Explore the labs</T> <DraftIcon name="arrow" size={15} />
               </Link>
             }
           />

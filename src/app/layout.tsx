@@ -1,5 +1,4 @@
 import { Newsreader } from "@/components/newsreader";
-import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { JsonLd } from "@/components/json-ld";
@@ -97,7 +96,6 @@ export default function RootLayout({
                 <ThemeProvider attribute="class" defaultTheme="light">
                     <TooltipProvider delayDuration={0}>
                         {children}
-                        <Navbar />
                     </TooltipProvider>
                 </ThemeProvider>
             </body>

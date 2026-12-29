@@ -3,29 +3,11 @@ import { LanguageSelect, useTranslation } from "@/components/language";
 
 import { SECTIONS } from "@/data/extras";
 import { DATA } from "@/data/resume";
-import {
-  Boxes,
-  Briefcase,
-  ChevronsLeftRight,
-  ChevronsRightLeft,
-  GitPullRequest,
-  Mail,
-  MapPin,
-  Menu,
-  PenLine,
-  User,
-  X,
-} from "lucide-react";
+import { ChevronsLeftRight, ChevronsRightLeft, Menu, X } from "lucide-react";
+import { DraftIcon } from "./draft-icon";
+import { ModeToggle } from "./mode-toggle";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-
-const icons = {
-  about: User,
-  work: Briefcase,
-  projects: Boxes,
-  contributions: GitPullRequest,
-  writing: PenLine,
-  contact: Mail,
-};
 
 export function Masthead() {
   const t = useTranslation();
@@ -79,9 +61,12 @@ export function Masthead() {
           {DATA.name.split(" ")[0]}
           <span>.</span>
         </a>
+        <Link className="labs-button" href="/labs/" prefetch={false} onClick={() => setOpen(false)}>
+          <DraftIcon name="labs" /> {t("Labs")}
+        </Link>
         <div className="header-tools">
           <a className="location folio" href={DATA.locationLink} target="_blank" rel="noreferrer">
-            <MapPin aria-hidden size={16} strokeWidth={1.75} color="var(--red)" /> {t("India")}
+            <DraftIcon name="pin" size={17} /> {t("India")}
           </a>
           <LanguageSelect onOpen={() => setOpen(false)} />
         </div>
@@ -97,7 +82,6 @@ export function Masthead() {
         <nav id="sections" aria-label={t("Site sections")} data-open={open} data-compact={compact}>
           {SECTIONS.map(({ id, label: original }) => {
             const label = t(original);
-            const Icon = icons[id];
             return (
               <a
                 key={id}
@@ -107,7 +91,7 @@ export function Masthead() {
                 title={compact ? label : undefined}
                 onClick={() => setOpen(false)}
               >
-                <Icon size={18} aria-hidden />
+                <DraftIcon name={id} />
                 <span>{label}</span>
               </a>
             );
@@ -122,6 +106,7 @@ export function Masthead() {
             {compact ? <ChevronsLeftRight size={17} aria-hidden /> : <ChevronsRightLeft size={17} aria-hidden />}
           </button>
         </nav>
+        <ModeToggle className="theme-switch" />
       </div>
     </header>
   );

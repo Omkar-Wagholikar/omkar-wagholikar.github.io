@@ -2,9 +2,9 @@ import { OrbitalPlate } from "@/components/orbital-plate";
 import { Icons } from "@/components/icons";
 import { EXPERIMENTS, type HostedLab, type Lab } from "@/data/labs";
 import { OG_IMAGE } from "@/lib/site";
-import { ArrowUpRight, CpuIcon, ServerIcon } from "lucide-react";
+import { DraftIcon } from "@/components/draft-icon";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ExperimentDrawing } from "@/components/labs/experiment-drawing";
 import Link from "next/link";
 
 const description =
@@ -59,15 +59,15 @@ function Experiment({ lab }: { lab: Lab | HostedLab }) {
       <div className="experiment-meta folio">
         {hosted ? (
           <span>
-            <ServerIcon aria-hidden size={15} /> Hosted · {lab.status}
+            <DraftIcon name="server" size={15} /> Hosted · {lab.status}
           </span>
         ) : (
           <span>
-            <CpuIcon aria-hidden size={15} /> WebAssembly
+            <DraftIcon name="chip" size={15} /> WebAssembly
           </span>
         )}
       </div>
-      <Image src={lab.image} alt="" width={360} height={216} />
+      <ExperimentDrawing slug={lab.slug} />
       <div className="experiment-title">
         <h3>
           <Link href={href} prefetch={false} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
@@ -80,7 +80,7 @@ function Experiment({ lab }: { lab: Lab | HostedLab }) {
       </div>
       <div className="experiment-links">
         <span aria-hidden>
-          {hosted ? lab.cta : "Open demo"} <ArrowUpRight size={16} />
+          {hosted ? lab.cta : "Open demo"} <DraftIcon name="arrow" size={16} />
         </span>
         <a href={lab.repo} target="_blank" rel="noreferrer">
           <Icons.github aria-hidden className="size-4" /> Source<span className="sr-only"> for {lab.name}</span>

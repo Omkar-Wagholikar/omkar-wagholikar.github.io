@@ -1,10 +1,5 @@
 import { Icons } from "@/components/icons";
-import {
-    FlaskConicalIcon,
-    HomeIcon,
-    NotebookIcon,
-    BookUserIcon,
-} from "lucide-react";
+import { FlaskConicalIcon } from "lucide-react";
 
 export const DATA = {
     name: "Omkar Wagholikar",
@@ -71,16 +66,6 @@ export const DATA = {
         "github",
         "linux",
     ],
-    navbar: [
-        { href: "/", icon: HomeIcon, label: "Home" },
-        { href: "/labs/", icon: FlaskConicalIcon, label: "Labs" },
-        {
-            href: "https://medium.com/@Omkar-Wagholikar",
-            icon: NotebookIcon,
-            label: "Blog",
-        },
-        { href: "/resume.pdf", icon: BookUserIcon, label: "Resume" },
-    ],
     contact: {
         email: "omkarrwagholikar@gmail.com",
         social: {
@@ -88,25 +73,21 @@ export const DATA = {
                 name: "GitHub",
                 url: "https://github.com/Omkar-Wagholikar",
                 icon: Icons.github,
-                navbar: true,
             },
             LinkedIn: {
                 name: "LinkedIn",
                 url: "https://linkedin.com/in/omkar-wagholikar",
                 icon: Icons.linkedin,
-                navbar: true,
             },
             X: {
                 name: "X",
                 url: "https://x.com/",
                 icon: Icons.x,
-                navbar: false,
             },
             Email: {
                 name: "Send Email",
                 url: "mailto:omkarrwagholikar@gmail.com",
                 icon: Icons.email,
-                navbar: true,
             },
         },
     },
