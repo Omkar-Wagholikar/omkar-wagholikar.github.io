@@ -22,11 +22,11 @@ Based in Pune, Maharashtra, India. Updated 2026-12-29.
 
 ## Summary
 
-I'm a backend engineer at Intangles in Pune. So far I've raised the throughput of our most-used event consumer 2x, led the OpenTelemetry rollout across the org, and spent a good while tuning TimescaleDB. Before that I was at NiCE, writing C# services and AWS ingestion pipelines.
+I build backend systems at Intangles in Pune. I work on event processing, caching and database performance.
 
-Most of my code is in Python, Java, TypeScript or C#. When I want to work on something lower-level I use Rust or C. I also wrote BRAGS, a Python package for running RAG on your own device.
+I contribute to open source and wrote BRAGS, a Python package for running RAG locally. At FOSS United Pune, I spoke about Unix file descriptors and pseudoterminals.
 
-I contribute to open source and enter the odd hackathon, and I've given a talk at FOSS United Pune on Unix file descriptors and PTY internals. Away from the keyboard I read, follow astronomy and do some graphic design.
+Outside work, I read, follow astronomy and design graphics.
 
 ## Skills
 
@@ -38,21 +38,20 @@ Java, Python, JavaScript, TypeScript, C#, Django, DRF, React, Node.js, Celery, P
 
 **June 2026 - Present** | Pune | Redis, OpenTelemetry, Amazon S3, TimescaleDB
 
-- Raised throughput 2x on the org's most-used event consumer. A Redis cache, some heuristics and push invalidation let it skip work it doesn't need to do.
-- Owned the OpenTelemetry rollout from start to finish. It is now the observability baseline for the whole org.
-- Prototyped and deployed a read-through edge cache that let us downsize a reserved node and cut costs.
-- Built a two-tier model cache that uses a version token to detect changes. Reusing unchanged models reduced S3 and deserialization costs and lowered latency.
-- Profiled how TimescaleDB was being used, removed redundant reads and queries that counted twice, and shipped several other database optimizations.
+- Doubled throughput on our busiest event consumer with Redis caching and push invalidation.
+- Led the companywide rollout of OpenTelemetry.
+- Added a read-through edge cache so we could switch to a smaller reserved node.
+- Cut latency and S3 costs with a two-tier cache that reloads models only when their version changes.
+- Removed redundant reads and fixed double counting in TimescaleDB queries.
 
 ### NiCE Ltd - Associate Software Development Engineer
 
 **July 2025 - May 2026** | Pune | C#, SharePoint, Knowledge Hub, AWS, Bedrock
 
-- Owned the SharePoint v2 connector for CXone Knowledge Hub, from architecture to release. It syncs SharePoint pages, lists and document libraries into knowledge bases.
-- Did a lot of debugging in Knowledge Hub itself, the platform the connectors run on.
-- Made critical C# backend paths faster and more reliable.
-- Fixed a routing bug that kept reprocessing messages in the dead-letter queue forever.
-- Designed document ingestion pipelines on AWS Bedrock, Lambda and Batch, with checkpointing, batching and retries.
+- Built the SharePoint v2 connector to sync pages, lists and document libraries with CXone Knowledge Hub.
+- Fixed a routing bug that trapped failed messages in an endless retry loop.
+- Built AWS pipelines that process documents in batches and resume at the last checkpoint after a failure.
+- Debugged Knowledge Hub and sped up its C# backend.
 
 Links: [SharePoint v2 connector docs](https://help.nicecxone.com/content/knowledgehub/customknowledge/sharepointv2connector.htm), [Knowledge Hub](https://www.nice.com/interactive-product-tours/knowledge-hub)
 
@@ -60,25 +59,22 @@ Links: [SharePoint v2 connector docs](https://help.nicecxone.com/content/knowled
 
 **June 2024 - August 2024** | Mumbai | BigQuery, DBT, Airflow, GCP
 
-- Worked with the Data Engineering team on a commercial file ingestion project in BigQuery.
-- Set up a standard way to handle files arriving through a shared mailbox and GCP buckets.
-- Ran data quality checks in DBT as part of the Airflow DAGs.
+- Standardized how we loaded files into BigQuery from a shared inbox and Google Cloud Storage.
+- Added dbt data quality checks to Airflow workflows.
 
 ### Pune Knowledge Cluster - Project Assistant
 
 **October 2024 - February 2025** | Pune | Azure, React, Django
 
-- Built and deployed the full-stack platform for a national-level data challenge.
-- Designed its submission pipeline, which takes large file uploads through Azure object storage.
-- Made internal tools for communication, contact registration and workflow automation.
+- Built a national data competition platform that accepted large submissions through Azure storage.
+- Built tools to register contacts, send messages and automate internal workflows.
 
 ### Pune Knowledge Cluster - Research Associate
 
 **November 2023 - February 2024** | Pune | Docker, Elasticsearch, DRF, RAG
 
-- Worked on a Central Government problem statement using Docker, Elasticsearch and DRF.
-- Led the project from requirements through design, development and deployment.
-- Built a custom retrieval system with RAG to assist social healthcare workers.
+- Led a project for the Indian government to build a search tool for community health workers.
+- Built the retrieval system with RAG, Elasticsearch and Django REST Framework.
 
 ## Projects
 
@@ -86,7 +82,7 @@ Links: [SharePoint v2 connector docs](https://help.nicecxone.com/content/knowled
 
 2026 | Kotlin, Room, whisper.cpp, llama.cpp, LiteRT-LM
 
-An Android journal that works offline. Voice transcription, mood detection and calendar event extraction all run on the phone, so it needs no network and no API keys.
+This Android journal transcribes speech, detects mood and finds calendar events on your phone. It works offline without API keys.
 
 Source: https://github.com/Omkar-Wagholikar/NightJournal
 
@@ -94,7 +90,7 @@ Source: https://github.com/Omkar-Wagholikar/NightJournal
 
 BE Project, 2024 - 2025 | Python, FastAPI, Gradio, OpenCV, PyWavelets
 
-Proves where a photo came from. It signs each image at capture with a hardware-backed RSA key and stores the proof twice, in the EXIF metadata and in an embedded QR watermark, so it can still be checked after the metadata is stripped.
+MAVIS signs photos at capture with a hardware-backed RSA key. A QR watermark keeps the signature verifiable even if someone removes the EXIF data.
 
 Source: https://github.com/Project-MAVIS/MAVIS
 
@@ -102,7 +98,7 @@ Source: https://github.com/Project-MAVIS/MAVIS
 
 2024 - Present | Python, Go, FAISS, Chroma, tree-sitter, MCP, RAG
 
-A Python package and CLI for setting up your own RAG pipeline. It watches your files and re-syncs when they change, checks answers for hallucinations, and has an MCP server for Claude Code.
+BRAGS syncs local files into a RAG pipeline and checks answers for hallucinations. It includes a Python package, a CLI and an MCP server for Claude Code.
 
 Source: https://pypi.org/project/brags/
 
@@ -110,7 +106,7 @@ Source: https://pypi.org/project/brags/
 
 2026 | Go, Kotlin, Jetpack Compose, SQLite, SeaweedFS, Kafka, Media3
 
-A self-hosted take on Google Drive. The Go backend is built for ARM devices with little RAM, and the Android app can play your music offline.
+Cloudrive lets you host files on an ARM device with little memory. Its Android app plays music offline.
 
 Source: https://github.com/Omkar-Wagholikar/Cloudrive
 
@@ -118,7 +114,7 @@ Source: https://github.com/Omkar-Wagholikar/Cloudrive
 
 2025 | Rust, egui, nix, PTY
 
-A terminal emulator written from scratch on top of PTYs and egui. It parses ANSI escapes, does non-blocking I/O and keeps command history.
+I built this terminal emulator with PTYs and egui. It handles ANSI escapes, nonblocking I/O and command history.
 
 Source: https://github.com/Omkar-Wagholikar/Termion
 
@@ -126,7 +122,7 @@ Source: https://github.com/Omkar-Wagholikar/Termion
 
 2026 | Rust, SQLite, B-tree
 
-A small database engine in Rust, modelled on SQLite. It has a REPL and a pager that writes to disk, and keeps its rows in a B-tree of 4 KB pages.
+I built a small SQLite-style database in Rust. It has an interactive shell and stores rows on disk in a B-tree with 4 KB pages.
 
 Source: https://github.com/Omkar-Wagholikar/myDb
 
@@ -134,7 +130,7 @@ Source: https://github.com/Omkar-Wagholikar/myDb
 
 2026 | C, AVX2, SIMD, raylib
 
-A gravity simulator that handles exactly 8 bodies, because 8 floats fill one AVX register. Each frame is a single vectorized pass, drawn with raylib.
+Eight floats fit in one AVX register, so Orbital8 simulates eight bodies in a single vectorized pass per frame.
 
 Source: https://github.com/Omkar-Wagholikar/Orbital8
 
@@ -142,7 +138,7 @@ Source: https://github.com/Omkar-Wagholikar/Orbital8
 
 2024 - 2025 | Django, React, TypeScript, Celery, Firebase, pgvector, PostgreSQL, Tailwind CSS
 
-Academic file sharing. It searches PDFs, slides and docs by keyword and by meaning, and adds OCR and LLM summaries.
+Students can share notes and search PDFs, slides and documents by keyword or meaning. EduNexus also reads scanned text and generates summaries.
 
 Source: https://github.com/Omkar-Wagholikar/EduNexus.git
 
