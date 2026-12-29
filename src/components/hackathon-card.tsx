@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import Image from "next/image";
 import { Award } from "lucide-react";
 import Link from "next/link";
@@ -16,7 +17,7 @@ export function HackathonCard({ title, description, position, dates, location, i
   return (
     <li>
       <div className="folio">
-        {dates} {position && <span>{position}</span>}
+        {dates} {position && <span><T>{position}</T></span>}
       </div>
       <div className="flex items-center gap-4">
         {image ? (
@@ -29,7 +30,7 @@ export function HackathonCard({ title, description, position, dates, location, i
           <p className="text-muted-foreground">{location}</p>
         </div>
       </div>
-      <p className="mt-2">{description}</p>
+      <p className="mt-2"><T>{description}</T></p>
       {links && (
         <div className="related">
           {links.map((link) => (

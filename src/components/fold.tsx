@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 
 import { cn } from "@/lib/utils";
 import { useId, useState } from "react";
@@ -30,10 +31,10 @@ export function Fold({
           className="flex w-full items-center gap-3 py-5 text-left"
         >
           <span className="min-w-0 flex-1">
-            <span className="block font-display text-2xl font-medium">{title}</span>
+            <span className="block font-display text-2xl font-medium"><T>{title}</T></span>
             {blurb && <span className="mt-1 block text-base text-muted-foreground">{blurb}</span>}
           </span>
-          {meta && <span className="folio shrink-0 text-muted-foreground">{meta}</span>}
+          {meta && <span className="folio shrink-0 text-muted-foreground"><T>{meta}</T></span>}
           <svg
             aria-hidden
             viewBox="0 0 24 24"

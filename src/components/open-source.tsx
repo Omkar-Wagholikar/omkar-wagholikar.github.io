@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { BulletNode } from "@/components/bullets";
 import { LiveStars } from "@/components/live-stars";
 import { openSource, type PR } from "@/data/extras";
@@ -26,7 +27,7 @@ export function OpenSource({ stars }: { stars: Record<string, number | undefined
               className="shrink-0 text-sm font-semibold tabular-nums text-[hsl(var(--brand))]"
             />
           </div>
-          <p className="mt-1 text-lg text-muted-foreground">{r.blurb}</p>
+          <p className="mt-1 text-lg text-muted-foreground"><T>{r.blurb}</T></p>
           <ul className="mt-4 space-y-2">
             {r.prs.map((p) => (
               <li key={p.url} className="flex items-start gap-2.5 text-[17px] [overflow-wrap:anywhere]">

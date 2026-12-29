@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { EXPERIMENTS, type HostedLab, type Lab } from "@/data/labs";
+import type { HostedLab, Lab } from "@/data/labs";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
@@ -8,12 +8,11 @@ export function LabHeader({ lab, docs, children }: {
   docs?: string;
   children?: React.ReactNode;
 }) {
-  const number = EXPERIMENTS.findIndex(({ slug }) => slug === lab.slug) + 1;
   return (
     <header className="lab-header">
       <div className="lab-byline folio">
         <Link href="/labs/"><ArrowLeft size={15} aria-hidden /> Labs</Link>
-        <span>No. {String(number).padStart(2, "0")} · {"wasm" in lab ? "WebAssembly" : "Hosted"}</span>
+        <span>{"wasm" in lab ? "WebAssembly" : "Hosted"}</span>
       </div>
       <h1>{lab.name}<span aria-hidden>.</span></h1>
       <p>{children ?? lab.blurb}</p>

@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { LiveStars } from "@/components/live-stars";
 import type { DATA } from "@/data/resume";
 import Link from "next/link";
@@ -26,19 +27,19 @@ export function ProjectRow({ project, stars, repo, language }: Props) {
         </p>
       </div>
       <div>
-        <p className="project-desc">{description}</p>
+        <p className="project-desc"><T>{description}</T></p>
         <p className="tech">{technologies.join(" · ")}</p>
       </div>
       <div className="project-links">
         {links.map((link) => (
           <Link key={link.href} target="_blank" rel="noreferrer" href={link.href}>
-            {link.type}
+            <T>{link.type}</T>
             <span className="sr-only"> for {title}</span>
           </Link>
         ))}
         {title === "Project MAVIS" && (
           <Link href="/labs/mavis/">
-            Try it<span className="sr-only"> in the MAVIS lab</span>
+            <T>Try it</T><span className="sr-only"> in the MAVIS lab</span>
           </Link>
         )}
       </div>

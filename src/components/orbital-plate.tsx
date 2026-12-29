@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "./language";
+
 import { OrbitalDemo } from "@/components/labs/orbital-demo";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import Link from "next/link";
@@ -43,7 +45,7 @@ export function OrbitalPlate() {
         </Link>
         <button type="button" onClick={() => setPaused(!paused)}>
           {paused ? <Play aria-hidden size={13} /> : <Pause aria-hidden size={14} />}
-          {paused ? "Play simulation" : "Pause simulation"}
+          <T>{paused ? "Play simulation" : "Pause simulation"}</T>
         </button>
       </figcaption>
     </figure>

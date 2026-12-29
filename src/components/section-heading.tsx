@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 export function SectionHeading({
   title,
   lead,
@@ -34,7 +35,7 @@ export function SubHeading({
   return (
     <div className={`mb-4 mt-14 flex flex-wrap items-baseline justify-between gap-2 ${className ?? ""}`}>
       <h3 className="font-display text-3xl font-medium tracking-tight">{children}</h3>
-      {aside && <span className="folio text-muted-foreground">{aside}</span>}
+      {aside && <span className="folio text-muted-foreground"><T>{aside}</T></span>}
     </div>
   );
 }

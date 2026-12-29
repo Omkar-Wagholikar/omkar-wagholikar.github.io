@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import Image from "next/image";
 import type { DATA } from "@/data/resume";
 
@@ -14,7 +15,7 @@ export function EducationCard({ entry }: { entry: (typeof DATA.education)[number
             {entry.school} <span aria-hidden>↗</span>
           </a>
         </h4>
-        <p>{entry.degree}</p>
+        <p><T>{entry.degree}</T></p>
       </div>
     </article>
   );

@@ -8,5 +8,5 @@ export const OG_IMAGE = {
   url: "/og.jpg",
   width: 1200,
   height: 630,
-  alt: "Omkar Wagholikar, backend engineer. Portfolio preview card with a round photo on a purple background.",
+  alt: "Omkar Wagholikar, backend engineer. Portfolio preview card in warm ivory and ink with his portrait.",
 };

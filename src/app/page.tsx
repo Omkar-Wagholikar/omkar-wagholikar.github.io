@@ -1,3 +1,4 @@
+import { PortfolioLanguage, T } from "@/components/language";
 import { Certifications } from "@/components/certifications";
 import { ContributionGraph } from "@/components/contribution-graph";
 import { Hero } from "@/components/hero";
@@ -48,24 +49,24 @@ export default async function Page() {
   const job = (work: (typeof DATA.work)[number]) => <ExperienceTile key={work.company + work.start} work={work} />;
 
   return (
-    <>
+    <PortfolioLanguage>
       <Masthead />
       <main id="main" className="sheet portfolio">
         <Hero />
         <section id="work" aria-labelledby="work-title">
           <SectionHeading
             number="01"
-            title={<span id="work-title">Where I’ve worked</span>}
+            title={<span id="work-title"><T>Where I’ve worked</T></span>}
             lead={
               <a className="text-link" href="/resume.pdf">
-                Resume (PDF) ↗
+                <T>Resume (PDF) ↗</T>
               </a>
             }
           />
           {DATA.work.slice(0, 3).map(job)}
           <ShowMore label={`Show ${DATA.work.length - 3} more roles`}>{DATA.work.slice(3).map(job)}</ShowMore>
 
-          <SubHeading>Education</SubHeading>
+          <SubHeading><T>Education</T></SubHeading>
           {DATA.education.map((entry) => (
             <EducationCard key={entry.school} entry={entry} />
           ))}
@@ -77,12 +78,12 @@ export default async function Page() {
             number="02"
             title={
               <Link id="projects-title" href="/labs/">
-                Things I’ve built <ArrowUpRight aria-hidden size="0.66em" strokeWidth={1.7} />
+                <T>Things I’ve built</T> <ArrowUpRight aria-hidden size="0.66em" strokeWidth={1.7} />
               </Link>
             }
             lead={
               <Link href="/labs/" className="text-link">
-                Explore the labs
+                <T>Explore the labs</T>
               </Link>
             }
           />
@@ -94,16 +95,16 @@ export default async function Page() {
 
         {/* CONTRIBUTIONS: open source + research */}
         <section id="contributions" aria-labelledby="contrib-title">
-          <SectionHeading title={<span id="contrib-title">Open source and research</span>} number="03" />
+          <SectionHeading title={<span id="contrib-title"><T>Open source and research</T></span>} number="03" />
           <SubHeading className="!mt-0" aside={`${mergedPRs} merged PRs`}>
-            Open source
+            <T>Open source</T>
           </SubHeading>
           <OpenSource stars={ossStars} />
           <ShowMore label="Show last year's GitHub activity" hideLabel="Hide activity">
             <ContributionGraph />
           </ShowMore>
 
-          <SubHeading aside={`${research.length} papers`}>Research</SubHeading>
+          <SubHeading aside={`${research.length} papers`}><T>Research</T></SubHeading>
           <ResearchList items={research.slice(0, 3)} />
           <ShowMore label={`Show ${research.length - 3} more papers`}>
             <ResearchList items={research.slice(3)} />
@@ -112,11 +113,11 @@ export default async function Page() {
 
         {/* WRITING & TALKS */}
         <section id="writing" aria-labelledby="writing-title">
-          <SectionHeading number="04" title={<span id="writing-title">Writing and talks</span>} />
-          <SubHeading className="!mt-0">Blog posts</SubHeading>
+          <SectionHeading number="04" title={<span id="writing-title"><T>Writing and talks</T></span>} />
+          <SubHeading className="!mt-0"><T>Blog posts</T></SubHeading>
           <WritingSeries />
           <p className="mt-4 text-base text-muted-foreground">
-            More on{" "}
+            <T>More on</T>{" "}
             <a
               className="underline underline-offset-4"
               href="https://medium.com/@Omkar-Wagholikar"
@@ -127,7 +128,7 @@ export default async function Page() {
             </a>
           </p>
 
-          <SubHeading>Talks and competitions</SubHeading>
+          <SubHeading><T>Talks and competitions</T></SubHeading>
           <ul className="talks">
             {DATA.hackathons.map((project) => (
               <HackathonCard
@@ -147,9 +148,9 @@ export default async function Page() {
         <section id="contact" aria-labelledby="contact-title">
           <div>
             <h2 id="contact-title">
-              Get in touch<span>.</span>
+              <T>Get in touch</T><span>.</span>
             </h2>
-            <p>The best way to reach me is email.</p>
+            <p><T>The best way to reach me is email.</T></p>
             <a className="email" href={DATA.contact.social.Email.url}>
               {DATA.contact.email}
             </a>
@@ -161,11 +162,11 @@ export default async function Page() {
               </a>
             ))}
             <a href="#about" className="text-link">
-              Back to top ↑
+              <T>Back to top ↑</T>
             </a>
           </div>
         </section>
       </main>
-    </>
+    </PortfolioLanguage>
   );
 }

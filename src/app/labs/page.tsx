@@ -41,8 +41,8 @@ export default function LabsPage() {
           <span className="folio">{EXPERIMENTS.length} experiments</span>
         </header>
         <ol className="experiment-list">
-          {EXPERIMENTS.map((lab, i) => (
-            <Experiment key={lab.slug} lab={lab} index={i + 1} />
+          {EXPERIMENTS.map((lab) => (
+            <Experiment key={lab.slug} lab={lab} />
           ))}
         </ol>
       </section>
@@ -50,14 +50,13 @@ export default function LabsPage() {
   );
 }
 
-function Experiment({ lab, index }: { lab: Lab | HostedLab; index: number }) {
+function Experiment({ lab }: { lab: Lab | HostedLab }) {
   const hosted = "href" in lab;
   const href = hosted ? lab.href : `/labs/${lab.slug}/`;
   const external = /^https?:/.test(href);
   return (
     <li className="experiment">
       <div className="experiment-meta folio">
-        <span>No. {String(index).padStart(2, "0")}</span>
         {hosted ? (
           <span>
             <ServerIcon aria-hidden size={15} /> Hosted · {lab.status}

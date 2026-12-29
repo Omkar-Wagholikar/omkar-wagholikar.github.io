@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import Image from "next/image";
 import type { DATA } from "@/data/resume";
 
@@ -15,10 +16,10 @@ export function ExperienceTile({ work }: { work: (typeof DATA.work)[number] }) {
             {work.company.split(":")[0]} <span aria-hidden>↗</span>
           </a>
         </h3>
-        <p className="role">{work.title}</p>
+        <p className="role"><T>{work.title}</T></p>
         <ul>
           {work.details.map((point) => (
-            <li key={point}>{point}</li>
+            <li key={point}><T>{point}</T></li>
           ))}
         </ul>
         <p className="tech">{work.tags.join(" · ")}</p>

@@ -1,4 +1,5 @@
 "use client";
+import { LanguageSelect, useTranslation } from "@/components/language";
 
 import { SECTIONS } from "@/data/extras";
 import { DATA } from "@/data/resume";
@@ -8,8 +9,8 @@ import {
   ChevronsLeftRight,
   ChevronsRightLeft,
   GitPullRequest,
-  Globe2,
   Mail,
+  MapPin,
   Menu,
   PenLine,
   User,
@@ -27,6 +28,7 @@ const icons = {
 };
 
 export function Masthead() {
+  const t = useTranslation();
   const [active, setActive] = useState<string>("about");
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -77,9 +79,12 @@ export function Masthead() {
           {DATA.name.split(" ")[0]}
           <span>.</span>
         </a>
-        <a className="location folio" href={DATA.locationLink} target="_blank" rel="noreferrer">
-          <Globe2 aria-hidden size={16} strokeWidth={1.5} /> Pune, India
-        </a>
+        <div className="header-tools">
+          <a className="location folio" href={DATA.locationLink} target="_blank" rel="noreferrer">
+            <MapPin aria-hidden size={16} strokeWidth={1.75} color="var(--red)" /> {t("India")}
+          </a>
+          <LanguageSelect onOpen={() => setOpen(false)} />
+        </div>
         <button
           ref={toggle}
           className="menu-toggle"
@@ -87,10 +92,11 @@ export function Masthead() {
           aria-controls="sections"
           onClick={() => setOpen(!open)}
         >
-          {open ? <X aria-hidden size={18} /> : <Menu aria-hidden size={18} />} Menu
+          {open ? <X aria-hidden size={18} /> : <Menu aria-hidden size={18} />} {t("Menu")}
         </button>
-        <nav id="sections" aria-label="Site sections" data-open={open} data-compact={compact}>
-          {SECTIONS.map(({ id, label }) => {
+        <nav id="sections" aria-label={t("Site sections")} data-open={open} data-compact={compact}>
+          {SECTIONS.map(({ id, label: original }) => {
+            const label = t(original);
             const Icon = icons[id];
             return (
               <a
@@ -110,8 +116,8 @@ export function Masthead() {
             className="compact-toggle"
             onClick={toggleCompact}
             aria-pressed={compact}
-            aria-label="Compact navigation"
-            title={compact ? "Show section names" : "Show icons only"}
+            aria-label={t("Compact navigation")}
+            title={t(compact ? "Show section names" : "Show icons only")}
           >
             {compact ? <ChevronsLeftRight size={17} aria-hidden /> : <ChevronsRightLeft size={17} aria-hidden />}
           </button>

@@ -9,7 +9,7 @@ function Divider() {
   return <span aria-hidden className="h-5 w-px shrink-0 bg-background/30 md:mx-1" />;
 }
 
-/** Bottom quick-links bar. Every item shows its icon and its label; on phones (under 768px) only the icons, so all eight fit in one row. */
+/** Social links stay icon-only at every screen size. */
 export default function Navbar() {
   const social = Object.entries(DATA.contact.social).filter(([, s]) => s.navbar);
   return (
@@ -28,7 +28,7 @@ export default function Navbar() {
         {social.map(([name, s]) => (
           <Link key={name} href={s.url} className={ITEM} target={s.url.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
             <s.icon className="size-[18px] shrink-0" aria-hidden />
-            <span className="sr-only md:not-sr-only">{name}</span>
+            <span className="sr-only">{name}</span>
           </Link>
         ))}
         <Divider />

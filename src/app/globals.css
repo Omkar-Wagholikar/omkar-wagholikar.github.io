@@ -184,8 +184,33 @@ a, button, summary { touch-action: manipulation; }
   min-height: 5rem;
 }
 .monogram { font-size: 2.4rem; letter-spacing: -.055em; line-height: 1; padding-top: .15em; font-weight: 600; }
-.monogram span, h1 span, #contact h2 span, .location svg { color: var(--red); }
-.location { order: 3; }
+.monogram span, h1 span, #contact h2 span { color: var(--red); }
+.header-tools { order: 3; display: flex; align-items: center; gap: .8rem; flex-shrink: 0; }
+.language-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  font: 500 .8rem/1 var(--font-mono);
+}
+.language-select::before { content: ""; height: 1rem; border-left: 1px solid hsl(var(--border)); margin-right: .35rem; }
+.language-select svg, .language-select:hover { color: var(--red); }
+.language-select:focus-within { outline: 2px solid var(--red); outline-offset: 2px; }
+.language-select select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem; }
+:lang(ar) :is(.section-head h2, .folio, .project h3, .timeline h3, #contact h2),
+:lang(zh) :is(.section-head h2, .folio, .project h3, .timeline h3, #contact h2) { letter-spacing: normal; line-height: 1.35; }
+html[dir=rtl] :is(.monogram, .cover h1, .email, .tech, .orbital) { direction: ltr; text-align: right; }
+html[dir=rtl] .timeline ul { margin-inline: 1.05rem 0; }
+html[dir=rtl] .organization-logo { object-position: right center; }
+html[dir=rtl] .text-left { text-align: start; }
+@media (min-width: 56.01rem) and (max-width: 72rem) {
+  .mast-inner #sections { gap: .8rem; font-size: .97rem; }
+  .mast-inner #sections a:not([aria-current]) svg { display: none; }
+  .mast-inner #sections[data-compact=true] a svg { display: block; }
+}
 #sections { display: flex; gap: clamp(.85rem, 1.7vw, 1.5rem); font-size: 1.05rem; }
 #sections a { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; padding-block: .65rem; position: relative; }
 #sections a[aria-current] { color: var(--red); }
@@ -255,7 +280,7 @@ a, button, summary { touch-action: manipulation; }
   text-wrap: pretty;
 }
 .portrait { width: 100%; }
-.bio aside { padding-left: 2rem; border-left: 1px solid hsl(var(--border)); line-height: 1.3; }
+.bio aside { padding-inline-start: 2rem; border-inline-start: 1px solid hsl(var(--border)); line-height: 1.3; }
 .bio aside .folio { color: var(--red); }
 .bio aside p { margin-top: 1rem; }
 .bio aside a { display: block; width: fit-content; color: var(--faded); font-style: italic; }
@@ -372,11 +397,11 @@ a, button, summary { touch-action: manipulation; }
   .orbital figcaption { width: 100%; }
 }
 @media (min-width: 56.01rem) and (max-width: 64rem) {
-  .mast-inner .location { display: none; }
+  .mast-inner #sections a svg { display: none; }
 }
 @media (max-width: 56rem) {
   .mast-inner { min-height: 4.25rem; }
-  .location { order: 0; margin-left: auto; margin-right: 1.5rem; }
+  .header-tools { order: 0; margin-inline: auto 1rem; }
   .compact-toggle { display: none; }
   .menu-toggle { display: inline-flex; padding-block: .75rem; }
   #sections {
@@ -446,7 +471,9 @@ a, button, summary { touch-action: manipulation; }
   .monogram { font-size: 1.8rem; }
   #sections { grid-template-columns: .83fr 1fr; font-size: .94rem; }
   #sections a { gap: .3rem; }
-  .location { font-size: .63rem; margin-right: .8rem; }
+  .location { font-size: .65rem; gap: .2rem; }
+  .header-tools { gap: .35rem; margin-inline-end: .55rem; }
+  .menu-toggle { font-size: .95rem; }
   .orbital .folio { display: none; }
   .cover-actions .text-link { font-size: .97rem; }
   .cover-actions { gap: .65rem; }
@@ -496,7 +523,7 @@ a, button, summary { touch-action: manipulation; }
   gap: .5rem;
 }
 .experiment-meta { grid-area: meta; gap: .5rem 1.2rem; }
-.experiment-meta span:first-child, .experiment-meta svg { color: var(--red); }
+.experiment-meta svg { color: var(--red); }
 .experiment-title { grid-area: title; max-width: 38rem; }
 .experiment-title h3 { font-size: clamp(2rem, 3.3vw, 3rem); font-weight: 500; line-height: 1; letter-spacing: -.045em; margin-bottom: .65rem; }
 .experiment-title a::after { content: ""; position: absolute; inset: 0; }

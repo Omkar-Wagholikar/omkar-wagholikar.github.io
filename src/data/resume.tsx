@@ -11,7 +11,7 @@ export const DATA = {
     initials: "OW",
     url: "https://github.com/Omkar-Wagholikar",
     location: "Pune, Maharashtra",
-    locationLink: "https://www.google.com/maps/place/pune",
+    locationLink: "https://www.google.com/maps/place/India",
     description:
         "22 year old backend software engineer at Intangles. I like backend work and data engineering, from event-driven cloud pipelines to RAG packages.",
     summary:
@@ -183,7 +183,7 @@ export const DATA = {
             badges: [],
             location: "Mumbai",
             title: "Software Engineering Intern, Digital and Technology",
-            logoUrl: "/generalmills.png",
+            logoUrl: "/generalmills-transparent.png",
             links: [],
             tags: ["BigQuery","DBT","Airflow","GCP"],
             bullets: [
@@ -260,7 +260,7 @@ export const DATA = {
             school: "Pune Institute of Computer Technology",
             href: "https://pict.edu",
             degree: "Bachelor of Engineering (B.E.) in Computer Engineering (Hons. Data Science and Visualization), CGPA 8.8",
-            logoUrl: "/pict.jpg",
+            logoUrl: "/pict.png",
             start: "July 2021",
             end: "July 2025",
         },
@@ -469,7 +469,7 @@ export const DATA = {
             location: "PICT, Pune",
             description:
                 "Won with our project on media provenance and checking whether images are authentic.",
-            image: "/pict.jpg",
+            image: "/pict.png",
             links: [],
         },
         {

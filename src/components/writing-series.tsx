@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 
 import { writing } from "@/data/extras";
 import { cn } from "@/lib/utils";
@@ -26,10 +27,10 @@ export function WritingSeries() {
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="font-display text-2xl font-medium">{s.title}</span>
                   </span>
-                  <span className="mt-1 block text-base text-muted-foreground">{s.blurb}</span>
+                  <span className="mt-1 block text-base text-muted-foreground"><T>{s.blurb}</T></span>
                 </span>
                 <span className="folio shrink-0 text-muted-foreground">
-                  {s.posts.length} {s.posts.length === 1 ? "post" : "posts"}
+                  {s.posts.length} <T>{s.posts.length === 1 ? "post" : "posts"}</T>
                 </span>
                 <svg
                   aria-hidden

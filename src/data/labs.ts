@@ -16,6 +16,22 @@ export type Lab = {
 
 export const LABS: readonly Lab[] = [
   {
+    slug: "orbital8",
+    image: "/orbital8.png",
+    name: "Orbital8",
+    wasm: "orbital8.wasm",
+    repo: `${GITHUB}/Orbital8`,
+    tags: ["C", "SIMD", "Physics"],
+    blurb: "A gravity simulator limited to eight bodies, because eight floats fill one AVX register. Change their masses while it runs.",
+    notes: [
+      "The **same physics.h** as the desktop version. Its AVX calls are mapped to WebAssembly SIMD, and only the drawing is new.",
+      "A planet with a mass of **0** feels gravity but doesn't pull on anything. A planet's own mass never changes how it falls, only how hard it pulls on the others.",
+      "Restart keeps your masses, but the starting speeds always suit a sun of 400,000.",
+      "Planet 1 is **thrown out within seconds** at the default masses. Its orbit is too tight for the fixed 1/60 s step, and with a step 4 times smaller it stays.",
+    ],
+    build: "git clone https://github.com/Omkar-Wagholikar/Orbital8 && cd Orbital8\nmake run   # needs raylib and a CPU with AVX2",
+  },
+  {
     slug: "toy-grep",
     image: "/toy-grep.svg",
     name: "toy_grep",
@@ -28,20 +44,6 @@ export const LABS: readonly Lab[] = [
       "Supports `^ $ . + ?`, `\\d \\w`, classes such as `[a-z]` and `[^0-9]`, groups and alternation inside groups. There is no `*` yet.",
     ],
     build: "git clone https://github.com/Omkar-Wagholikar/toy_grep && cd toy_grep\necho 'two dogs' | go run ./app -E '(cat|dog)s?'; echo $?",
-  },
-  {
-    slug: "mydb",
-    image: "/mydb-wide.svg",
-    name: "myDb",
-    wasm: "mydb.wasm",
-    repo: `${GITHUB}/myDb`,
-    tags: ["Rust", "B-tree", "Storage"],
-    blurb: "A SQLite-inspired database. Type statements into its REPL and watch the 4 KB pages in its file split into a B-tree.",
-    notes: [
-      "The tree is drawn from the **bytes of the database file** the program writes, not from a copy kept by this page.",
-      "One table with an id (0 to 127), a username and an email. Splitting internal nodes isn't written yet, so it stops when the root is full.",
-    ],
-    build: "git clone https://github.com/Omkar-Wagholikar/myDb && cd myDb\ncargo run -- test.db",
   },
   {
     slug: "bloom",
@@ -58,20 +60,18 @@ export const LABS: readonly Lab[] = [
     build: "git clone https://github.com/Omkar-Wagholikar/Bloom_rs && cd Bloom_rs\ncargo run --bin repl -- 256 3",
   },
   {
-    slug: "orbital8",
-    image: "/orbital8.png",
-    name: "Orbital8",
-    wasm: "orbital8.wasm",
-    repo: `${GITHUB}/Orbital8`,
-    tags: ["C", "SIMD", "Physics"],
-    blurb: "A gravity simulator limited to eight bodies, because eight floats fill one AVX register. Change their masses while it runs.",
+    slug: "mydb",
+    image: "/mydb-wide.svg",
+    name: "myDb",
+    wasm: "mydb.wasm",
+    repo: `${GITHUB}/myDb`,
+    tags: ["Rust", "B-tree", "Storage"],
+    blurb: "A SQLite-inspired database. Type statements into its REPL and watch the 4 KB pages in its file split into a B-tree.",
     notes: [
-      "The **same physics.h** as the desktop version. Its AVX calls are mapped to WebAssembly SIMD, and only the drawing is new.",
-      "A planet with a mass of **0** feels gravity but doesn't pull on anything. A planet's own mass never changes how it falls, only how hard it pulls on the others.",
-      "Restart keeps your masses, but the starting speeds always suit a sun of 400,000.",
-      "Planet 1 is **thrown out within seconds** at the default masses. Its orbit is too tight for the fixed 1/60 s step, and with a step 4 times smaller it stays.",
+      "The tree is drawn from the **bytes of the database file** the program writes, not from a copy kept by this page.",
+      "One table with an id (0 to 127), a username and an email. Splitting internal nodes isn't written yet, so it stops when the root is full.",
     ],
-    build: "git clone https://github.com/Omkar-Wagholikar/Orbital8 && cd Orbital8\nmake run   # needs raylib and a CPU with AVX2",
+    build: "git clone https://github.com/Omkar-Wagholikar/myDb && cd myDb\ncargo run -- test.db",
   },
 ];
 
