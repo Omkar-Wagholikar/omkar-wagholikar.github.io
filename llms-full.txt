@@ -2,7 +2,7 @@
 
 > Backend engineer at Intangles (ex-NiCE), Pune. Event-driven data pipelines, OpenTelemetry and RAG tooling. Open-source contributor and published researcher.
 
-Based in Pune, Maharashtra, India. Updated 2026-12-28.
+Based in Pune, Maharashtra, India. Updated 2026-12-29.
 
 ## Links
 
