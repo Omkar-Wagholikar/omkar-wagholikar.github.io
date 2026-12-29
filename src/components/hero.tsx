@@ -1,75 +1,60 @@
-import { OrbitalDemo } from "@/components/labs/orbital-demo";
+import { OrbitalPlate } from "@/components/orbital-plate";
 import { DATA } from "@/data/resume";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import type { CSSProperties } from "react";
 import Markdown from "react-markdown";
 
-const NAME = "Omkar";
-
-/** Letters that pop in one after another. Screen readers get the whole word from the heading's label. */
-function Pop({ text, from = 0 }: { text: string; from?: number }) {
-  return (
-    <>
-      {text.split("").map((c, i) => (
-        <span key={i} className="pop-letter" style={{ "--i": from + i } as CSSProperties}>
-          {c}
-        </span>
-      ))}
-    </>
-  );
-}
-
-/** Intro block. The photo takes the sun's place, and the planets around it are the real Orbital8 simulation. */
 export function Hero() {
+  const [intro, ...bio] = DATA.summary.split("\n\n");
+  const [first, last] = DATA.name.split(" ");
   return (
-    <section id="about" aria-labelledby="hero-title" className="tone-plum relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-x-14 gap-y-10 px-6 pb-20 pt-14 md:grid-cols-[minmax(0,1fr)_20rem] lg:grid-cols-[minmax(0,1fr)_23rem] lg:pb-28 lg:pt-24">
-        <div className="relative z-10">
-          <h1 id="hero-title" aria-label={`Hi, I'm ${NAME}.`} className="font-funk text-6xl leading-[1.02] sm:text-7xl lg:text-8xl">
-            <span aria-hidden>
-              <span className="block">Hi, I&apos;m</span>
-              <span className="block text-[#ffeb55]">
-                <Pop text={`${NAME}.`} />
-              </span>
-            </span>
+    <section id="about" aria-labelledby="hero-title">
+      <div className="cover">
+        <div>
+          <p className="folio occupation">
+            <svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden>
+              {[0, 30, 60, 90, 120, 150].map((angle) => (
+                <path key={angle} d="M0-11V11" transform={`rotate(${angle})`} stroke="currentColor" strokeWidth="2.3" />
+              ))}
+            </svg>
+            Backend &amp; Application Engineer
+          </p>
+          <h1 id="hero-title">
+            {first}
+            <br />
+            {last}
+            <span>.</span>
           </h1>
-          <Markdown className="mt-7 max-w-[60ch] space-y-4 text-pretty text-[17px] leading-relaxed text-foreground/90 [&_strong]:font-semibold [&_strong]:text-[#ffeb55]">
-            {DATA.summary}
-          </Markdown>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-lg">
-            <Link
-              href="#projects"
-              className="tone-yellow rounded-full px-6 py-2.5 font-semibold transition-transform duration-200 hover:-rotate-2 hover:scale-105 active:scale-95 motion-reduce:transform-none"
-            >
-              See my projects
-            </Link>
-            <Link
-              href="/resume.pdf"
-              className="font-semibold underline decoration-[#ee66a6] decoration-2 underline-offset-[6px] transition-[text-decoration-thickness] hover:decoration-4"
-            >
-              Resume (PDF)
-            </Link>
+          <Markdown className="intro">{intro}</Markdown>
+          <div className="cover-actions">
+            <a className="ink-button" href="#projects">
+              See my projects <ArrowDown aria-hidden size={17} />
+            </a>
+            <a className="text-link" href="/resume.pdf">
+              Resume (PDF) <ArrowUpRight aria-hidden size={16} />
+            </a>
           </div>
         </div>
-
-        <div className="relative order-first mx-auto w-52 sm:w-64 md:order-none md:w-full">
-          <Link
-            href="/labs/orbital8/"
-            aria-label="Open Orbital8, the gravity simulator behind these orbits"
-            className="absolute left-1/2 top-1/2 block size-[190%] -translate-x-1/2 -translate-y-1/2 rounded-full"
-          >
-            <OrbitalDemo bare className="h-full" />
-          </Link>
-          <Image
-            src={DATA.avatarUrl}
-            alt="Omkar Wagholikar speaking at a podium, in front of a slide that says It works on my machine"
-            width={640}
-            height={640}
-            priority
-            className="photo-in pointer-events-none relative aspect-square w-full rounded-full border-[6px] border-[#ee66a6] object-cover"
-          />
-        </div>
+        <OrbitalPlate />
+      </div>
+      <div className="bio">
+        <Image
+          src={DATA.avatarUrl}
+          alt="Omkar Wagholikar speaking at a podium in front of a slide that says It works on my machine"
+          width={800}
+          height={801}
+          className="portrait"
+        />
+        <Markdown className="space-y-3">{bio.join("\n\n")}</Markdown>
+        <aside>
+          <h2 className="folio">Now</h2>
+          <p>
+            Backend Engineer <a href={DATA.work[0].href}>Intangles</a>
+          </p>
+          <p>
+            Master’s in AI &amp; ML <a href={DATA.education[0].href}>BITS WILP</a>
+          </p>
+        </aside>
       </div>
     </section>
   );

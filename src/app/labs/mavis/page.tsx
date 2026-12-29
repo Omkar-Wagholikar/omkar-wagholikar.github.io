@@ -31,7 +31,7 @@ export default function MavisLabPage() {
           </Link>
         </p>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="font-funk text-5xl sm:text-6xl">MAVIS</h1>
+          <h1 className="font-display font-medium tracking-[-0.055em] text-5xl sm:text-6xl">MAVIS</h1>
           <div className="flex flex-wrap gap-2">
             <a
               href={`${MAVIS_API}/docs`}
@@ -52,7 +52,7 @@ export default function MavisLabPage() {
             </a>
           </div>
         </div>
-        <p className="max-w-2xl text-pretty text-muted-foreground">
+        <p className="max-w-2xl text-pretty font-display text-xl text-muted-foreground">
           Embed a short text into an image as a QR watermark, and read it back out. This is the processing service from Project MAVIS, a media authenticity system, and the interface below talks to it directly.
         </p>
       </header>

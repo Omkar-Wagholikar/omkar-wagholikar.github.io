@@ -50,9 +50,9 @@ function loadModule(): Promise<WebAssembly.Module> {
 }
 
 /** The simulation on a canvas. `bare` is the version without controls, used on the labs index. */
-export function OrbitalDemo({ bare = false, className }: { bare?: boolean; className?: string }) {
+export function OrbitalDemo({ bare = false, paused, className }: { bare?: boolean; paused?: boolean; className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [speed, setSpeed] = useState(0);
+  const [speed, setSpeed] = useState(bare ? 1 : 0);
   const [playing, setPlaying] = useState(true);
   const [round, setRound] = useState(0); // bump to restart
   const [error, setError] = useState("");
@@ -60,7 +60,7 @@ export function OrbitalDemo({ bare = false, className }: { bare?: boolean; class
   const [fields, setFields] = useState(MASSES.map(String)); // what is in the boxes, valid or not
   const masses = useRef(MASSES); // what the simulation uses
   const live = useRef({ speed, playing });
-  live.current = { speed, playing };
+  live.current = { speed, playing: paused === undefined ? playing : !paused };
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
@@ -76,16 +76,21 @@ export function OrbitalDemo({ bare = false, className }: { bare?: boolean; class
     let outside = 0;
     setGone(0);
     let visible = true;
-    let drawn = false; // the first frame is always drawn, so the picture never waits for the observer
+    let dirty = true;
+    const resize = new ResizeObserver(() => { dirty = true; });
+    resize.observe(el);
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     io.observe(el);
 
     // Read the theme colours once, and again when the theme changes, instead of on every frame.
     let brand = "";
     let muted = "";
+    let ink = "";
     const readColors = () => {
+      dirty = true;
       const cs = getComputedStyle(el);
       brand = `hsl(${cs.getPropertyValue("--brand")})`;
+      ink = cs.color;
       muted = `hsl(${cs.getPropertyValue("--muted-foreground")})`;
     };
     readColors();
@@ -116,7 +121,7 @@ export function OrbitalDemo({ bare = false, className }: { bare?: boolean; class
       const draw = () => {
         const w = el.clientWidth;
         const h = el.clientHeight;
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = Math.min(window.devicePixelRatio || 1, bare ? 2 : Infinity);
         if (el.width !== Math.round(w * dpr) || el.height !== Math.round(h * dpr)) {
           el.width = Math.round(w * dpr);
           el.height = Math.round(h * dpr);
@@ -130,19 +135,25 @@ export function OrbitalDemo({ bare = false, className }: { bare?: boolean; class
         const s = read();
         trails.forEach((t, i) => {
           if (i === 0) return;
+          ctx.strokeStyle = bare && i !== 4 ? ink : brand;
           ctx.lineWidth = s[32 + i] > 0 ? 1.6 : 1;
-          for (let j = 1; j < t.length; j++) {
-            ctx.globalAlpha = (j / t.length) ** 2 * 0.55;
+          // Batch adjacent segments into short paths with a shared opacity.
+          const batch = bare ? 10 : 4;
+          for (let start = 0; start < t.length - 1; start += batch) {
+            const end = Math.min(start + batch, t.length - 1);
+            ctx.globalAlpha = ((start + end + 1) / (2 * t.length)) ** 2 * 0.55;
             ctx.beginPath();
-            ctx.moveTo(px(t[j - 1][0]), py(t[j - 1][1]));
-            ctx.lineTo(px(t[j][0]), py(t[j][1]));
+            ctx.moveTo(px(t[start][0]), py(t[start][1]));
+            for (let j = start + 1; j <= end; j++) ctx.lineTo(px(t[j][0]), py(t[j][1]));
             ctx.stroke();
           }
         });
         ctx.globalAlpha = 1;
         for (let i = 0; i < 8; i++) {
           ctx.beginPath();
-          ctx.arc(px(s[i] - s[0]), py(s[8 + i] - s[8]), radius(s[32 + i]), 0, Math.PI * 2);
+          ctx.fillStyle = bare && i !== 4 && i !== 0 ? ink : brand;
+          const size = radius(s[32 + i]) * (bare ? 1.5 : 1);
+          ctx.arc(px(s[i] - s[0]), py(s[8 + i] - s[8]), size, 0, Math.PI * 2);
           ctx.fill();
         }
         if (bare) return;
@@ -158,14 +169,18 @@ export function OrbitalDemo({ bare = false, className }: { bare?: boolean; class
         if (out !== outside) setGone((outside = out));
       };
 
+      let lastMasses = masses.current;
       const loop = () => {
         raf = requestAnimationFrame(loop);
-        if (!visible && drawn) return;
-        weigh();
+        if (!visible) return;
         const { every, steps } = SPEEDS[live.current.speed];
-        if (live.current.playing && frame++ % every === 0) for (let i = 0; i < steps; i++) advance();
+        const advancing = live.current.playing && frame++ % every === 0;
+        if (!advancing && !dirty && masses.current === lastMasses) return;
+        weigh();
+        lastMasses = masses.current;
+        if (advancing) for (let i = 0; i < steps; i++) advance();
         draw();
-        drawn = true;
+        dirty = false;
       };
       loop();
     })().catch((e) => !closed && setError((e as Error).message));
@@ -174,6 +189,7 @@ export function OrbitalDemo({ bare = false, className }: { bare?: boolean; class
       closed = true;
       cancelAnimationFrame(raf);
       io.disconnect();
+      resize.disconnect();
       theme.disconnect();
     };
   }, [round, bare]);
@@ -181,6 +197,7 @@ export function OrbitalDemo({ bare = false, className }: { bare?: boolean; class
   const picture = (
     <canvas ref={canvas} role="img" aria-label="Eight bodies moving under gravity: a sun and seven planets" className={cn("block w-full", bare ? "h-72" : "h-[26rem]", className)} />
   );
+  if (bare && error) return <span className="grid h-full place-content-center text-base">Open Orbital8 ↗</span>;
   if (bare) return picture;
 
   const setMass = (body: number, text: string) => {

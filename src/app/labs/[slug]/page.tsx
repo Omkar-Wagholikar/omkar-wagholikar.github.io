@@ -58,7 +58,7 @@ export default function LabPage({ params }: Props) {
           </Link>
         </p>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="font-funk text-5xl sm:text-6xl">{lab.name}</h1>
+          <h1 className="font-display font-medium tracking-[-0.055em] text-5xl sm:text-6xl">{lab.name}</h1>
           <a
             href={lab.repo}
             target="_blank"
@@ -69,7 +69,7 @@ export default function LabPage({ params }: Props) {
             Source
           </a>
         </div>
-        <p className="max-w-2xl text-pretty text-muted-foreground">{lab.blurb}</p>
+        <p className="max-w-2xl text-pretty font-display text-xl text-muted-foreground">{lab.blurb}</p>
       </header>
 
       <Demo />

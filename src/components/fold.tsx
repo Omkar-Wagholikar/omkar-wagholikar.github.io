@@ -20,20 +20,20 @@ export function Fold({
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
-    <div className="overflow-hidden rounded-2xl border-2 bg-card transition-colors hover:border-[hsl(var(--brand))]" data-card>
+    <div className="border-t" data-card>
       <h3>
         <button
           id={`${id}-btn`}
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           onClick={() => setOpen((v) => !v)}
-          className="flex w-full items-center gap-4 p-5 text-left"
+          className="flex w-full items-center gap-3 py-5 text-left"
         >
           <span className="min-w-0 flex-1">
-            <span className="block font-display text-lg font-semibold">{title}</span>
-            {blurb && <span className="mt-1 block text-sm text-muted-foreground">{blurb}</span>}
+            <span className="block font-display text-2xl font-medium">{title}</span>
+            {blurb && <span className="mt-1 block text-base text-muted-foreground">{blurb}</span>}
           </span>
-          {meta && <span className="shrink-0 text-sm text-muted-foreground">{meta}</span>}
+          {meta && <span className="folio shrink-0 text-muted-foreground">{meta}</span>}
           <svg
             aria-hidden
             viewBox="0 0 24 24"

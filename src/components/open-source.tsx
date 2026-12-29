@@ -11,37 +11,43 @@ const STATE: Record<PR["state"], string> = {
 
 export function OpenSource({ stars }: { stars: Record<string, number | undefined> }) {
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-x-12 md:grid-cols-2">
       {openSource.map((r) => (
-        <article
-          key={r.repo}
-          className="flex h-full flex-col rounded-2xl border-2 bg-card p-5 transition-[transform,border-color] duration-300 hover:-rotate-[0.6deg] hover:border-[hsl(var(--brand))] motion-reduce:transform-none"
-          data-card
-        >
+        <article key={r.repo} className="min-w-0 border-t py-6">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="font-mono text-sm font-semibold">
+            <h4 className="font-mono text-base font-medium [overflow-wrap:anywhere]">
               <a href={`https://github.com/${r.repo}`} className="hover:underline" target="_blank" rel="noreferrer">
                 {r.repo}
               </a>
-            </h3>
+            </h4>
             <LiveStars
               repo={r.repo}
               initial={stars[r.repo]}
               className="shrink-0 text-sm font-semibold tabular-nums text-[hsl(var(--brand))]"
             />
           </div>
-          <p className="mt-1 text-sm text-muted-foreground">{r.blurb}</p>
+          <p className="mt-1 text-lg text-muted-foreground">{r.blurb}</p>
           <ul className="mt-4 space-y-2">
             {r.prs.map((p) => (
-              <li key={p.url} className="flex items-start gap-2.5 text-sm">
+              <li key={p.url} className="flex items-start gap-2.5 text-[17px] [overflow-wrap:anywhere]">
                 <BulletNode className="mt-[0.45rem]" />
                 {/* every listed PR is merged, so only an open or closed one gets a label */}
                 {p.state !== "merged" && (
-                  <span className={cn("mt-0.5 shrink-0 rounded-md px-1.5 py-px text-[10px] font-medium capitalize", STATE[p.state])}>
+                  <span
+                    className={cn(
+                      "mt-0.5 shrink-0 rounded-md px-1.5 py-px text-[10px] font-medium capitalize",
+                      STATE[p.state],
+                    )}
+                  >
                     {p.state}
                   </span>
                 )}
-                <a href={p.url} target="_blank" rel="noreferrer" className="text-pretty leading-snug text-foreground/90 hover:underline">
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-pretty leading-snug text-foreground/90 hover:underline"
+                >
                   {p.title}
                 </a>
               </li>

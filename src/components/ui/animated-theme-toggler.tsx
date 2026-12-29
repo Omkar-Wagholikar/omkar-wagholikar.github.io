@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
+import { useTheme } from "next-themes"
 
 import { cn } from "@/lib/utils"
 import { MoonIcon, SunIcon } from "@radix-ui/react-icons"
@@ -19,6 +20,7 @@ export const AnimatedThemeToggler = ({
   label,
   ...props
 }: AnimatedThemeTogglerProps) => {
+  const { setTheme } = useTheme()
   const [isDark, setIsDark] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
 
@@ -41,14 +43,18 @@ export const AnimatedThemeToggler = ({
   const toggleTheme = useCallback(async () => {
     if (!buttonRef.current) return
 
-    await document.startViewTransition(() => {
-      flushSync(() => {
-        const newTheme = !isDark
-        setIsDark(newTheme)
-        document.documentElement.classList.toggle("dark")
-        localStorage.setItem("theme", newTheme ? "dark" : "light")
-      })
-    }).ready
+    const apply = () => setTheme(isDark ? "light" : "dark")
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      apply()
+      return
+    }
+    const transition = document.startViewTransition(() => flushSync(apply))
+    try {
+      await transition.ready
+    } catch {
+      return // Browser skipped the transition.
+    }
+    if (!buttonRef.current) return
 
     const { top, left, width, height } =
       buttonRef.current.getBoundingClientRect()
@@ -72,17 +78,18 @@ export const AnimatedThemeToggler = ({
         pseudoElement: "::view-transition-new(root)",
       }
     )
-  }, [isDark, duration])
+  }, [isDark, duration, setTheme])
 
   return (
     <button
       ref={buttonRef}
+      aria-label={`Theme: switch to ${isDark ? "light" : "dark"} mode`}
       onClick={toggleTheme}
       className={cn(className)}
       {...props}
     >
-      {isDark ? <SunIcon /> : <MoonIcon />}
-      <span className={label ? "sr-only sm:not-sr-only" : "sr-only"}>{label ?? "Toggle theme"}</span>
+      {isDark ? <SunIcon width={18} height={18} /> : <MoonIcon width={18} height={18} />}
+      <span className={label ? "sr-only md:not-sr-only" : "sr-only"}>{label ?? "Toggle theme"}</span>
     </button>
   )
 }

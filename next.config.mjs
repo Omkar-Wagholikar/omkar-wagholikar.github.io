@@ -13,6 +13,8 @@ const nextConfig = {
 // Locally, labs.localhost:3000 opens the labs. GitHub Pages can't serve a subdomain
 // of github.io, so in production the labs live at /labs only.
 const labsHost = {
+  // A static export must never clean or overwrite the running dev server's chunks.
+  distDir: ".next-dev",
   async redirects() {
     return [
       {

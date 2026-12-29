@@ -17,18 +17,18 @@ export const metadata: Metadata = {
 
 export default function LabsPage() {
   return (
-    <main id="main" className="mx-auto max-w-4xl space-y-28 px-6 py-16 lg:py-24">
+    <main id="main" className="mx-auto max-w-4xl space-y-16 px-6 pb-32 pt-16 lg:pt-24">
       <section aria-labelledby="labs-title" className="space-y-10">
         <div className="space-y-4">
-          <h1 id="labs-title" className="font-funk text-6xl leading-[1.05] lg:text-8xl">
+          <h1 id="labs-title" className="font-display font-medium tracking-[-0.055em] text-6xl leading-[1.05] lg:text-8xl">
             Labs
           </h1>
-          <p className="max-w-2xl text-pretty text-muted-foreground">
+          <p className="max-w-2xl text-pretty font-display text-xl text-muted-foreground">
             Things I built to find out how they work. Most of them are the actual programs, compiled to WebAssembly and running in this tab.
           </p>
         </div>
-        <div className="tone-plum overflow-hidden rounded-2xl">
-          <Link href="/labs/orbital8/" aria-label="Open Orbital8" className="group relative block">
+        <div className="overflow-hidden border bg-muted">
+          <Link prefetch={false} href="/labs/orbital8/" aria-label="Open Orbital8" className="group relative block">
             <OrbitalDemo bare />
             <span className="absolute bottom-4 left-5 font-mono text-[11px] text-muted-foreground transition-colors group-hover:text-foreground">
               Orbital8, live <span aria-hidden>→</span>
@@ -97,11 +97,13 @@ type TileProps = {
 function LabTile({ kind, name, slug, image, blurb, tags, repo, href, cta, status, note }: TileProps) {
   const external = /^https?:/.test(href);
   return (
-    <article className="group/tile relative flex h-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-[hsl(var(--brand)/0.45)] hover:shadow-lg motion-reduce:hover:translate-y-0">
+    <article className="group/tile relative flex h-full flex-col overflow-hidden border bg-card text-card-foreground transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-[hsl(var(--brand)/0.45)] hover:shadow-lg motion-reduce:hover:translate-y-0">
       <div className="relative aspect-[16/9] overflow-hidden border-b bg-[#211b18]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={image}
+          loading="lazy"
+          decoding="async"
           alt=""
           className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover/tile:scale-[1.04] motion-reduce:transform-none"
         />
@@ -127,10 +129,11 @@ function LabTile({ kind, name, slug, image, blurb, tags, repo, href, cta, status
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-xl font-bold leading-tight tracking-tight">
+        <h3 className="font-display text-2xl font-medium leading-tight tracking-tight">
           {/* stretched link: the whole tile opens the demo */}
           <Link
             href={href}
+            prefetch={false}
             {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
             className="after:absolute after:inset-0 after:content-['']"
           >

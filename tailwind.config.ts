@@ -21,8 +21,7 @@ const config = {
         extend: {
             fontFamily: {
                 sans: ["var(--font-sans)", ...fontFamily.sans],
-                display: ["var(--font-display)", ...fontFamily.sans],
-                funk: ["var(--font-shrikhand)", "Georgia", "serif"],
+                display: ["var(--font-display)", ...fontFamily.serif],
                 mono: ["var(--font-mono)", ...fontFamily.mono],
             },
             colors: {

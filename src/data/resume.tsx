@@ -487,7 +487,7 @@ export const DATA = {
             location: "Cummins College of Engineering, Pune",
             description:
                 "Finished in the top 5 at Cummins College.",
-            image: "/cummins.png",
+            image: null,
             links: [],
         },
     ],

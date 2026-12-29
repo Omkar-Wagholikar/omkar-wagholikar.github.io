@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 340 210" fill="none" stroke="#24231f" stroke-linejoin="round">
+  <defs>
+    <pattern id="lines" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0v3" stroke-width="1.7"/>
+    </pattern>
+    <g id="glass">
+      <ellipse rx="17" ry="39" fill="#f9f6ed" stroke-width="1.4"/>
+      <path d="M0-39Q-19 2 0 39A17 39 0 0 1 0-39" fill="url(#lines)"/>
+      <ellipse rx="12" ry="33"/>
+    </g>
+    <g id="mark" fill="#24231f" stroke="none">
+      <path fill-rule="evenodd" d="M0 0h18v18H0zM3 3h12v12H3z"/>
+      <path d="M6 6h6v6H6z"/>
+    </g>
+  </defs>
+  <path d="M23 109H316M85 30V183M255 25V180M130 44V173M170 44V173" stroke-dasharray="6 4 1 4" opacity=".6"/>
+  <path d="M85 69H175M85 149H175" stroke-dasharray="3 3"/>
+  <path d="M64 76H78A17 39 0 0 1 78 154H64z" fill="url(#lines)" transform="translate(0 -6)"/>
+  <use xlink:href="#glass" x="64" y="109"/>
+  <ellipse cx="64" cy="109" rx="8" ry="23" fill="#24231f"/>
+  <use xlink:href="#glass" x="127" y="109"/>
+  <use xlink:href="#glass" x="168" y="109"/>
+  <g transform="matrix(1 .36 0 1 226 63)">
+    <path d="M-6-7H64V78H-6z" fill="url(#lines)"/>
+    <path d="M-11-4H59V81H-11z" fill="#f9f6ed"/>
+    <use xlink:href="#mark" y="12"/><use xlink:href="#mark" x="30" y="12"/><use xlink:href="#mark" y="42"/>
+    <path stroke-width="4" d="M0 36h7m2 0h6m5 0h10m6 0h12M24 12v6m0 4v11m0 8v10m0 5v4m6-18v5h8v-5h8v7M33 50v8h7m4-6v8"/>
+  </g>
+  <path d="M28 109H297M64 109l63-31 41 57 81-26-81-26-41 57z" stroke="#bd3820"/>
+  <circle cx="249" cy="109" r="4" stroke="none" fill="#bd3820"/>
+  <path d="M54 63l-14-16H23M168 65l19-25h22M227 156l-17 17h-24"/>
+  <g font-family="serif" font-style="italic" font-size="12" fill="#24231f" stroke="none">
+    <text x="23" y="42">a</text><text x="202" y="35">b</text><text x="186" y="168">c</text>
+  </g>
+</svg>

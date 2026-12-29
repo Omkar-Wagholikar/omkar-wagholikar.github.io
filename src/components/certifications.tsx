@@ -19,10 +19,10 @@ export function Certifications({ items }: { items: readonly Cert[] }) {
               href={c.href}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center gap-4 px-5 py-3 text-sm transition-colors hover:bg-muted/60"
+              className="group flex items-center gap-4 px-2 py-3 text-base transition-colors hover:bg-muted/60"
             >
               <span className="flex-1 font-medium group-hover:underline">{c.name}</span>
-              <span className="text-sm text-muted-foreground">{issuer(c.href)}</span>
+              <span className="text-base text-muted-foreground">{issuer(c.href)}</span>
             </a>
           </li>
         ))}

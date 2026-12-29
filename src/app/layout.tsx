@@ -1,3 +1,4 @@
+import { Newsreader } from "@/components/newsreader";
 import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -16,17 +17,10 @@ const schibsted = localFont({
     variable: "--font-schibsted",
 });
 
-const shrikhand = localFont({
-    src: "./fonts/shrikhand-400-latin.woff2",
-    weight: "400",
-    display: "swap",
-    variable: "--font-shrikhand",
-});
-
 export const viewport: Viewport = {
     themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#640d5f" },
-        { media: "(prefers-color-scheme: dark)", color: "#640d5f" },
+        { media: "(prefers-color-scheme: light)", color: "#f9f6ed" },
+        { media: "(prefers-color-scheme: dark)", color: "#201f1c" },
     ],
 };
 
@@ -84,13 +78,11 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className={cn(schibsted.variable, shrikhand.variable)} suppressHydrationWarning>
+        <html lang="en" className={schibsted.variable} suppressHydrationWarning>
             <head>
-                <script
-                    dangerouslySetInnerHTML={{
-                        __html: "try{if(localStorage.getItem('rail')==='collapsed')document.documentElement.dataset.rail='collapsed'}catch(e){}",
-                    }}
-                />
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                <Newsreader />
                 <link rel="describedby" type="text/plain" href="/llms.txt" />
                 <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full profile (plain text)" />
             </head>
