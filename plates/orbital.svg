@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 448" fill="none" stroke="#24231f" stroke-width=".9">
+  <defs>
+    <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0V3" stroke-width="2.3"/>
+    </pattern>
+    <pattern id="fine" width="2.3" height="2.3" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <path d="M0 0V3" stroke-width="1.7"/>
+    </pattern>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 1h1M2 3h1" stroke-width="1.2"/>
+    </pattern>
+    <path id="star" d="M0-10Q.6-.7 7 0Q.6.7 0 10Q-.6.7-7 0Q-.6-.7 0-10" fill="#24231f" stroke-width=".4"/>
+    <path id="cross" d="M-5 0H5M0-5V5"/>
+    <path id="ticks" d="M0-190v11M9.9-189.7l-.22 4M19.9-189l-.42 4M29.7-187.6l-.7 4M39.5-185.8l-.8 4M49.2-183.5l-2 7M58.7-180.7l-1.3 4M68.1-177.4l-1.4 4M77.3-173.6l-1.6 4M86.3-169.3l-1.8 4"/>
+    <g id="quadrant"><use xlink:href="#ticks"/><use xlink:href="#ticks" transform="rotate(30)"/><use xlink:href="#ticks" transform="rotate(60)"/></g>
+    <clipPath id="disc"><circle r="107"/></clipPath>
+    <clipPath id="front"><path d="M-250 0h500v80h-500z"/></clipPath>
+    <g id="rings">
+      <path fill="#f9f6ed" fill-rule="evenodd" d="M-220 0a220 49 0 1 0 440 0a220 49 0 1 0-440 0M-139 0a139 31 0 1 0 278 0a139 31 0 1 0-278 0"/>
+      <ellipse rx="231" ry="52" stroke-width=".65"/>
+      <ellipse rx="216" ry="48"/>
+      <ellipse rx="211" ry="46.8" stroke-width="1.8"/>
+      <ellipse rx="205" ry="45.6"/>
+      <ellipse rx="201" ry="44.5" stroke-width="1.6"/>
+      <ellipse rx="196" ry="43.5"/>
+      <ellipse rx="187" ry="41.5" stroke-width="2.6"/>
+      <ellipse rx="181" ry="40.2"/>
+      <ellipse rx="176" ry="39"/>
+      <ellipse rx="171" ry="38" stroke-width="1.7"/>
+      <ellipse rx="163" ry="36" stroke-width=".55"/>
+      <ellipse rx="155" ry="34" stroke-width=".6"/>
+      <ellipse rx="149" ry="33" stroke-width=".6"/>
+      <ellipse rx="132" ry="29" stroke-dasharray="1 3"/>
+    </g>
+    <g id="moon">
+      <circle r="15" fill="#f9f6ed"/>
+      <circle r="15" fill="url(#fine)"/>
+      <path fill="#24231f" d="M-12 9A15 15 0 0 0 10-11Q15 12-12 9"/>
+    </g>
+  </defs>
+  <g transform="translate(266 222)">
+    <!-- Meridian, angular scale and projected paths -->
+    <g stroke-width=".7">
+      <circle r="190" opacity=".65"/>
+      <circle r="172" stroke-dasharray="1 4"/>
+      <circle r="148" stroke-dasharray="4 6" opacity=".65"/>
+      <use xlink:href="#quadrant"/><use xlink:href="#quadrant" transform="rotate(90)"/>
+      <use xlink:href="#quadrant" transform="rotate(180)"/><use xlink:href="#quadrant" transform="rotate(270)"/>
+      <path d="M-251 0H251M0-213V213" stroke-dasharray="8 3 1 3"/>
+      <ellipse rx="244" ry="106" transform="rotate(29)" stroke-dasharray="4 4"/>
+      <ellipse rx="240" ry="78" transform="rotate(-23)"/>
+      <path d="M-84-196L84 196" stroke="#ba3d22" stroke-dasharray="5 3"/>
+    </g>
+    <g fill="#24231f" stroke="none">
+      <circle cx="-198" cy="-56" r="1.5"/><circle cx="-136" cy="-142" r="1"/>
+      <circle cx="-146" cy="-139" r="1.6"/><circle cx="-121" cy="-156" r=".8"/>
+      <circle cx="147" cy="-151" r="1.7"/><circle cx="103" cy="-176" r="1"/>
+      <circle cx="145" cy="104" r="1.6"/><circle cx="203" cy="61" r="1.3"/>
+      <circle cx="184" cy="145" r="1.4"/><circle cx="125" cy="168" r="1"/>
+      <circle cx="-141" cy="173" r="1.4"/><circle cx="-213" cy="40" r="1"/>
+      <circle cx="-72" cy="142" r="1.6"/><circle cx="-14" cy="-131" r="1.4"/>
+      <circle cx="52" cy="-108" r="1.3"/><circle cx="214" cy="-38" r="1.7"/>
+      <circle cx="31" cy="130" r="1.1"/><circle cx="-129" cy="4" r="1.3"/>
+    </g>
+    <use xlink:href="#star" transform="translate(-179 -124) scale(1.4)"/>
+    <use xlink:href="#star" transform="translate(-154 -101) scale(.54)"/>
+    <use xlink:href="#star" transform="translate(191 90)"/>
+    <use xlink:href="#star" transform="translate(101 153) scale(.7)"/>
+    <use xlink:href="#star" transform="translate(38 -143) scale(.7)"/>
+    <use xlink:href="#star" transform="translate(-127 133)"/>
+    <use xlink:href="#cross" x="-251"/><use xlink:href="#cross" x="251"/>
+    <use xlink:href="#cross" y="-213"/><use xlink:href="#cross" y="213"/>
+    <use xlink:href="#moon" transform="translate(-180 -61) scale(.8)"/>
+    <use xlink:href="#moon" transform="translate(-50 183) scale(.55)"/>
+    <use xlink:href="#moon" transform="translate(207 34) scale(.45)"/>
+    <g transform="rotate(-23)">
+      <use xlink:href="#rings"/>
+      <circle r="107" fill="#f9f6ed" stroke-width="1.6"/>
+      <g clip-path="url(#disc)">
+        <!-- Engraved latitude bands -->
+        <path d="M-110-75Q0-8 110-75M-110-72Q0-5 110-72M-110-68Q0-1 110-68M-110-61Q0 6 110-61M-110-51Q0 16 110-51M-110-47Q0 20 110-47M-110-32Q0 35 110-32M-110-24Q0 43 110-24M-110-20Q0 47 110-20M-110 0Q0 67 110 0M-110 4Q0 71 110 4M-110 12Q0 79 110 12M-110 17Q0 84 110 17M-110 24Q0 91 110 24M-110 32Q0 99 110 32M-110 36Q0 103 110 36M-110 42Q0 109 110 42M-110 54Q0 121 110 54M-110 58Q0 125 110 58M-110 65Q0 132 110 65" stroke-width="1.3"/>
+        <path d="M-110-85Q0-18 110-85M-110-82Q0-15 110-82M-110-57Q0 10 110-57M-110-41Q0 26 110-41M-110-37Q0 30 110-37M-110-16Q0 51 110-16M-110-11Q0 56 110-11M-110-6Q0 61 110-6M-110 8Q0 75 110 8M-110 21Q0 88 110 21M-110 29Q0 96 110 29M-110 47Q0 114 110 47M-110 50Q0 117 110 50" stroke-width=".7"/>
+        <path d="M-110-91Q0-29 110-91M-110-27Q0 40 110-27M-110 61Q0 128 110 61" stroke-width="3"/>
+        <path d="M10-110C66-51 33 82-110 24V117H117V-110Z" fill="url(#dots)" stroke="none"/>
+        <path d="M36-110C83-36 21 96-110 39V117H117V-110Z" fill="url(#hatch)" stroke="none"/>
+        <path d="M54-110C84-17 16 107-110 54V117H117V-110Z" fill="url(#fine)" stroke="none"/>
+        <path d="M82-110C104 20 11 113-110 68V117H117V-110Z" fill="#24231f"/>
+        <path d="M-110 6Q0 68 110 6" stroke-width="13"/>
+      </g>
+      <g clip-path="url(#front)"><use xlink:href="#rings"/></g>
+    </g>
+    <g stroke="#bd3820">
+      <circle cx="94" cy="-140" r="17" fill="#bd3820"/>
+      <circle cx="94" cy="-140" r="21" stroke-dasharray="1 3"/>
+      <path d="M112-152l40-28h69M-158 106l-52 52h-38"/>
+      <circle cx="-158" cy="106" r="4" fill="#bd3820"/>
+      <circle cx="158" cy="106" r="4" fill="#bd3820"/>
+    </g>
+    <g font-family="Georgia,serif" font-style="italic" font-size="16" fill="#24231f" stroke="none">
+      <text x="202" y="-187">α</text><text x="-245" y="150">β</text>
+      <text x="-103" y="-186">23°</text>
+    </g>
+  </g>
+</svg>

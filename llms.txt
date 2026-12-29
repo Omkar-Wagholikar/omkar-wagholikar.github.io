@@ -24,10 +24,10 @@ Based in Pune, Maharashtra, India. Updated 2026-12-29.
 
 ## Experience
 
-- **Intangles**, Backend Software Development Engineer (June 2026 - Present): 4x throughput on the most-used event consumer; Led the org-wide OpenTelemetry rollout; Cut redundant reads, shipped TimescaleDB fixes
+- **Intangles**, Backend Software Development Engineer (June 2026 - Present): 2x throughput on the most-used event consumer; Led the org-wide OpenTelemetry rollout; Deployed a read-through edge cache and downsized a reserved node; Reduced latency with a two-tier model cache; Cut redundant reads, shipped TimescaleDB fixes
 - **NiCE Ltd**, Associate Software Development Engineer (July 2025 - May 2026): Owned the SharePoint v2 connector end to end; Debugged the Knowledge Hub core code; Sped up critical C# backend paths; Fixed an infinite DLQ reprocessing loop; Built checkpointed ingestion on AWS
-- **Pune Knowledge Cluster**, Project Assistant (October 2024 - February 2025): Built a national-level data-challenge platform; Large-upload pipeline on Azure
 - **General Mills India**, Software Engineering Intern, Digital and Technology (June 2024 - August 2024): File-ingestion project on BigQuery; DBT quality checks in Airflow
+- **Pune Knowledge Cluster**, Project Assistant (October 2024 - February 2025): Built a national-level data-challenge platform; Large-upload pipeline on Azure
 - **Pune Knowledge Cluster**, Research Associate (November 2023 - February 2024): Government project on Docker, Elasticsearch, DRF; Built a RAG retrieval system
 
 ## Projects

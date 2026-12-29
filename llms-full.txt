@@ -22,7 +22,7 @@ Based in Pune, Maharashtra, India. Updated 2026-12-29.
 
 ## Summary
 
-I'm a backend engineer at Intangles in Pune. So far I've raised the throughput of our most-used event consumer 4x, led the OpenTelemetry rollout across the org, and spent a good while tuning TimescaleDB. Before that I was at NiCE, writing C# services and AWS ingestion pipelines.
+I'm a backend engineer at Intangles in Pune. So far I've raised the throughput of our most-used event consumer 2x, led the OpenTelemetry rollout across the org, and spent a good while tuning TimescaleDB. Before that I was at NiCE, writing C# services and AWS ingestion pipelines.
 
 Most of my code is in Python, Java, TypeScript or C#. When I want to work on something lower-level I use Rust or C. I also wrote BRAGS, a Python package for running RAG on your own device.
 
@@ -36,10 +36,12 @@ Java, Python, JavaScript, TypeScript, C#, Django, DRF, React, Node.js, Celery, P
 
 ### Intangles - Backend Software Development Engineer
 
-**June 2026 - Present** | Pune | Redis, OpenTelemetry, TimescaleDB
+**June 2026 - Present** | Pune | Redis, OpenTelemetry, Amazon S3, TimescaleDB
 
-- Raised throughput 4x on the org's most-used event consumer. A Redis cache, some heuristics and push invalidation let it skip work it doesn't need to do.
+- Raised throughput 2x on the org's most-used event consumer. A Redis cache, some heuristics and push invalidation let it skip work it doesn't need to do.
 - Owned the OpenTelemetry rollout from start to finish. It is now the observability baseline for the whole org.
+- Prototyped and deployed a read-through edge cache that let us downsize a reserved node and cut costs.
+- Built a two-tier model cache that uses a version token to detect changes. Reusing unchanged models reduced S3 and deserialization costs and lowered latency.
 - Profiled how TimescaleDB was being used, removed redundant reads and queries that counted twice, and shipped several other database optimizations.
 
 ### NiCE Ltd - Associate Software Development Engineer
@@ -54,14 +56,6 @@ Java, Python, JavaScript, TypeScript, C#, Django, DRF, React, Node.js, Celery, P
 
 Links: [SharePoint v2 connector docs](https://help.nicecxone.com/content/knowledgehub/customknowledge/sharepointv2connector.htm), [Knowledge Hub](https://www.nice.com/interactive-product-tours/knowledge-hub)
 
-### Pune Knowledge Cluster - Project Assistant
-
-**October 2024 - February 2025** | Pune | Azure, React, Django
-
-- Built and deployed the full-stack platform for a national-level data challenge.
-- Designed its submission pipeline, which takes large file uploads through Azure object storage.
-- Made internal tools for communication, contact registration and workflow automation.
-
 ### General Mills India - Software Engineering Intern, Digital and Technology
 
 **June 2024 - August 2024** | Mumbai | BigQuery, DBT, Airflow, GCP
@@ -69,6 +63,14 @@ Links: [SharePoint v2 connector docs](https://help.nicecxone.com/content/knowled
 - Worked with the Data Engineering team on a commercial file ingestion project in BigQuery.
 - Set up a standard way to handle files arriving through a shared mailbox and GCP buckets.
 - Ran data quality checks in DBT as part of the Airflow DAGs.
+
+### Pune Knowledge Cluster - Project Assistant
+
+**October 2024 - February 2025** | Pune | Azure, React, Django
+
+- Built and deployed the full-stack platform for a national-level data challenge.
+- Designed its submission pipeline, which takes large file uploads through Azure object storage.
+- Made internal tools for communication, contact registration and workflow automation.
 
 ### Pune Knowledge Cluster - Research Associate
 
