@@ -1,0 +1,151 @@
+.figure {
+  container-type: inline-size;
+  --cycle: 9s;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: 1fr 12% 1fr 12% 1fr;
+  align-items: center;
+  padding-block: 1rem;
+  background-image: var(--grid);
+  background-size: 16px 16px;
+}
+
+.stage {
+  min-width: 0;
+  text-align: center;
+}
+
+.stage svg { width: 100%; }
+.stage span { display: block; margin-top: .4rem; }
+.hiddenLayer { opacity: .84; }
+
+.connector {
+  --from-x: 0%;
+  --to-x: 100%;
+  --from-y: 50%;
+  --to-y: 50%;
+  position: relative;
+  padding-bottom: 2rem;
+  font: .75rem/1.5 var(--font-mono);
+  color: var(--red);
+  text-align: center;
+}
+
+.connector::before, .connector::after, .connector i {
+  position: absolute;
+  top: 50%;
+  content: "";
+}
+
+.connector::before {
+  inset-inline: 0;
+  border-top: 1px dashed currentColor;
+}
+
+.connector::after {
+  right: 0;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform: translateY(-45%) rotate(45deg);
+}
+
+.connector i {
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin: -3px;
+  background: currentColor;
+  opacity: 0;
+}
+
+.scan { opacity: 0; }
+
+.figure figcaption {
+  display: flex;
+  align-items: start;
+  gap: 1.25rem;
+  border-top: 1px solid hsl(var(--border));
+  padding-top: .85rem;
+  color: var(--faded);
+  font-size: 1rem;
+}
+
+.figure button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  margin-top: -.6rem;
+  color: var(--red);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .connector i { animation: embed var(--cycle) infinite; }
+  .extract i { animation: extract var(--cycle) infinite; }
+  .hiddenLayer { animation: reveal var(--cycle) infinite; }
+  .scan { animation: read var(--cycle) infinite linear; }
+  .output { animation: decode var(--cycle) infinite; }
+  .figure[data-paused="true"] * { animation-play-state: paused; }
+}
+
+@keyframes embed {
+  0%, 6% { left: var(--from-x); top: var(--from-y); opacity: 0; }
+  8% { opacity: 1; }
+  22% { left: var(--to-x); top: var(--to-y); opacity: 1; }
+  24%, 100% { left: var(--to-x); top: var(--to-y); opacity: 0; }
+}
+
+@keyframes reveal {
+  0%, 21%, 43%, 50%, 73%, 100% { opacity: 0; }
+  29%, 35%, 55%, 65% { opacity: .9; }
+}
+
+@keyframes read {
+  0%, 48% { opacity: 0; transform: translateY(0); }
+  50% { opacity: 1; }
+  66% { opacity: 1; transform: translateY(116px); }
+  68%, 100% { opacity: 0; transform: translateY(116px); }
+}
+
+@keyframes extract {
+  0%, 65% { left: var(--from-x); top: var(--from-y); opacity: 0; }
+  67% { opacity: 1; }
+  77% { left: var(--to-x); top: var(--to-y); opacity: 1; }
+  79%, 100% { left: var(--to-x); top: var(--to-y); opacity: 0; }
+}
+
+@keyframes decode {
+  0%, 76% { clip-path: inset(0 100% 0 0); }
+  86%, 96% { clip-path: inset(0); opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@container (max-width: 32rem) {
+  .flow { grid-template-columns: 1fr; justify-items: center; }
+  .stage { display: grid; grid-template-columns: 44% 1fr; width: min(100%, 22rem); align-items: center; }
+  .stage span { margin: 0; text-align: start; padding-left: 1rem; }
+  .connector {
+    --from-x: 22%;
+    --to-x: 22%;
+    --from-y: 0%;
+    --to-y: 100%;
+    width: min(100%, 22rem);
+    padding-block: .9rem;
+    text-align: start;
+    text-indent: 49%;
+  }
+  .connector::before { inset: 0 auto 0 22%; border: none; border-left: 1px dashed; }
+  .connector::after { left: 22%; top: auto; bottom: 0; transform: translateX(-45%) rotate(135deg); }
+
+  .figure figcaption { flex-wrap: wrap; gap: .5rem; }
+  .figure button { margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .figure button { display: none; }
+  .figure .flow * { animation: none; }
+}

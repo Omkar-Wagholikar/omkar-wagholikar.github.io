@@ -1,107 +1,100 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { useId, useState } from "react";
+import styles from "./mavis-flow.module.css";
 
-const DUR = 7; // seconds per loop
-const loop = { duration: DUR, repeat: Infinity, ease: "linear" as const };
-// A fixed 7x7 pattern, so the "hidden watermark" looks like a QR code.
-const QR = ["1110111", "1010101", "1110111", "0001000", "1101011", "0110100", "1011101"].join("").split("");
+// Version 1, error correction H, byte payload "hello". Fixed artwork needs no QR runtime.
+const qrPath = [
+  "111111101101101111111",
+  "100000100101101000001",
+  "101110100001001011101",
+  "101110101101101011101",
+  "101110100100101011101",
+  "100000100100101000001",
+  "111111101010101111111",
+  "000000000010100000000",
+  "001011101011010001001",
+  "010110001001110000011",
+  "110010101010010011111",
+  "000101000010000000010",
+  "000110101101011010000",
+  "000000001111010100111",
+  "111111100110010100111",
+  "100000101000101110000",
+  "101110101101100100011",
+  "101110100101000100110",
+  "101110101110001010101",
+  "100000100010010010010",
+  "111111100110001100011",
+].map((row, y) => Array.from(row, (bit, x) => bit === "1" ? `M${x} ${y}h1v1h-1Z` : "").join("")).join("");
 
-/** True once mounted if the visitor asked for less motion. The first render must match the server's, which can't know. */
-function useStill() {
-  const [still, setStill] = useState(false);
-  useEffect(() => setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
-  return still;
-}
-
-function Picture({ qr }: { qr?: boolean }) {
-  const reduce = useStill();
+function Landscape({ marked = false }: { marked?: boolean }) {
+  const id = useId();
+  const hatch = `url(#${id})`;
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden border bg-muted">
-      <span className="absolute left-1/2 top-[44%] aspect-square w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[hsl(var(--brand))]" />
-      <span className="absolute bottom-0 left-0 h-[28%] w-full bg-foreground/80" />
-      {qr && (
-        <motion.div
-          aria-hidden
-          className="absolute inset-0 grid place-items-center"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: reduce ? 0.5 : [0, 0, 0.6, 0.6, 0] }}
-          transition={reduce ? { duration: 0 } : { ...loop, times: [0, 0.3, 0.4, 0.94, 1] }}
-        >
-          <div className="grid size-[58%] grid-cols-7 gap-px">
-            {QR.map((c, i) => (
-              <span key={i} className={c === "1" ? "bg-foreground" : "bg-transparent"} />
-            ))}
-          </div>
-        </motion.div>
+    <svg viewBox="0 0 180 140" fill="none" stroke="currentColor" strokeWidth="1.2">
+      <defs>
+        <pattern id={id} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+          <path d="M0 0V4" strokeWidth="1.6" />
+        </pattern>
+      </defs>
+      <rect x="10" y="10" width="160" height="120" fill="var(--paper)" />
+      <path d="M2 10H20M10 2V20M160 10H178M170 2V20M2 130H20M10 120V138M160 130H178M170 120V138" stroke="var(--red)" />
+      <path d="M10 50H170M10 90H170M63 10V130M117 10V130" strokeDasharray="5 3 1 3" opacity=".28" />
+      <circle cx="125" cy="48" r="19" fill="var(--red)" stroke="none" />
+      <path d="M20 39H55M43 33H76M30 44H42M145 29H159" opacity=".5" />
+      <path d="M82 94L119 57L131 69L145 56L170 77V94Z" fill="var(--paper)" />
+      <path d="M119 57L131 69L111 90H103ZM145 56L170 77V94H156Z" fill={hatch} />
+      <path d="M10 81L33 61L43 67L73 32L114 79L126 74L149 94H10Z" fill="var(--paper)" />
+      <path d="M73 32L114 79L126 74L149 94H83L92 83L76 68L81 61L69 54ZM10 81L33 61L25 79L10 91Z" fill={hatch} />
+      <path d="M43 67L25 86M51 58L62 55L65 62L75 49M55 73L42 90M10 94H170M28 100H74M93 100H153M55 106H117M132 106H145M35 112H56M73 114H100M101 122H124" />
+      {marked && (
+        <>
+          <g className={styles.hiddenLayer} transform="translate(48 28)">
+            <rect x="-5" y="-5" width="94" height="94" fill="var(--paper)" stroke="none" />
+            <path d={qrPath} transform="scale(4)" stroke="none" fill="var(--ink)" />
+          </g>
+          <path className={styles.scan} d="M6 12H174" stroke="var(--red)" strokeWidth="2.5" />
+        </>
       )}
-    </div>
+    </svg>
   );
 }
 
-function Caption({ children }: { children: React.ReactNode }) {
-  return <p className="mt-2 text-center text-xs text-muted-foreground">{children}</p>;
-}
-
-function Arrow({ label, delay, kind }: { label: string; delay: "embed" | "extract"; kind: "chip" | "dot" }) {
-  const reduce = useStill();
-  const embed = delay === "embed";
-  return (
-    <div className="flex w-12 flex-col items-center gap-1 sm:w-24">
-      <span className="text-[11px] text-muted-foreground">{label}</span>
-      <div className="relative h-px w-full border-t border-dashed border-[hsl(var(--brand)/0.6)]">
-        <span aria-hidden className="absolute -right-0.5 top-0 -translate-y-[58%] leading-none text-[hsl(var(--brand))]">›</span>
-        {!reduce && (
-          <motion.span
-            aria-hidden
-            className={
-              kind === "chip"
-                ? "absolute -top-3 -translate-x-1/2 rounded-md bg-[hsl(var(--brand))] px-1.5 py-0.5 font-mono text-[10px] text-white dark:text-black"
-                : "absolute -top-[5px] size-2.5 -translate-x-1/2 rounded-full bg-[hsl(var(--brand))]"
-            }
-            animate={
-              embed
-                ? { left: ["0%", "0%", "100%", "100%", "100%"], opacity: [0, 1, 1, 0, 0] }
-                : { left: ["0%", "0%", "0%", "100%", "100%", "100%"], opacity: [0, 0, 1, 1, 0, 0] }
-            }
-            transition={{ ...loop, times: embed ? [0, 0.04, 0.3, 0.34, 1] : [0, 0.5, 0.52, 0.7, 0.74, 1] }}
-          >
-            {kind === "chip" ? "hello" : null}
-          </motion.span>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/** A looping picture of what the service does: text goes into an image, then comes back out. */
 export function MavisFlow() {
-  const reduce = useStill();
+  const [paused, setPaused] = useState(false);
   return (
-    <div
-      className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-x-1 sm:gap-x-2"
-      role="img"
-      aria-label="An image gets the text hello hidden in it as a QR watermark, and the text is read back out of the marked image."
-    >
-      <Picture />
-      <Arrow label="embed" delay="embed" kind="chip" />
-      <Picture qr />
-      <Arrow label="extract" delay="extract" kind="dot" />
-      <div className="grid aspect-[4/3] w-full place-items-center rounded-lg border bg-background font-mono text-sm sm:text-base">
-        <motion.span
-          initial={{ opacity: 0 }}
-          animate={{ opacity: reduce ? 1 : [0, 0, 1, 1, 0] }}
-          transition={reduce ? { duration: 0 } : { ...loop, times: [0, 0.72, 0.78, 0.95, 1] }}
-        >
-          hello<span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] animate-pulse bg-foreground motion-reduce:animate-none" />
-        </motion.span>
+    <figure className={styles.figure} data-paused={paused}>
+      <div className={styles.flow} aria-hidden>
+        <div className={styles.stage}>
+          <Landscape />
+          <span>Image + “hello”</span>
+        </div>
+        <div className={styles.connector}>Embed<i /></div>
+        <div className={styles.stage}>
+          <Landscape marked />
+          <span>Marked PNG</span>
+        </div>
+        <div className={`${styles.connector} ${styles.extract}`}>Extract<i /></div>
+        <div className={styles.stage}>
+          <svg viewBox="0 0 180 140" fill="none" stroke="currentColor">
+            <path d="M30 44V28H46M134 28H150V44M30 96V112H46M134 112H150V96" strokeWidth="1.5" />
+            <path d="M16 90H164M16 55H164" strokeDasharray="4 3" opacity=".35" />
+            <g className={styles.output}>
+              <text x="90" y="85" textAnchor="middle" fontSize="38" fontFamily="var(--font-mono)" stroke="none" fill="var(--red)">hello</text>
+            </g>
+          </svg>
+          <span>Recovered text</span>
+        </div>
       </div>
-      <Caption>Image</Caption>
-      <span />
-      <Caption>Marked PNG</Caption>
-      <span />
-      <Caption>Payload</Caption>
-    </div>
+      <figcaption>
+        <span>MAVIS hides “hello” in the image as a QR watermark. The pattern is shown here for illustration. Extracting it from the PNG recovers the text.</span>
+        <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? "Play watermark animation" : "Pause watermark animation"}>
+          {paused ? <Play size={15} aria-hidden /> : <Pause size={15} aria-hidden />}
+          {paused ? "Play" : "Pause"}
+        </button>
+      </figcaption>
+    </figure>
   );
 }
