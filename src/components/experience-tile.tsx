@@ -6,8 +6,14 @@ export function ExperienceTile({ work }: { work: (typeof DATA.work)[number] }) {
   return (
     <article className="timeline experience">
       <div className="timeline-meta">
-        <Image src={work.logoUrl} alt="" width={310} height={125} className="organization-logo" />
-        <p>{work.end === "Present" ? `Since ${work.start}` : `${work.start} – ${work.end}`}</p>
+        <Image src={work.logoUrl} alt="" {...work.logoSize} className="organization-logo" />
+        <p>
+          {work.end === "Present" ? (
+            <>Since <span>{work.start}</span></>
+          ) : (
+            <><span>{work.start}</span> – <span>{work.end}</span></>
+          )}
+        </p>
         <p>{work.location}</p>
       </div>
       <div>

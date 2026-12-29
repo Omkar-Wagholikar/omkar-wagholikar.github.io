@@ -415,8 +415,23 @@ html[dir=rtl] .text-left { text-align: start; }
   .timeline-meta { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
   .timeline-meta .organization-logo { margin: 0; height: 7rem; max-width: 100%; }
   .timeline-meta p + p { margin: 0; }
-  .experience .timeline-meta { display: grid; grid-template-columns: minmax(0, 52%) 1fr; gap: .3rem 1.25rem; }
-  .experience .organization-logo { grid-row: span 2; height: 6rem; max-width: min(100%, 15rem); }
+  .experience .timeline-meta {
+    display: grid;
+    grid-template-columns: minmax(0, min(46%, 11rem)) minmax(0, 1fr);
+    gap: .2rem 1rem;
+    text-align: end;
+  }
+  .experience .organization-logo {
+    grid-row: span 2;
+    place-self: center start;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: clamp(4.25rem, 18vw, 5.5rem);
+    object-position: center;
+  }
+  .experience .timeline-meta p { text-wrap: balance; }
+  .experience .timeline-meta p span { white-space: nowrap; }
   .timeline:not(.experience) .timeline-meta { flex-wrap: nowrap; }
   .monogram { font-size: 2.1rem; }
   .experience .timeline-meta p:first-of-type { align-self: end; }
@@ -453,9 +468,7 @@ html[dir=rtl] .text-left { text-align: start; }
   .talks { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 30rem) {
-  .experience .timeline-meta { display: flex; flex-wrap: wrap; }
-  .experience .timeline-meta .organization-logo { width: 100%; max-width: none; height: 6.5rem; }
-  .experience .timeline-meta p:is(:first-of-type, :last-of-type) { align-self: center; }
+  .experience .timeline-meta { column-gap: .75rem; font-size: .7rem; }
   .timeline:not(.experience) .timeline-meta { gap: 1.15rem; }
 }
 @media (max-width: 23rem) {

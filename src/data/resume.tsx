@@ -100,6 +100,7 @@ export const DATA = {
             location: "Pune",
             title: "Backend Software Development Engineer",
             logoUrl: "/Intangles.png",
+            logoSize: { width: 1747, height: 566 },
             links: [],
             tags: ["Redis", "OpenTelemetry", "Amazon S3", "TimescaleDB"],
             bullets: [
@@ -128,6 +129,7 @@ export const DATA = {
             location: "Pune",
             title: "Associate Software Development Engineer",
             logoUrl: "/nice.png",
+            logoSize: { width: 464, height: 215 },
             tags: ["C#", "SharePoint", "Knowledge Hub", "AWS", "Bedrock"],
             links: [
                 {
@@ -164,6 +166,7 @@ export const DATA = {
             location: "Mumbai",
             title: "Software Engineering Intern, Digital and Technology",
             logoUrl: "/generalmills-transparent.png",
+            logoSize: { width: 312, height: 417 },
             links: [],
             tags: ["BigQuery","DBT","Airflow","GCP"],
             bullets: [
@@ -186,6 +189,7 @@ export const DATA = {
             location: "Pune",
             title: "Project Assistant",
             logoUrl: "/pkc.png",
+            logoSize: { width: 118, height: 118 },
             links: [],
             tags: ["Azure","React","Django"],
             bullets: [
@@ -208,6 +212,7 @@ export const DATA = {
             location: "Pune",
             title: "Research Associate",
             logoUrl: "/pkc.png",
+            logoSize: { width: 118, height: 118 },
             links: [],
             tags: ["Docker","Elasticsearch","DRF","RAG"],
             bullets: [
