@@ -3,7 +3,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { JsonLd } from "@/components/json-ld";
 import { DATA } from "@/data/resume";
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { OG_IMAGE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 import localFont from "next/font/local";
 import { cn } from "@/lib/utils";
 import type { Metadata, Viewport } from "next";
@@ -51,6 +51,7 @@ export const metadata: Metadata = {
         type: "profile",
         firstName: "Omkar",
         lastName: "Wagholikar",
+        images: [OG_IMAGE],
     },
     authors: [{ name: DATA.name, url: SITE_URL }],
     creator: DATA.name,
@@ -69,6 +70,7 @@ export const metadata: Metadata = {
         title: SITE_TITLE,
         description: SITE_DESCRIPTION,
         card: "summary_large_image",
+        images: [OG_IMAGE],
     },
     verification: {
         google: "",

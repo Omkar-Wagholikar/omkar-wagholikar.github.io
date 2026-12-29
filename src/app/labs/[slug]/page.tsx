@@ -14,6 +14,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import path from "path";
 import Markdown from "react-markdown";
+import { OG_IMAGE } from "@/lib/site";
 
 const DEMOS: Record<string, React.ComponentType> = {
   "toy-grep": GrepDemo,
@@ -37,7 +38,7 @@ export function generateMetadata({ params }: Props): Metadata {
     title: `${lab.name} in your browser`,
     description: lab.blurb,
     alternates: { canonical: url },
-    openGraph: { title: `${lab.name} in your browser`, description: lab.blurb, url },
+    openGraph: { title: `${lab.name} in your browser`, description: lab.blurb, url, images: [OG_IMAGE] },
   };
 }
 

@@ -4,6 +4,7 @@ import { HOSTED, LABS } from "@/data/labs";
 import type { Metadata } from "next";
 import { CpuIcon, ServerIcon } from "lucide-react";
 import Link from "next/link";
+import { OG_IMAGE } from "@/lib/site";
 
 const description = "Programs by Omkar Wagholikar in Go, Rust and C, compiled to WebAssembly and running in your browser.";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: "Labs",
   description,
   alternates: { canonical: "/labs/" },
-  openGraph: { title: "Labs | Omkar Wagholikar", description, url: "/labs/" },
+  openGraph: { title: "Labs | Omkar Wagholikar", description, url: "/labs/", images: [OG_IMAGE] },
 };
 
 export default function LabsPage() {

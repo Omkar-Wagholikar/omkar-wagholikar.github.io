@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { ExternalLinkIcon, ServerIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OG_IMAGE } from "@/lib/site";
 
 const lab = HOSTED.find((l) => l.slug === "mavis")!;
 const title = "MAVIS watermark service";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title,
   description: lab.blurb,
   alternates: { canonical: "/labs/mavis/" },
-  openGraph: { title: `${title} | Omkar Wagholikar`, description: lab.blurb, url: "/labs/mavis/" },
+  openGraph: { title: `${title} | Omkar Wagholikar`, description: lab.blurb, url: "/labs/mavis/", images: [OG_IMAGE] },
 };
 
 export default function MavisLabPage() {
